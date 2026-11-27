@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="체험단 관리">
+<meta name="application-name" content="체험단 관리">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZjZkZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YTRiZjAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iMTUwIiB5PSIxMjAiIHdpZHRoPSIyMTIiIGhlaWdodD0iMjcyIiByeD0iMzQiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMjA2IiB5PSI4OCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI1OCIgcng9IjIyIiBmaWxsPSIjZmZmZmZmIi8+CjxnIGZpbGw9IiM3YzVjZmYiPjxyZWN0IHg9IjE4OCIgeT0iMjA4IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjIwIiByeD0iMTAiLz4KPHJlY3QgeD0iMTg4IiB5PSIyNTYiIHdpZHRoPSIxMzYiIGhlaWdodD0iMjAiIHJ4PSIxMCIvPgo8cmVjdCB4PSIxODgiIHk9IjMwNCIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjIwIiByeD0iMTAiLz48L2c+PC9zdmc+" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<title>체험단 일정 · 리뷰 관리</title>
+<style>
+:root{
+  --bg:#f4f2fa; --bg-soft:#efecf9; --surface:#ffffff; --surface-2:#f8f7fd; --surface-3:#f2f0fa;
+  --line:#eae6f4; --line-strong:#ded8ee;
+  --text:#1c1a2b; --text-2:#3c3850; --muted:#8b8699; --muted-2:#a6a1b5;
+  --accent:#7c5cff; --accent-2:#9878ff; --accent-soft:#efeaff; --accent-text:#6a4bf0;
+  --mint:#22b573; --mint-soft:#e4f7ee; --mint-text:#128a55;
+  --amber:#e59a2e; --amber-soft:#fdf1de; --amber-text:#a86a10;
+  --pink:#ef4f8b; --pink-soft:#ffe9f1; --pink-text:#c92a68;
+  --red:#e05252; --red-soft:#fdeaea;
+  --gray-soft:#eeecf5; --gray-text:#6b6780;
+  --shadow:0 1px 2px rgba(28,26,43,.04), 0 6px 18px rgba(28,26,43,.04);
+  --shadow-lg:0 12px 40px rgba(28,26,43,.16);
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#12111d; --bg-soft:#171523; --surface:#1d1b2a; --surface-2:#242132; --surface-3:#2a2739;
+  --line:#332f45; --line-strong:#3d3852;
+  --text:#f4f2fb; --text-2:#dcd8ea; --muted:#9c97ae; --muted-2:#7d7890;
+  --accent:#8f6dff; --accent-2:#a98bff; --accent-soft:#2b2445; --accent-text:#b9a4ff;
+  --mint:#3ecf8e; --mint-soft:#173a2c; --mint-text:#66e0a8;
+  --amber:#f0b04a; --amber-soft:#3b2c14; --amber-text:#f5c470;
+  --pink:#ff6fa3; --pink-soft:#3c1c2b; --pink-text:#ff9cc0;
+  --red:#ef6b6b; --red-soft:#3a1c1f;
+  --gray-soft:#2c2839; --gray-text:#b5b0c4;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.18);
+  --shadow-lg:0 16px 50px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased;
+  transition:background .25s ease, color .25s ease;
+}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
+input,select,textarea{font-family:inherit; font-size:14px; color:var(--text)}
+a{color:inherit; text-decoration:none}
+::selection{background:var(--accent-soft)}
+
+.wrap{max-width:1200px; margin:0 auto; padding:0 20px 32px}
+/* ---------- header ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:saturate(160%) blur(14px); -webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.brand-icon{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(145deg,var(--accent-soft),var(--surface-3));
+  border:1px solid var(--line-strong); flex:0 0 auto;
+}
+html[data-theme="dark"] .brand-icon{background:linear-gradient(145deg,#2c2549,#241f38)}
+.brand-text{min-width:0}
+.brand-text h1{font-size:19px; margin:0; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand-text p{margin:2px 0 0; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand-text .sep{margin:0 6px; color:var(--muted-2)}
+.top-actions{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px;
+  background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.icon-btn:hover{background:var(--surface-2)}
+.primary-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  background:linear-gradient(135deg,#8f6dff,#7050f5); color:#fff;
+  font-weight:700; font-size:14px; padding:10px 18px; border-radius:999px;
+  box-shadow:0 6px 16px rgba(112,80,245,.35); white-space:nowrap;
+}
+.primary-btn:hover{filter:brightness(1.05)}
+.primary-btn:active{transform:translateY(1px)}
+
+/* ---------- blog card ---------- */
+.blog-card{
+  margin-top:18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius:var(--radius); padding:14px 18px;
+}
+.blog-card .label{font-size:12px; font-weight:800; color:var(--accent-text); letter-spacing:-.01em}
+.blog-card .url{font-size:15px; font-weight:700; color:var(--text); word-break:break-all; margin-top:2px}
+.blog-card .grow{flex:1 1 220px; min-width:0}
+.copy-btn{
+  background:var(--surface); color:var(--accent-text); font-weight:700; font-size:13px;
+  padding:8px 14px; border-radius:999px; border:1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+  white-space:nowrap;
+}
+.copy-btn:hover{background:var(--surface-2)}
+
+/* ---------- KPI ---------- */
+.kpi-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px}
+/* 모바일 2×2+1: 첫 네 장은 2열, '완료' 카드는 마지막 한 줄 전체 폭 */
+@media(max-width:899px){
+  .kpi.k-selected{order:1}
+  .kpi.k-ann{order:2}
+  .kpi.k-due{order:3}
+  .kpi.k-rej{order:4}
+  .kpi.k-done{order:5; grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px}
+  .kpi.k-done .k-label{flex:0 0 auto}
+  .kpi.k-done .k-value{margin:0; font-size:28px; line-height:1.15}
+  .kpi.k-done .k-sub{flex:1 1 140px; text-align:right; min-width:0}
+}
+@media(min-width:900px){.kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}}
+.kpi{
+  position:relative; text-align:left; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); padding:15px 16px 13px 20px; box-shadow:var(--shadow);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; overflow:hidden;
+}
+.kpi:hover{transform:translateY(-1px); box-shadow:0 8px 22px rgba(28,26,43,.08)}
+html[data-theme="dark"] .kpi:hover{box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.kpi::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:0 4px 4px 0; background:var(--kcolor,var(--accent))}
+.kpi.active{border-color:var(--kcolor,var(--accent)); box-shadow:0 0 0 2px color-mix(in srgb, var(--kcolor,var(--accent)) 22%, transparent)}
+.kpi .k-label{display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); font-weight:600}
+.kpi .k-dot{width:6px;height:6px;border-radius:50%; background:var(--kcolor,var(--accent))}
+.kpi .k-value{display:block; font-size:30px; font-weight:800; letter-spacing:-.03em; margin:6px 0 2px; line-height:1.05}
+.kpi .k-sub{display:block; font-size:11.5px; color:var(--muted-2)}
+.kpi.k-selected{--kcolor:var(--mint)}
+.kpi.k-ann{--kcolor:var(--amber)}
+.kpi.k-due{--kcolor:var(--red)}
+.kpi.k-done{--kcolor:var(--accent)}
+.kpi.k-rej{--kcolor:#9c97ae}
+
+/* ---------- panels ---------- */
+.panel{
+  margin-top:14px; background:var(--surface); border:1px solid var(--line);
+  border-radius:18px; padding:16px 18px; box-shadow:var(--shadow);
+}
+.up-head{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.up-head h2{margin:0; font-size:16.5px; letter-spacing:-.02em}
+.count-pill{
+  font-size:12px; font-weight:800; padding:3px 9px; border-radius:999px;
+  background:var(--accent-soft); color:var(--accent-text);
+}
+.up-row{display:grid; grid-template-columns:52px 68px minmax(0,1fr) auto; align-items:center; gap:10px; padding:8.5px 0}
+.up-row + .up-row{border-top:1px dashed color-mix(in srgb, var(--line) 70%, transparent)}
+.when{
+  justify-self:start; font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px;
+  background:var(--accent-soft); color:var(--accent-text); white-space:nowrap;
+}
+.when.today{background:var(--accent); color:#fff}
+.kind{font-size:12.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.kind::before{content:""; width:5px;height:5px;border-radius:50%; background:currentColor}
+.kind.ann{color:var(--accent-text)}
+.kind.visit{color:var(--mint-text)}
+.kind.due{color:var(--pink-text)}
+.up-name{font-size:14px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.up-site{font-size:12px; color:var(--muted); white-space:nowrap}
+.more-btn{
+  margin-top:8px; width:100%; text-align:left; font-size:12.5px; color:var(--muted);
+  padding:8px 2px 2px; border-top:1px solid var(--line);
+}
+.more-btn:hover{color:var(--accent-text)}
+
+/* ---------- view bar ---------- */
+.viewbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; flex-wrap:wrap}
+.segmented{display:inline-flex; gap:2px; background:var(--bg-soft); border:1px solid var(--line); padding:4px; border-radius:999px}
+.segmented button{
+  font-size:13.5px; font-weight:700; color:var(--muted); padding:8px 20px; border-radius:999px;
+  transition:all .18s ease;
+}
+.segmented button.active{background:var(--surface); color:var(--text); box-shadow:0 1px 4px rgba(28,26,43,.12)}
+html[data-theme="dark"] .segmented button.active{background:#3a3550; color:#fff}
+.view-meta{font-size:12.5px; color:var(--muted)}
+.view-meta b{color:var(--text-2); font-weight:700}
+.quick-chip{
+  display:none; align-items:center; gap:6px; font-size:12px; font-weight:700;
+  background:var(--accent-soft); color:var(--accent-text); padding:6px 10px; border-radius:999px;
+}
+.quick-chip.on{display:inline-flex}
+
+/* ---------- filters ---------- */
+.filters{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px}
+@media(min-width:820px){.filters{grid-template-columns:minmax(0,1.8fr) repeat(4,minmax(0,1fr))}}
+.search-wrap{position:relative; grid-column:1/-1}
+@media(min-width:820px){.search-wrap{grid-column:auto}}
+.search-wrap input{
+  width:100%; height:42px; border-radius:12px; border:1px solid var(--line);
+  background:var(--surface); padding:0 12px 0 38px; outline:none; color:var(--text);
+}
+.search-wrap input::placeholder{color:var(--muted-2)}
+.search-wrap input:focus{border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)}
+.search-wrap svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); opacity:.55}
+.sel{
+  position:relative; height:42px; border-radius:12px; border:1px solid var(--line);
+  background:var(--surface); display:flex; align-items:center;
+}
+.sel select{
+  appearance:none; -webkit-appearance:none; width:100%; height:100%; border:none; outline:none;
+  background:transparent; padding:0 30px 0 12px; font-size:13.5px; font-weight:600; color:var(--text-2);
+  border-radius:12px;
+}
+.sel::after{
+  content:""; position:absolute; right:13px; top:50%; width:7px; height:7px;
+  border-right:1.6px solid var(--muted); border-bottom:1.6px solid var(--muted);
+  transform:translateY(-70%) rotate(45deg); pointer-events:none;
+}
+.sel select:focus{outline:none}
+.sel:focus-within{border-color:var(--accent)}
+
+/* ---------- list ---------- */
+.groups{margin-top:18px; display:flex; flex-direction:column; gap:20px}
+.group-head{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.group-head .gdot{width:8px;height:8px;border-radius:50%; background:var(--gc,var(--accent))}
+.group-head h3{margin:0; font-size:15px; letter-spacing:-.01em}
+.group-head .gp{font-size:11.5px; font-weight:800; color:var(--muted); background:var(--gray-soft); padding:2px 8px; border-radius:999px}
+.group[data-status="done"] .gp{background:var(--accent-soft); color:var(--accent-text)}
+.group-head .gsub{font-size:11.5px; font-weight:600; color:var(--muted-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.group-head .gfold{margin-left:auto; font-size:12px; color:var(--muted); font-weight:600}
+.cards{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}}
+@media(min-width:1080px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{
+  text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px 15px 12px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:9px;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; min-width:0;
+}
+.card:hover{transform:translateY(-1px); box-shadow:0 10px 26px rgba(28,26,43,.09); border-color:var(--line-strong)}
+.badges{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.badge{font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:999px; white-space:nowrap}
+.b-site{background:var(--accent-soft); color:var(--accent-text)}
+.b-type{background:var(--surface-3); color:var(--muted)}
+.b-selected{background:var(--mint-soft); color:var(--mint-text)}
+.b-pending{background:var(--amber-soft); color:var(--amber-text)}
+.b-done{background:color-mix(in srgb, var(--accent) 14%, var(--surface)); color:var(--accent-text)}
+.b-rejected{background:var(--red-soft); color:var(--red)}
+.card h4{margin:0; font-size:16px; letter-spacing:-.02em; line-height:1.32; word-break:keep-all}
+.dates{display:flex; flex-direction:column; gap:4px}
+.dline{display:grid; grid-template-columns:58px minmax(0,1fr); align-items:center; gap:6px; font-size:12.5px}
+.dline .dl{color:var(--muted); font-weight:600}
+.dline .dv{display:flex; align-items:center; gap:6px; font-weight:800; color:var(--text-2)}
+.dday{font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; background:var(--pink-soft); color:var(--pink-text)}
+.dday.soon{background:var(--pink); color:#fff}
+.dday.past{background:var(--gray-soft); color:var(--gray-text)}
+.dday.today{background:var(--accent); color:#fff}
+.dday.dash{background:transparent; border:1px dashed var(--line-strong); color:var(--muted)}
+.memo{font-size:12.5px; color:var(--muted); line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.card-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:2px}
+.dots{display:inline-flex; align-items:center; gap:4px}
+.dot{width:9px;height:9px;border-radius:50%; background:var(--gray-soft); border:1px solid var(--line-strong)}
+.dot.on{background:var(--accent); border-color:var(--accent)}
+html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
+.dots .pt{font-size:11.5px; font-weight:700; color:var(--muted); margin-left:4px}
+.link-btn{
+  font-size:12px; font-weight:700; color:var(--accent-text); background:var(--accent-soft);
+  padding:6px 10px; border-radius:8px; white-space:nowrap;
+}
+.link-btn:hover{filter:brightness(.97)}
+/* compact rejected rows */
+.rej-list{display:flex; flex-direction:column; gap:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+.rej-row{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; padding:11px 14px; text-align:left}
+.rej-row + .rej-row{border-top:1px solid var(--line)}
+.rej-row:hover{background:var(--surface-2)}
+.rej-row .rn{font-size:13.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rej-row .rd{font-size:11.5px; color:var(--muted-2); white-space:nowrap}
+.empty{
+  padding:34px 16px; text-align:center; color:var(--muted); font-size:13.5px;
+  background:var(--surface); border:1px dashed var(--line-strong); border-radius:var(--radius);
+}
+
+/* ---------- calendar ---------- */
+.cal-head{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+.cal-title{font-size:19px; font-weight:800; letter-spacing:-.02em; margin:0 6px; min-width:132px; text-align:center}
+.nav-btn{
+  width:36px;height:36px;border-radius:12px; display:grid;place-items:center; font-size:16px;
+  background:var(--surface-3); border:1px solid var(--line); color:var(--text-2);
+}
+.nav-btn:hover{background:var(--surface-2)}
+.today-btn{
+  margin-left:auto; font-size:13px; font-weight:700; padding:8px 16px; border-radius:999px;
+  border:1px solid var(--line-strong); background:var(--surface); color:var(--text-2);
+}
+.legend{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:2px 0 12px; font-size:12px; color:var(--muted); font-weight:600}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%; display:inline-block}
+.lg-ann{background:var(--accent)} .lg-visit{background:var(--mint)} .lg-due{background:var(--pink)}
+.cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.dow{text-align:center; font-size:12px; font-weight:700; color:var(--muted); padding:4px 0 6px}
+.dow.sun{color:#e05656} .dow.sat{color:#5577d6}
+.cell{
+  position:relative; min-height:58px; border-radius:12px; border:1px solid var(--line);
+  background:var(--surface); padding:6px 7px; text-align:left; display:flex; flex-direction:column; gap:5px;
+  transition:background .15s ease, border-color .15s ease;
+}
+@media(min-width:760px){.cell{min-height:74px; padding:8px 9px}}
+.cell.blank{border-color:transparent; background:transparent; pointer-events:none}
+.cell:hover{border-color:var(--line-strong); background:var(--surface-2)}
+.cell.today{border-color:color-mix(in srgb, var(--accent) 40%, transparent)}
+.cell.sel{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent); background:var(--surface-2)}
+.cell .num{font-size:12.5px; font-weight:700; color:var(--text-2)}
+.cell.sun .num{color:#e05656} .cell.sat .num{color:#5577d6}
+.cell .cdots{display:flex; gap:3px; flex-wrap:wrap}
+.cell .cdots i{width:6px;height:6px;border-radius:50%}
+.day-list{margin-top:20px; border-top:1px solid var(--line); padding-top:16px}
+.day-head{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+.day-head h3{margin:0; font-size:16px; letter-spacing:-.02em}
+.day-events{display:flex; flex-direction:column; gap:8px}
+.day-ev{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; text-align:left;
+}
+.day-ev .ev-main{min-width:0}
+.day-ev .ev-site{display:block; font-size:12px; font-weight:700; color:var(--accent-text)}
+.day-ev .ev-name{display:block; font-size:13.5px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ev-tag{font-size:11px; font-weight:800; padding:4px 8px; border-radius:999px}
+.ev-tag.ann{background:var(--accent-soft); color:var(--accent-text)}
+.ev-tag.visit{background:var(--mint-soft); color:var(--mint-text)}
+.ev-tag.due{background:var(--pink-soft); color:var(--pink-text)}
+.day-empty{font-size:13px; color:var(--muted); padding:14px; text-align:center; background:var(--surface-2); border-radius:12px}
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:26px; padding-top:16px; border-top:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.foot-left{display:flex; flex-direction:column; gap:3px}
+.save-line{display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted)}
+.save-line .live{width:7px;height:7px;border-radius:50%; background:var(--mint); box-shadow:0 0 0 3px color-mix(in srgb, var(--mint) 18%, transparent)}
+.base-line{font-size:11px; color:var(--muted-2)}
+.foot-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ghost-btn{
+  font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:10px;
+  border:1px solid var(--line-strong); background:var(--surface); color:var(--text-2);
+}
+.ghost-btn:hover{background:var(--surface-2)}
+.ghost-btn.danger{color:var(--red); border-color:color-mix(in srgb, var(--red) 30%, var(--line))}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px);
+  background:#2a2639; color:#fff; font-size:13px; font-weight:600; padding:11px 18px; border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:all .25s ease; z-index:120;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- modal ---------- */
+.overlay{
+  position:fixed; inset:0; background:rgba(14,12,24,.55); backdrop-filter:blur(3px);
+  z-index:100; display:flex; align-items:flex-end; justify-content:center; padding:0;
+  animation:fade .18s ease;
+}
+@media(min-width:640px){.overlay{align-items:center; padding:24px}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{
+  width:100%; max-width:560px; max-height:92vh; overflow:auto; background:var(--surface);
+  border-radius:22px 22px 0 0; padding:18px 20px 22px; box-shadow:var(--shadow-lg);
+  animation:slide .22s ease;
+}
+@media(min-width:640px){.sheet{border-radius:20px}}
+@keyframes slide{from{transform:translateY(24px); opacity:.6}to{transform:translateY(0); opacity:1}}
+.sheet-head{display:flex; align-items:flex-start; gap:10px; margin-bottom:14px}
+.sheet-head h3{margin:0; font-size:18px; letter-spacing:-.02em; line-height:1.3; word-break:keep-all}
+.close-btn{margin-left:auto; width:32px;height:32px;border-radius:50%; background:var(--surface-3); display:grid;place-items:center; color:var(--muted); flex:0 0 auto; font-size:15px}
+.field{margin:12px 0}
+.field > label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px}
+.field input[type=text], .field input[type=date], .field input[type=url], .field select, .field textarea{
+  width:100%; border:1px solid var(--line); background:var(--surface-2); border-radius:10px;
+  padding:10px 12px; outline:none; color:var(--text); font-size:14px;
+}
+.field textarea{min-height:88px; resize:vertical; line-height:1.5}
+.field-hint{font-size:11.5px; color:var(--muted-2); margin-top:6px; line-height:1.5; word-break:keep-all}
+.field input:focus, .field select:focus, .field textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent)}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.steps-edit{display:flex; flex-wrap:wrap; gap:6px}
+.step-chip{
+  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;
+  border:1px solid var(--line-strong); background:var(--surface-2); color:var(--muted);
+  padding:7px 11px; border-radius:999px;
+}
+.step-chip.on{background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 30%, transparent); color:var(--accent-text)}
+.step-chip input{display:none}
+.detail-box{background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:12px; font-size:12.5px; color:var(--muted); line-height:1.6; word-break:keep-all}
+.detail-box b{color:var(--text-2)}
+.sheet-actions{display:flex; align-items:center; gap:8px; margin-top:18px}
+.sheet-actions .primary-btn{flex:1; justify-content:center; padding:13px}
+.sheet-actions .del{margin-left:auto; font-size:12px; color:var(--red); font-weight:700; padding:8px}
+.dl-inline{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.mini-badge{font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--surface-3); color:var(--muted)}
+.hide{display:none !important}
+
+/* ---------- small phones ---------- */
+@media(max-width:520px){
+  .topbar-in{padding:10px 14px; gap:8px}
+  .brand{gap:9px}
+  .brand-icon{width:34px;height:34px;font-size:17px;border-radius:11px}
+  .brand-text h1{font-size:16px; letter-spacing:-.03em}
+  .brand-text p{font-size:11px}
+  .brand-text .sep{margin:0 4px}
+  .primary-btn{padding:9px 13px;font-size:13px;gap:4px}
+  .icon-btn{width:34px;height:34px;font-size:15px}
+  .wrap{padding:0 14px 26px}
+  .blog-card{padding:12px 14px; gap:10px}
+  .blog-card .grow{flex:1 1 120px}
+  .blog-card .url{font-size:13.5px}
+  .copy-btn{padding:7px 12px;font-size:12.5px}
+  .kpi-grid{gap:10px}
+  .kpi{padding:13px 12px 11px 16px}
+  .kpi .k-value{font-size:26px}
+  .kpi .k-label{font-size:12px}
+  .panel{padding:14px 14px}
+  .up-row{grid-template-columns:46px 58px minmax(0,1fr); gap:8px}
+  .up-site{display:none}
+  .up-name{font-size:13.5px}
+  .segmented button{padding:7px 16px}
+  .filters{gap:7px}
+  .cal-title{font-size:17px; min-width:104px}
+  .cell{min-height:46px; padding:5px 5px}
+  .cell .num{font-size:11.5px}
+  .day-ev{padding:9px 10px; gap:8px}
+  .sheet{padding:16px 16px 20px}
+}
+@media(max-width:430px){
+  .brand-icon{width:32px;height:32px;font-size:16px}
+  .brand-text h1{font-size:14.5px}
+  .brand-text p{font-size:10.5px}
+  .primary-btn{padding:8px 11px;font-size:12.5px}
+  .topbar-in{padding:9px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-icon">📋</div>
+      <div class="brand-text">
+        <h1>체험단 일정 · 리뷰 관리</h1>
+        <p><span id="todayLabel">2026년 11월 27일 (금)</span><span class="sep">·</span>성남<span class="sep">·</span>ekgml927</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
+      <button class="primary-btn" id="addBtn">+ 새 캠페인</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="blog-card">
+    <div class="grow">
+      <div class="label">신청 블로그 (고정)</div>
+      <div class="url">https://blog.naver.com/ekgml927</div>
+    </div>
+    <button class="copy-btn" id="copyBtn">주소 복사</button>
+  </section>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="panel">
+    <div class="up-head">
+      <h2>다가오는 7일</h2>
+      <span class="count-pill" id="upCount">0건</span>
+    </div>
+    <div id="upRows"></div>
+    <button class="more-btn hide" id="upMore"></button>
+  </section>
+
+  <div class="viewbar">
+    <div class="segmented" id="tabs">
+      <button data-view="list" class="active">목록</button>
+      <button data-view="cal">캘린더</button>
+    </div>
+    <div class="view-meta" id="viewMeta"></div>
+  </div>
+
+  <div id="listView">
+    <div class="filters">
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="캠페인 · 사이트 · 메모 검색" autocomplete="off">
+      </div>
+      <div class="sel"><select id="fStatus"></select></div>
+      <div class="sel"><select id="fSite"></select></div>
+      <div class="sel"><select id="fType"></select></div>
+      <div class="sel"><select id="fSort"></select></div>
+    </div>
+    <div class="viewbar" style="margin-top:12px">
+      <span class="quick-chip" id="quickChip"></span>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+
+  <div id="calendarView" class="hide">
+    <div class="panel" style="margin-top:14px">
+      <div class="cal-head">
+        <button class="nav-btn" id="prevM" aria-label="이전 달">‹</button>
+        <h2 class="cal-title" id="calTitle">2026년 11월</h2>
+        <button class="nav-btn" id="nextM" aria-label="다음 달">›</button>
+        <button class="today-btn" id="calToday">오늘</button>
+      </div>
+      <div class="legend">
+        <span><i class="lg-ann"></i>발표일</span>
+        <span><i class="lg-visit"></i>예약·방문일</span>
+        <span><i class="lg-due"></i>리뷰 마감일</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="day-list">
+        <div class="day-head">
+          <h3 id="dayTitle">2026년 11월 27일 (금)</h3>
+          <span class="count-pill" id="dayCount">0건</span>
+        </div>
+        <div class="day-events" id="dayEvents"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-left">
+      <div class="save-line"><span class="live"></span><span id="saveLine">이 브라우저에 자동 저장돼요</span></div>
+      <div class="base-line">데이터 기준 2026-11-27 16:10 확인 · 어디야 콩가원·쁘이치킨 선정 · 비타란 배송형 선정 반영</div>
+    </div>
+    <div class="foot-actions">
+      <button class="ghost-btn" id="exportBtn">JSON 내보내기</button>
+      <button class="ghost-btn" id="importBtn">JSON 불러오기</button>
+      <button class="ghost-btn danger" id="resetBtn">초기화</button>
+      <input type="file" id="importFile" accept="application/json,.json" class="hide">
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+/* ============================================================
+   체험단 데이터 — ekgml927 · 2026-11-27 15:40 기준
+   출처: memory/topics/naver-blog/docs/campaigns.md,
+        downloads/campaign-check-2026-11-27.md,
+        downloads/brandconnect-teamketo-2026-11-27.md,
+        downloads/eodiya-2-selected-2026-11-27.md,
+        downloads/apply-2026-11-27|26|25|24/*
+   ============================================================ */
+const DEFAULT_STEPS = [false,false,false,false,false];
+
+const SEED = [
+  /* ================= 선정 · 진행중 ================= */
+  {
+    id:'abyss', name:'어비스 래빗', site:'리뷰플레이스', type:'방문형', status:'selected',
+    ann:'2026-11-19', visit:null, due:'2026-12-06', applied:'2026-11-19', cid:'320315',
+    offer:'음료 2잔 + 디저트 (2만 원 한도)',
+    memo:[
+      '최소 2일 전 네이버 플레이스 예약 필수 — 예약 시 "[리플]" 기재 · 010-3380-0915',
+      '평일 11~14시 제외 · 주말 방문 가능',
+      '블로그 1,000자 · 사진 15장 · 동영상 · 지도 + 네이버 방문자 리뷰'
+    ],
+    link:'https://www.reviewplace.co.kr/pr/?id=320315', steps:[false,false,false,false,false],
+    note:'판교 알파리움 카페 · 예약 미확인'
+  },
+  {
+    id:'nopo', name:'노포숯불 남위례역점', site:'포포몬', type:'방문형', status:'selected',
+    ann:'2026-11-20', visit:null, due:'2026-12-08', applied:'2026-11-20', cid:'347290',
+    offer:'5만 원 식사권 (2인)',
+    memo:[
+      '문자 예약 필수 010-3185-6742 · 월~금만 방문',
+      '2,000자 · 사진 20장 + 영수증 리뷰',
+      "방문 후 '방문확인' 필요 · 예약 미확인"
+    ],
+    link:'https://popomon.com/next/campaign/347290', steps:[false,false,false,false,false],
+    note:'남위례역 · 주차 확인'
+  },
+  {
+    id:'greencook', name:'그린쿡', site:'포포몬', type:'방문형', status:'selected',
+    ann:'2026-11-26', visit:'2026-11-27', due:'2026-12-10', applied:'2026-11-26', cid:'352479',
+    offer:'무한리필 2인 + 음료 2개 (5.4만 원 상당)',
+    memo:[
+      '오늘 18:30 방문 예정 · 삼평동 우림더블유시티 지하1층',
+      '평일 17:20~22:00만 (주말·공휴일 휴무) · 예약 필수 010-3368-2883',
+      "방문 후 '방문확인' 버튼 필수 · 5시 이후 6시간 무료주차"
+    ],
+    link:'https://popomon.com/next/campaign/352479', steps:[true,false,false,false,false],
+    note:'예약 완료 · 오늘 18:30'
+  },
+  {
+    id:'kongawon', name:'콩가원 4차', site:'어디야', type:'방문형', status:'selected',
+    ann:'2026-11-27', visit:null, due:'2026-12-11', applied:'2026-11-20', cid:'141456',
+    offer:'3코스 중 택1 (두부짜글이+솥밥+생선 / 맛보기보쌈+단품2 / 콩가원밥상)',
+    memo:[
+      '오늘 선정 확인 · 당일 예약 불가, 방문 1~3일 전 031-754-3777 예약',
+      '매일 14~19시 방문 (19시까지 도착) · 무료 주차',
+      '사진 15장 · 1,000자 · 네이버 지도 링크 필수'
+    ],
+    link:'https://odiya.kr/detail.php?number=141456&category=829', steps:[false,false,false,false,false],
+    note:'수정구 시흥동 · 차 13분 · 예약 문자 필요'
+  },
+  {
+    id:'ppui', name:'쁘이치킨 4차', site:'어디야', type:'방문형', status:'selected',
+    ann:'2026-11-27', visit:null, due:'2026-12-11', applied:'2026-11-20', cid:'141758',
+    offer:'치킨 1마리 무료 (추가 메뉴·음료는 실비)',
+    memo:[
+      '오늘 선정 확인 · 당일 예약 불가, 1~3일 전 0507-1441-0613 예약',
+      '영업 16:00~05:00 (최근 후기 기준 17:00) · 연중무휴',
+      '사진 15장 · 1,000자 · 네이버 지도 링크 필수'
+    ],
+    link:'https://odiya.kr/detail.php?number=141758&category=829', steps:[false,false,false,false,false],
+    note:'복정동 · 차 11분 · 예약 문자 필요'
+  },
+  {
+    id:'teamketo', name:'팀키토 저포드맵 도시락 4종', site:'네이버 브랜드 커넥트', type:'배송형', status:'selected',
+    ann:'2026-11-20', visit:null, due:'2026-12-23', applied:'2026-11-16', cid:'1017893717089826',
+    offer:'저포드맵 도시락 4종 × 4개 (35,600원 상당)',
+    memo:[
+      '소비기한 12/17 — 그 전에 4종 촬영 끝내고 12/23까지 제출',
+      "'저포드맵' 표기 (저포드랩 아님) · '팀키토'·'저포드맵 도시락' 본문 각 5회 이상",
+      '구매링크 https://vo.la/aiVVQjo 마지막 줄 필수 · 협찬 문구 필수'
+    ],
+    link:'https://brandconnect.naver.com/963425368200672/campaign/1017893717089826/info', steps:[false,false,false,false,false],
+    note:'제품 소비기한 12/17 · 배송 알림 확인 필요'
+  },
+  {
+    id:'vitaran', name:'비타란 엑소좀 PDRN MNM 슬리핑 캡슐 크림', site:'구글폼(개별)', type:'배송형', status:'selected',
+    ann:'2026-11-27', visit:null, due:'2026-12-02',
+    offer:'98,000원 상당 슬리핑 캡슐 크림',
+    memo:[
+      '11/27 선정 · 개별(구글폼) 배송형 체험단 — 배송 대기',
+      '블로그 포스팅 1회 또는 인스타그램 1회',
+      '리뷰 마감 목표 12/02 (사용자 지정) — 그전에 수령·촬영 필요'
+    ],
+    link:'https://smartstore.naver.com/vitaran', steps:[false,false,false,false,false],
+    note:'11/27 선정 · 마감 목표 12/02'
+  },
+
+  /* ================= 완료 ================= */
+  {
+    id:'haesungdang', name:'해성당', site:'리뷰노트', type:'방문형', status:'done',
+    ann:'2026-11-18', visit:null, due:'2026-12-03', applied:'2026-11-18', cid:'1529252',
+    offer:'전메뉴 택2 (오삼·소불고기 제외)',
+    memo:[
+      '11/26 리뷰 URL 등록 완료 — 플랫폼 "수정하기" 상태로 제출 확인',
+      '월~금 17:30~19:00만 · 판교역 삼환하이펙스A동',
+      '사진 15장 · 1,000자 · 영상/GIF · 지도 · 공정위 표기'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1529252', steps:[true,true,true,true,true],
+    note:'리뷰 등록 완료 (11/26)'
+  },
+
+  /* ================= 발표 대기 ================= */
+  {
+    id:'woojoo', name:'우주파스타 성남본점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-07', visit:null, due:'2026-12-20', applied:'2026-11-27', applyClose:'2026-12-06', cid:'1563199',
+    offer:'파스타 + 사이드 + 음료 (25,000원 상당 · 1인 가능)',
+    memo:[
+      '수정구 수정로 180 (신흥동) · 11:00~22:00, 14~18시 진행 불가',
+      '당일 예약·방문 불가 · 담당자와 일정 조율',
+      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1563199', steps:[false,false,false,false,false],
+    note:'11/27 신청 (9/20) · 집에서 가장 가까움'
+  },
+  {
+    id:'commune', name:'커뮨타코 분당서현본점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-07', visit:null, due:'2026-12-20', applied:'2026-11-27', applyClose:'2026-12-06', cid:'1561715',
+    offer:'파히타 바르바코아 + 1/2 멕시칸치즈프라이 (42,800원)',
+    memo:[
+      '토·일 18:00~20:00만 · 예약 문자 필수 (이름·날짜·시간·인원)',
+      '마감일(12/20) 당일 체험 불가 · 포장 불가 · 일정 변경 협의 불가',
+      '넓은 무료주차 · 지정 문구 8개 항목'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1561715', steps:[false,false,false,false,false],
+    note:'11/27 신청 (29/8)'
+  },
+  {
+    id:'kidsbay', name:'키즈베이 위례점', site:'포포몬', type:'방문형', status:'pending',
+    ann:'2026-12-23', visit:null, due:'2027-01-14', applied:'2026-11-27', applyClose:'2026-12-23', cid:'351001',
+    offer:'키즈카페 종일권 (500평 · 튜브썰매·짚라인·회전목마)',
+    memo:[
+      '상시 선정 · 모집 12/23까지 · 예약은 매장 0507-1354-3180 프리패스',
+      '선정 후 1일 내 예약 확정 없으면 자동 취소',
+      '사진·영상 10개 이상 · 해시태그 9개 · 6개월 공개 유지'
+    ],
+    link:'https://popomon.com/next/campaign/351001', steps:[false,false,false,false,false],
+    note:'11/27 신청 (19/20) · 헌릉로 999'
+  },
+  {
+    id:'eottum', name:'으뜸플러스안경 성남산성역점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-26', applyClose:'2026-12-05', cid:'1556054',
+    offer:'안경테 + 안경렌즈 5만 원 상당 (초과분 본인 부담)',
+    memo:[
+      '산성역 포레스티아 동문상가 2층 · 매일 10:00~20:00',
+      '당일 예약·방문 가능 (주말 혼잡) · 손님·안경사 얼굴 모자이크',
+      '맞춘 안경과 실제 결제 가격 기재 · 사진 15장·1,000자·지도·영상·공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1556054', steps:[false,false,false,false,false],
+    note:'11/26 신청 (7/3) · 집에서 차 5~8분'
+  },
+  {
+    id:'handon', name:'한돈곳간 분당정자점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-26', applyClose:'2026-12-05', cid:'1559040',
+    offer:'7만 원 자유이용권 + 5,000P',
+    memo:[
+      '1일 1팀 예약제 · 당일 예약 불가 (정자역 엠코헤리츠)',
+      '매일 12:00~21:00 · 300시간 웻에이징 · 72시간 드라이에이징',
+      '클립 15초 필수 · 사진 15장 · 1,000자 · 지도 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1559040', steps:[false,false,false,false,false],
+    note:'11/26 신청 (41/2)'
+  },
+  {
+    id:'gukmin', name:'국민한우집 서판교직영점', site:'포포몬', type:'방문형', status:'pending',
+    ann:'2026-11-29', visit:null, due:'2026-12-20', applied:'2026-11-26', applyClose:'2026-11-29', cid:'350323',
+    offer:'한우불고기특 2인분 (44,000원 상당)',
+    memo:[
+      '상시 선정 · 모집 11/29까지 · 평일 11:00~20:45 (월요일 불가)',
+      '예약 필수 ("포포몬 체험단" 명시) · 1일 내 미확정 시 자동 취소',
+      '사진 10장 + 동영상 · 찾아오는 길 30초 영상'
+    ],
+    link:'https://popomon.com/next/campaign/350323', steps:[false,false,false,false,false],
+    note:'11/26 신청 (13/10) · 운중동'
+  },
+  {
+    id:'coffeelib', name:'커피랑도서관 분당서현점', site:'포포몬', type:'방문형', status:'pending',
+    ann:'2026-12-02', visit:null, due:'2026-12-09', applied:'2026-11-26', applyClose:'2026-12-02', cid:'351741',
+    offer:'3만 원 상당 스터디룸 3시간 또는 자유석 30시간',
+    memo:[
+      '상시 선정 · 모집 12/2까지 · 서현역 도보 5분',
+      '예약 없이 바로 방문 가능',
+      '본문 1,300자 · 사진+동영상 10장 이상 · 위치·운영시간 필수'
+    ],
+    link:'https://popomon.com/next/campaign/351741', steps:[false,false,false,false,false],
+    note:'11/26 신청 (4/7)'
+  },
+  {
+    id:'perro', name:'페로어페로 위례', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-05', visit:null, due:'2026-12-18', applied:'2026-11-25', cid:'1556041',
+    offer:'콥샐러드 + 미니팬케이크 + 오늘의 와인 1잔',
+    memo:[
+      '월~금 17~21시 영업 · 하루 전 문자 예약',
+      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1556041', steps:[false,false,false,false,false],
+    note:'11/25 신청 (8/5)'
+  },
+  {
+    id:'okoge', name:'오코게', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1559989',
+    offer:'누룽지 샤브샤브 2인 기준 (등심·해물·해물우동 중 택2)',
+    memo:[
+      '월~토 13:30~19:30 · 문자 예약',
+      '수내동 · 2인 기준 · 사진 15장 · 1,000자 · 지도 · 영상'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1559989', steps:[false,false,false,false,false],
+    note:'11/25 신청 (10/5)'
+  },
+  {
+    id:'pangyojip', name:'판교집 서판교직영점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1560267',
+    offer:'판교집세트A (꽃삼겹·쫄목살·껍데기·계란찜) + 맛보기 육회',
+    memo:[
+      '월~목 13~20시 (14~17시 브레이크) · 문자 예약',
+      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1560267', steps:[false,false,false,false,false],
+    note:'11/25 신청 (10/10)'
+  },
+  {
+    id:'bundanggrill', name:'분당그릴', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1558788',
+    offer:'5만 원 식사권',
+    memo:[
+      '미금역 근처 · 평일 16~17:30 방문 · 하루 전 예약',
+      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1558788', steps:[false,false,false,false,false],
+    note:'11/25 신청 (25/20)'
+  },
+  {
+    id:'yatap8', name:'야탑8돈', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1559220',
+    offer:'삼겹 2인분 + 목살 1인분 (51,000원)',
+    memo:[
+      '17~20시 방문 시간에 맞춰 일정 조율',
+      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1559220', steps:[false,false,false,false,false],
+    note:'11/25 신청 (44/15)'
+  },
+  {
+    id:'gome', name:'고메스퀘어 성남세이브존점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1568036',
+    offer:'2인 식사권 6만 원 상당',
+    memo:[
+      '신흥동 세이브존 내 프리미엄 뷔페 · 평일 점심~저녁',
+      '당일 예약 불가 · 담당자와 일정 조율',
+      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1568036', steps:[false,false,false,false,false],
+    note:'11/25 신청 (41/20)'
+  },
+  {
+    id:'daejjok', name:'직화 대쪽갈비 성남본점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1558784',
+    offer:'쪽갈비 2인분 + 라면/주먹밥 (43,000~44,000원 상당)',
+    memo:[
+      '13시 30분 이후 방문으로 일정 조율 · 태평역 근처',
+      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1558784', steps:[false,false,false,false,false],
+    note:'11/25 신청 (39/15)'
+  },
+  {
+    id:'jungang', name:'판교 중앙국밥', site:'포포몬', type:'방문형', status:'pending',
+    ann:'2026-11-29', visit:null, due:'2026-12-13', applied:'2026-11-25', applyClose:'2026-11-29', cid:'350251',
+    offer:'4만 원 상당 세트 (탕2+무침 / 탕1+수육 / 탕1+뼈찜 중 택1, 2인)',
+    memo:[
+      '상시 선정 · 모집 11/29까지 · 예약 필수',
+      '세트 3가지 중 택1 · 2인 방문'
+    ],
+    link:'https://popomon.com/next/campaign/350251', steps:[false,false,false,false,false],
+    note:'11/25 신청 (7/10)'
+  },
+  {
+    id:'haibo', name:'하이보 판교점', site:'포포몬', type:'방문형', status:'pending',
+    ann:'2026-12-01', visit:null, due:'2026-12-15', applied:'2026-11-25', applyClose:'2026-12-01', cid:'351390',
+    offer:'5만 원 상당 식사권',
+    memo:[
+      '상시 선정 · 모집 12/1까지 · 예약 필수',
+      '판교역 · 2인 방문'
+    ],
+    link:'https://popomon.com/next/campaign/351390', steps:[false,false,false,false,false],
+    note:'11/25 신청 (19/20)'
+  },
+  {
+    id:'roaster', name:'로스터버거', site:'포포몬', type:'방문형', status:'pending',
+    ann:'2026-12-02', visit:null, due:'2026-12-16', applied:'2026-11-25', applyClose:'2026-12-02', cid:'351952',
+    offer:'3만 원 상당 햄버거·피자',
+    memo:[
+      '상시 선정 · 모집 12/2까지 · 예약 없이 방문',
+      '사진 가득 담은 수제버거·피자 후기'
+    ],
+    link:'https://popomon.com/next/campaign/351952', steps:[false,false,false,false,false],
+    note:'11/25 신청 (3/9)'
+  },
+  {
+    id:'kkambo', name:'깜보 모란점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-04', visit:null, due:'2026-12-17', applied:'2026-11-24', cid:'1554345',
+    offer:'삼삼/돼지/목삼겹 스페셜 중 1개 (35,900~39,000원)',
+    memo:[
+      '월~일 16:30~22:30 · 당일 예약·방문 불가',
+      '1차(11-19) 미선정 후 새 회차(11/23~12/3) 재신청',
+      '사진 15장 · 1,000자 · 지도 · 동영상'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1554345', steps:[false,false,false,false,false],
+    note:'11/24 신청 (38/15)'
+  },
+  {
+    id:'goban', name:'고반식당 미금역점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-04', visit:null, due:'2026-12-17', applied:'2026-11-24', cid:'1553808',
+    offer:'자유식사권 5만 원',
+    memo:[
+      '매일 17:00~19:00 · 당일 예약 불가',
+      '콜키지 무료 · 지하주차 2시간 무료 · 숙성 한돈',
+      '사진 15장 · 1,000자 · 지도 · 동영상'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1553808', steps:[false,false,false,false,false],
+    note:'11/24 신청 (82/5)'
+  },
+  {
+    id:'cheonggye', name:'청계산수타짬뽕', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-05', visit:null, due:'2026-12-18', applied:'2026-11-24', cid:'1556100',
+    offer:'3만 원 체험권 (2인)',
+    memo:[
+      '전 요일 10:30~20:00 · 당일 예약·방문 불가',
+      '분당구 판교동 621-2',
+      '사진 15장 · 1,000자 · 지도 · 동영상'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1556100', steps:[false,false,false,false,false],
+    note:'11/24 신청 (35/4)'
+  },
+  {
+    id:'chuncheon', name:'전통춘천닭갈비 모란점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-05', visit:null, due:'2026-12-18', applied:'2026-11-24', cid:'1556014',
+    offer:'닭갈비 2인분 + 사리1 + 볶음밥1 (36,000원)',
+    memo:[
+      '금·토 18:00~21:00 · 당일 예약 가능',
+      '클립 15초 이상 필수 (5,000P) · 해시태그·지도·유료광고 표시'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1556014', steps:[false,false,false,false,false],
+    note:'11/24 신청 (23/4)'
+  },
+  {
+    id:'yukbujang', name:'육부장의 한입쌈 모란점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:null, visit:null, due:null, applied:'2026-11-17', cid:'1542970',
+    offer:'제공 내역 기록 없음',
+    memo:[
+      '선정 마감 11/26 경과 · 플랫폼 결과 미게시 (11-27 확인)',
+      '지원 99 / 모집 3 · 알림함 확인 필요'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1542970', steps:[false,false,false,false,false],
+    note:'발표 결과 미반영 · 확인 중'
+  },
+
+  /* ================= 미선정 ================= */
+  {id:'r01', name:'봉고기 정육식당', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1539676', note:'알림 확인 (11-23)'},
+  {id:'r02', name:'교촌치킨 야탑역점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1543124', note:'알림 확인 (11-23)'},
+  {id:'r03', name:'보배반점 성남금광점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1537248', note:'알림 확인 (11-23)'},
+  {id:'r04', name:'고향엄마손 생 바지락 칼국수 성남시청 직영점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1537192', note:'알림 확인 (11-23)'},
+  {id:'r05', name:'나나방콕 위례점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1536226', note:'알림 확인 (11-23)'},
+  {id:'r06', name:'꼬숩다 누룽지 닭죽 신흥점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-24', cid:'1544316', note:'알림 확인 (11-24)'},
+  {id:'r07', name:'성복동집 야탑직영점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-24', cid:'1543806', note:'알림 확인 (11-24)'},
+  {id:'r08', name:'치미치미 수진역점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-24', cid:'1540289', note:'알림 확인 (11-24)'},
+  {id:'r09', name:'킨다네베이크샵', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-25', cid:'1542856', note:'알림 확인 (11-25)'},
+  {id:'r10', name:'도란도란곱창 모란점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-25', cid:'1541298', note:'알림 확인 (11-25)'},
+  {id:'r11', name:'수수커피 판교알파돔', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r12', name:'라쿤피자 단대오거리', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r13', name:'탄마루 위례', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r14', name:'오브리', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r15', name:'잭슨피자 위례', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r16', name:'미돈', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r17', name:'수수케이', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r18', name:'육집 참숯소갈비', site:'리뷰노트', type:'방문형', status:'rejected', date:null, note:'11-20 이전 정리'},
+  {id:'r19', name:'호랑이키친', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-22', note:'미선정 확인'},
+  {id:'r20', name:'그립비 팝업', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-22', note:'미선정 확인'},
+  {id:'r21', name:'피자페이스오프 위례', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-22', note:'미선정 확인'},
+  {id:'r22', name:'하이보 위례', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-23', cid:'346741', note:'모집 마감 11-23 · 미선정'},
+  {id:'r23', name:'파채꽃도리탕', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-23', cid:'346450', note:'모집 마감 11-23 · 미선정'},
+  {id:'r24', name:'키즈베이 위례점 (구 캠페인)', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-23', cid:'333676', note:'모집 마감 11-23 · 미선정 (신규 351001은 신청)'},
+  {id:'r25', name:'트윙클 부츠', site:'리뷰플레이스', type:'배송형', status:'rejected', date:'2026-11-26', cid:'321905', note:'발표 11-26 · 미선정 (펄블랙 180mm)'},
+  {id:'r26', name:'현미오트링 3종', site:'리뷰플레이스', type:'배송형', status:'rejected', date:'2026-11-26', cid:'321750', note:'발표 11-26 · 미선정'},
+  {id:'r27', name:'고고다이노EX 안양과천점', site:'리뷰플레이스', type:'방문형', status:'rejected', date:'2026-11-26', note:'모집 종료 · 미선정 확정'},
+  {id:'r28', name:'담소나루 3차', site:'디너의여왕', type:'방문형', status:'rejected', date:'2026-11-26', cid:'1646329', note:'발표 11-26 · 미선정'},
+  {id:'r29', name:'폴프랜즈 크리스마스 신상 양말', site:'레뷰', type:'배송형', status:'rejected', date:'2026-11-24', note:'발표 11-24 · 미선정'},
+  {id:'r30', name:'위례 스콜라몬테소리', site:'레뷰', type:'방문형', status:'rejected', date:'2026-11-24', note:'발표 11-24 · 미선정'},
+  {id:'r31', name:'하뚱 워크북', site:'마멘토리', type:'배송형', status:'rejected', date:'2026-11-25', cid:'556', note:'발표 11-24 · 미선정 확정'},
+  {id:'r32', name:'10홀 올인원 우산스탠드', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r33', name:'키즈위드 성경사운드북', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r34', name:'하이웰 초유 츄어블', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r35', name:'닥터바이오 센시티브 로션&오일', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r36', name:'드림아트 (1)', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r37', name:'드림아트 (2)', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r38', name:'키즈실버 미아방지', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r39', name:'강릉은정한과', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r40', name:'강화섬 쌀소금', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r41', name:'슈틸루스터 이어폰', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r42', name:'GAPLESS 보리차', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r43', name:'프레벨롱 과일퓨레', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:null, note:'진행 완료 · 미선정'},
+  {id:'r44', name:'시나몬샵', site:'네이버 브랜드 커넥트', type:'배송형', status:'rejected', date:'2026-11-23', note:'11-23 미선정 알림'}
+];
+
+const STATUS_META = {
+  selected:{label:'선정', group:'선정 · 진행중', badge:'b-selected', color:'var(--mint)'},
+  pending:{label:'발표대기', group:'발표 대기', badge:'b-pending', color:'var(--amber)'},
+  done:{label:'완료', group:'완료', badge:'b-done', color:'var(--accent)'},
+  rejected:{label:'미선정', group:'미선정', badge:'b-rejected', color:'#9c97ae'}
+};
+const GROUP_ORDER = ['selected','pending','done','rejected'];
+const WEEK_KO = ['일','월','화','수','목','금','토'];
+const STORE_KEY = 'campaignDashboard.ekgml927.v1';
+const THEME_KEY = 'campaignDashboard.theme';
+const FOLD_KEY = 'campaignDashboard.fold';
+
+/* ---------------- 날짜 유틸 ---------------- */
+function parseISO(s){ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function startOfDay(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+function today(){ return startOfDay(new Date()); }
+function diffDays(from,to){ return Math.round((startOfDay(to)-startOfDay(from))/86400000); }
+function fmtMD(s){ const d=parseISO(s); if(!d) return ''; return (d.getMonth()+1)+'/'+d.getDate(); }
+function fmtKR(d){ return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WEEK_KO[d.getDay()]+')'; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------------- 상태 ---------------- */
+let state = {
+  campaigns: [],
+  view: 'list',
+  q: '',
+  fStatus: 'all',
+  fSite: 'all',
+  fType: 'all',
+  fSort: 'auto',
+  quick: null,            // null | 'annToday' | 'dueSoon'
+  upExpanded: false,
+  calYear: null, calMonth: null,
+  selectedDate: null,
+  fold: {},
+  removed: []
+};
+
+function load(){
+  let list = null, removed = [];
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const obj = JSON.parse(raw);
+      if(obj && Array.isArray(obj.campaigns)) list = obj.campaigns;
+      if(obj && Array.isArray(obj.removed)) removed = obj.removed;
+    }
+  }catch(e){}
+  if(!list){ list = JSON.parse(JSON.stringify(SEED)); }
+  // 새 배포본의 기본 항목은 기존 저장본에 없으면 합쳐 넣는다(직접 지운 항목은 제외)
+  const haveIds = new Set(list.map(c=>c.id));
+  SEED.forEach(s=>{
+    if(!haveIds.has(s.id) && removed.indexOf(s.id)<0){
+      haveIds.add(s.id);
+      list.push(JSON.parse(JSON.stringify(s)));
+    }
+  });
+  state.removed = removed;
+  // 기본값 보정
+  list.forEach(c=>{
+    if(!Array.isArray(c.steps) || c.steps.length!==5){ c.steps=[false,false,false,false,false]; }
+    if(c.memo && !Array.isArray(c.memo)) c.memo = String(c.memo).split('\n');
+  });
+  state.campaigns = list;
+  const t = today();
+  state.calYear = t.getFullYear(); state.calMonth = t.getMonth();
+  state.selectedDate = iso(t);
+  try{ state.fold = JSON.parse(localStorage.getItem(FOLD_KEY)||'{}') || {}; }catch(e){ state.fold={}; }
+}
+function save(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({version:2, savedAt:new Date().toISOString(), removed:state.removed||[], campaigns:state.campaigns}));
+    const d=new Date();
+    document.getElementById('saveLine').textContent =
+      '이 브라우저에 자동 저장돼요 · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' 저장';
+  }catch(e){}
+}
+
+/* ---------------- 테마 ---------------- */
+function applyTheme(mode){
+  const dark = mode==='dark';
+  document.documentElement.setAttribute('data-theme', dark?'dark':'light');
+  document.getElementById('themeBtn').textContent = dark?'☀️':'🌙';
+}
+function initTheme(){
+  let saved = null;
+  try{ saved = localStorage.getItem(THEME_KEY); }catch(e){}
+  if(saved==='dark'||saved==='light'){ applyTheme(saved); return; }
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  applyTheme(mq.matches?'dark':'light');
+  mq.addEventListener && mq.addEventListener('change', e=>{
+    if(!localStorage.getItem(THEME_KEY)) applyTheme(e.matches?'dark':'light');
+  });
+}
+
+/* ---------------- 이벤트 ---------------- */
+function eventsOf(c){
+  const evs=[];
+  if(c.ann) evs.push({type:'ann', date:c.ann});
+  if(c.visit) evs.push({type:'visit', date:c.visit});
+  if(c.due) evs.push({type:'due', date:c.due});
+  return evs;
+}
+const TYPE_KO = {ann:'발표', visit:'방문', due:'마감'};
+
+function ddayInfo(dateStr){
+  if(!dateStr) return null;
+  const d = diffDays(today(), parseISO(dateStr));
+  if(d===0) return {text:'D-DAY', cls:'today'};
+  if(d>0) return {text:'D-'+d, cls: d<=3?'soon':''};
+  return {text:'D+'+Math.abs(d), cls:'past'};
+}
+
+/* ---------------- KPI / 다가오는 7일 ---------------- */
+function selectedCount(){ return state.campaigns.filter(c=>c.status==='selected').length; }
+function writingCount(){ return state.campaigns.filter(c=>c.status==='selected' && c.steps && c.steps[3]).length; }
+function annTodayCount(){
+  const t = iso(today());
+  return state.campaigns.filter(c=>c.ann===t && c.status!=='rejected').length;
+}
+function dueSoonCount(){
+  return state.campaigns.filter(c=>c.status==='selected' && c.due && diffDays(today(),parseISO(c.due))>=0 && diffDays(today(),parseISO(c.due))<=14).length;
+}
+function rejectedCount(){ return state.campaigns.filter(c=>c.status==='rejected').length; }
+function doneCount(){ return state.campaigns.filter(c=>c.status==='done').length; }
+
+function renderKPI(){
+  const items = [
+    {key:'sel', cls:'k-selected', label:'선정 · 진행중', value:selectedCount(), sub:'선정 '+selectedCount()+' · 작성중 '+writingCount(), quick:'status:selected'},
+    {key:'ann', cls:'k-ann', label:'오늘 발표', value:annTodayCount(), sub: annTodayCount()>0?'바로 확인해 보세요':'오늘 예정 없음', quick:'annToday'},
+    {key:'due', cls:'k-due', label:'리뷰 마감 임박', value:dueSoonCount(), sub:'D-14 이내 마감', quick:'dueSoon'},
+    {key:'done', cls:'k-done', label:'완료', value:doneCount(), sub: doneCount()>0?'리뷰 등록 완료':'완료된 캠페인 없음', quick:'status:done'},
+    {key:'rej', cls:'k-rej', label:'미선정', value:rejectedCount(), sub:'확인 완료 '+rejectedCount()+'건', quick:'status:rejected'}
+  ];
+  const activeKey =
+    state.quick==='annToday'?'ann' : state.quick==='dueSoon'?'due' :
+    (state.fStatus==='selected'&&!state.quick)?'sel' :
+    (state.fStatus==='done'&&!state.quick)?'done' :
+    (state.fStatus==='rejected'&&!state.quick)?'rej' : '';
+  document.getElementById('kpiGrid').innerHTML = items.map(it=>`
+    <button class="kpi ${it.cls} ${activeKey===it.key?'active':''}" data-quick="${it.quick}">
+      <span class="k-label"><span class="k-dot"></span>${it.label}</span>
+      <span class="k-value">${it.value}</span>
+      <span class="k-sub">${it.sub}</span>
+    </button>`).join('');
+  document.querySelectorAll('.kpi').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const q = btn.dataset.quick;
+      if(q==='annToday'||q==='dueSoon'){
+        state.quick = state.quick===q?null:q;
+        state.fStatus='all';
+      }else{
+        const st = q.split(':')[1];
+        state.quick=null;
+        state.fStatus = state.fStatus===st?'all':st;
+        document.getElementById('fStatus').value = state.fStatus;
+      }
+      if(state.view!=='list'){ state.view='list'; syncTabs(); }
+      render();
+      document.getElementById('listView').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+
+function upcomingItems(){
+  const t = today();
+  const out=[];
+  state.campaigns.forEach(c=>{
+    if(c.status==='rejected'||c.status==='done') return;
+    eventsOf(c).forEach(ev=>{
+      const d = diffDays(t, parseISO(ev.date));
+      if(d>=0 && d<=7) out.push({c, ...ev, d});
+    });
+  });
+  const order={visit:0, ann:1, due:2};
+  out.sort((a,b)=> a.d-b.d || order[a.type]-order[b.type] || a.c.name.localeCompare(b.c.name,'ko'));
+  return out;
+}
+function renderUpcoming(){
+  const items = upcomingItems();
+  document.getElementById('upCount').textContent = items.length+'건';
+  const LIMIT = 6;
+  const shown = state.upExpanded? items : items.slice(0,LIMIT);
+  document.getElementById('upRows').innerHTML = shown.map(it=>{
+    const when = it.d===0?'오늘':'D-'+it.d;
+    return `<div class="up-row">
+      <span class="when ${it.d===0?'today':''}">${when}</span>
+      <span class="kind ${it.type}">${TYPE_KO[it.type]}</span>
+      <span class="up-name">${esc(it.c.name)}</span>
+      <span class="up-site">${esc(it.c.site)}</span>
+    </div>`;
+  }).join('') || '<div class="day-empty">7일 안에 잡힌 일정이 없어요</div>';
+  const more = document.getElementById('upMore');
+  if(items.length>LIMIT){
+    more.classList.remove('hide');
+    more.textContent = state.upExpanded ? '접기' : '외 '+(items.length-LIMIT)+'건 더 있어요';
+  }else{ more.classList.add('hide'); }
+}
+
+/* ---------------- 목록 ---------------- */
+function filterCampaigns(){
+  let list = state.campaigns.slice();
+  const q = state.q.trim().toLowerCase();
+  if(q){
+    list = list.filter(c=>{
+      const hay = [c.name,c.site,c.offer,c.note,c.cid,(c.memo||[]).join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  if(state.fStatus!=='all') list = list.filter(c=>c.status===state.fStatus);
+  if(state.fSite!=='all') list = list.filter(c=>c.site===state.fSite);
+  if(state.fType!=='all') list = list.filter(c=>c.type===state.fType);
+  if(state.quick==='annToday'){
+    const t=iso(today());
+    list = list.filter(c=>c.ann===t && c.status!=='rejected');
+  }
+  if(state.quick==='dueSoon'){
+    list = list.filter(c=>c.status==='selected' && c.due && diffDays(today(),parseISO(c.due))>=0 && diffDays(today(),parseISO(c.due))<=14);
+  }
+  return list;
+}
+function nearestDate(c){
+  const t = today();
+  if(c.status==='selected'){
+    if(c.visit && diffDays(t,parseISO(c.visit))>=0) return diffDays(t,parseISO(c.visit));
+    if(c.due) return 100+diffDays(t,parseISO(c.due));
+    return 9999;
+  }
+  if(c.status==='pending'){
+    if(c.ann) return diffDays(t,parseISO(c.ann));
+    return 99999;
+  }
+  const cands = [];
+  if(c.visit) cands.push(c.visit);
+  if(c.due) cands.push(c.due);
+  if(c.ann) cands.push(c.ann);
+  if(!cands.length) return Infinity;
+  return Math.min.apply(null, cands.map(d=>diffDays(t,parseISO(d))));
+}
+function sortGroup(list, status){
+  const arr = list.slice();
+  if(state.fSort==='name'){ arr.sort((a,b)=>a.name.localeCompare(b.name,'ko')); return arr; }
+  if(state.fSort==='due'){
+    arr.sort((a,b)=>{
+      const da = a.due? diffDays(today(),parseISO(a.due)) : Infinity;
+      const db = b.due? diffDays(today(),parseISO(b.due)) : Infinity;
+      return da-db || a.name.localeCompare(b.name,'ko');
+    });
+    return arr;
+  }
+  if(state.fSort==='ann'){
+    arr.sort((a,b)=>{
+      const da = a.ann? Math.abs(diffDays(today(),parseISO(a.ann))) : Infinity;
+      const db = b.ann? Math.abs(diffDays(today(),parseISO(b.ann))) : Infinity;
+      return da-db || a.name.localeCompare(b.name,'ko');
+    });
+    return arr;
+  }
+  // 자동
+  if(status==='rejected'){
+    arr.sort((a,b)=> (b.date||'').localeCompare(a.date||'') || a.name.localeCompare(b.name,'ko'));
+  }else if(status==='done'){
+    arr.sort((a,b)=> (b.due||'').localeCompare(a.due||''));
+  }else{
+    arr.sort((a,b)=> nearestDate(a)-nearestDate(b) || a.name.localeCompare(b.name,'ko'));
+  }
+  return arr;
+}
+function dateLine(label, dateStr, withDday){
+  const dd = ddayInfo(dateStr);
+  return `<div class="dline"><span class="dl">${label}</span><span class="dv">${fmtMD(dateStr)}${withDday&&dd?` <span class="dday ${dd.cls}">${dd.text}</span>`:''}</span></div>`;
+}
+function cardHTML(c){
+  const sm = STATUS_META[c.status];
+  const rows=[];
+  if(c.ann) rows.push(dateLine('발표', c.ann, false));
+  else if(c.status==='pending') rows.push(`<div class="dline"><span class="dl">발표</span><span class="dv" style="color:var(--muted)">결과 미반영 <span class="dday dash">확인 중</span></span></div>`);
+  if(c.visit) rows.push(dateLine('방문', c.visit, c.status!=='done'));
+  if(c.due) rows.push(dateLine('마감', c.due, c.status!=='done'));
+  if(c.status==='rejected' && c.date) rows.push(`<div class="dline"><span class="dl">확인</span><span class="dv">${fmtMD(c.date)}</span></div>`);
+  const memo = (c.memo||[]).length? `<div class="memo">${esc(c.memo.join('\n'))}</div>` : '';
+  const doneNote = (c.status==='done' && c.note)? `<div class="memo" style="-webkit-line-clamp:1;color:var(--mint-text);font-weight:700">${esc(c.note)}</div>` : '';
+  const done = (c.steps||[]).filter(Boolean).length;
+  const dots = (c.steps||[]).map(v=>`<span class="dot ${v?'on':''}"></span>`).join('');
+  const link = c.link ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">링크 ↗</a>` : '';
+  return `<button class="card" data-id="${c.id}">
+    <div class="badges">
+      <span class="badge b-site">${esc(c.site)}</span>
+      <span class="badge b-type">${esc(c.type)}</span>
+      <span class="badge ${sm.badge}">${sm.label}</span>
+    </div>
+    <h4>${esc(c.name)}</h4>
+    <div class="dates">${rows.join('')}</div>
+    ${memo}${doneNote}
+    <div class="card-foot">
+      <span class="dots">${dots}<span class="pt">${done}/5</span></span>
+      ${link}
+    </div>
+  </button>`;
+}
+function rejRowHTML(c){
+  return `<button class="rej-row" data-id="${c.id}">
+    <span class="badge b-site">${esc(c.site)}</span>
+    <span class="rn">${esc(c.name)}${c.cid?` <span style="color:var(--muted-2);font-weight:500">#${esc(c.cid)}</span>`:''}</span>
+    <span class="rd">${c.date?fmtMD(c.date):(c.note||'')}</span>
+  </button>`;
+}
+function renderList(){
+  const list = filterCampaigns();
+  const groups = document.getElementById('groups');
+  document.getElementById('viewMeta').innerHTML = `전체 <b>${state.campaigns.length}건</b> · 진행중 <b>${selectedCount()}건</b> · 완료 <b>${doneCount()}건</b>`;
+  if(!list.length){
+    groups.innerHTML = '<div class="empty">조건에 맞는 캠페인이 없어요. 검색어나 필터를 바꿔 보세요.</div>';
+    return;
+  }
+  let html='';
+  GROUP_ORDER.forEach(st=>{
+    const items = sortGroup(list.filter(c=>c.status===st), st);
+    if(!items.length) return;
+    const meta = STATUS_META[st];
+    const folded = !!state.fold[st];
+    html += `<div class="group" data-status="${st}" style="--gc:${meta.color}">
+      <div class="group-head">
+        <span class="gdot"></span>
+        <h3>${meta.group}</h3>
+        <span class="gp">${items.length}</span>
+        ${st==='done'?'<span class="gsub">리뷰 등록까지 끝난 캠페인이에요</span>':''}
+        ${st==='rejected'?`<button class="gfold" data-fold="${st}">${folded?'펼치기':'접기'}</button>`:''}
+      </div>`;
+    if(!folded){
+      if(st==='rejected'){
+        html += `<div class="rej-list">${items.map(rejRowHTML).join('')}</div>`;
+      }else{
+        html += `<div class="cards">${items.map(cardHTML).join('')}</div>`;
+      }
+    }
+    html += `</div>`;
+  });
+  groups.innerHTML = html;
+  groups.querySelectorAll('.card,.rej-row').forEach(el=>{
+    el.addEventListener('click',()=> openDetail(el.dataset.id));
+  });
+  groups.querySelectorAll('[data-fold]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.fold[btn.dataset.fold] = !state.fold[btn.dataset.fold];
+      try{ localStorage.setItem(FOLD_KEY, JSON.stringify(state.fold)); }catch(e){}
+      renderList();
+    });
+  });
+}
+
+/* ---------------- 캘린더 ---------------- */
+function renderCalendar(){
+  const y = state.calYear, m = state.calMonth;
+  document.getElementById('calTitle').textContent = y+'년 '+(m+1)+'월';
+  const first = new Date(y,m,1);
+  const startDow = first.getDay();
+  const days = new Date(y,m+1,0).getDate();
+  const tIso = iso(today());
+
+  // 날짜별 이벤트 수집
+  const map = {};
+  state.campaigns.forEach(c=>{
+    if(c.status==='rejected') return;
+    eventsOf(c).forEach(ev=>{
+      (map[ev.date] = map[ev.date] || {ann:0,visit:0,due:0});
+      map[ev.date][ev.type]++;
+    });
+  });
+
+  let html='';
+  ['일','월','화','수','목','금','토'].forEach((d,i)=>{
+    html += `<div class="dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`;
+  });
+  for(let i=0;i<startDow;i++) html += `<div class="cell blank"></div>`;
+  for(let d=1;d<=days;d++){
+    const dt = new Date(y,m,d);
+    const ds = iso(dt);
+    const info = map[ds];
+    const dow = dt.getDay();
+    const cls = [dow===0?'sun':dow===6?'sat':'', ds===tIso?'today':'', ds===state.selectedDate?'sel':''].join(' ');
+    let dots='';
+    if(info){
+      if(info.ann) dots += `<i style="background:var(--accent)"></i>`;
+      if(info.visit) dots += `<i style="background:var(--mint)"></i>`;
+      if(info.due) dots += `<i style="background:var(--pink)"></i>`;
+    }
+    html += `<button class="cell ${cls}" data-date="${ds}">
+      <span class="num">${d}</span>
+      <span class="cdots">${dots}</span>
+    </button>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+  document.querySelectorAll('.cell[data-date]').forEach(el=>{
+    el.addEventListener('click',()=>{ state.selectedDate = el.dataset.date; renderCalendar(); });
+  });
+
+  // 선택 날짜 목록
+  const sel = state.selectedDate;
+  let title = '';
+  let evs = [];
+  if(sel){
+    const dt = parseISO(sel);
+    title = fmtKR(dt);
+    state.campaigns.forEach(c=>{
+      if(c.status==='rejected') return;
+      eventsOf(c).forEach(ev=>{ if(ev.date===sel) evs.push({c, type:ev.type}); });
+    });
+    const order={visit:0,ann:1,due:2};
+    evs.sort((a,b)=> order[a.type]-order[b.type] || a.c.name.localeCompare(b.c.name,'ko'));
+  }
+  document.getElementById('dayTitle').textContent = title || '날짜를 선택하세요';
+  document.getElementById('dayCount').textContent = evs.length+'건';
+  document.getElementById('dayEvents').innerHTML = evs.length
+    ? evs.map(ev=>`<button class="day-ev" data-id="${ev.c.id}">
+        <span class="ev-tag ${ev.type}">${TYPE_KO[ev.type]}</span>
+        <span class="ev-main">
+          <span class="ev-site">${esc(ev.c.site)}</span>
+          <span class="ev-name">${esc(ev.c.name)}</span>
+        </span>
+        <span class="badge ${STATUS_META[ev.c.status].badge}">${STATUS_META[ev.c.status].label}</span>
+      </button>`).join('')
+    : '<div class="day-empty">이 날은 잡힌 일정이 없어요</div>';
+  document.querySelectorAll('.day-ev').forEach(el=>{
+    el.addEventListener('click',()=> openDetail(el.dataset.id));
+  });
+}
+
+/* ---------------- 필터 UI ---------------- */
+function buildFilters(){
+  const sites = Array.from(new Set(state.campaigns.map(c=>c.site)));
+  const order = ['리뷰노트','포포몬','리뷰플레이스','어디야','디너의여왕','레뷰','마멘토리','네이버 브랜드 커넥트','구글폼(개별)'];
+  sites.sort((a,b)=> (order.indexOf(a)+1||99)-(order.indexOf(b)+1||99) || a.localeCompare(b,'ko'));
+  document.getElementById('fStatus').innerHTML =
+    `<option value="all">상태 전체</option>
+     <option value="selected">선정 · 진행중</option>
+     <option value="pending">발표 대기</option>
+     <option value="done">완료</option>
+     <option value="rejected">미선정</option>`;
+  document.getElementById('fSite').innerHTML =
+    `<option value="all">사이트 전체</option>` + sites.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  document.getElementById('fType').innerHTML =
+    `<option value="all">유형 전체</option><option value="방문형">방문형</option><option value="배송형">배송형</option>`;
+  document.getElementById('fSort').innerHTML =
+    `<option value="auto">정렬: 자동</option>
+     <option value="due">정렬: 마감 임박</option>
+     <option value="ann">정렬: 발표 임박</option>
+     <option value="name">정렬: 이름순</option>`;
+  document.getElementById('fStatus').value = state.fStatus;
+  document.getElementById('fSite').value = state.fSite;
+  document.getElementById('fType').value = state.fType;
+  document.getElementById('fSort').value = state.fSort;
+}
+
+/* ---------------- 렌더 ---------------- */
+function syncTabs(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.view===state.view));
+  document.getElementById('listView').classList.toggle('hide', state.view!=='list');
+  document.getElementById('calendarView').classList.toggle('hide', state.view!=='cal');
+}
+function renderQuickChip(){
+  const chip = document.getElementById('quickChip');
+  if(state.quick==='annToday'){ chip.classList.add('on'); chip.innerHTML='오늘 발표만 보는 중 <b style="cursor:pointer" id="clearQuick">✕</b>'; }
+  else if(state.quick==='dueSoon'){ chip.classList.add('on'); chip.innerHTML='리뷰 마감 임박(D-14)만 보는 중 <b style="cursor:pointer" id="clearQuick">✕</b>'; }
+  else { chip.classList.remove('on'); chip.innerHTML=''; }
+  const cq = document.getElementById('clearQuick');
+  if(cq) cq.addEventListener('click',()=>{ state.quick=null; render(); });
+}
+function render(){
+  renderKPI();
+  renderUpcoming();
+  renderQuickChip();
+  document.getElementById('viewMeta').innerHTML = `전체 <b>${state.campaigns.length}건</b> · 진행중 <b>${selectedCount()}건</b> · 완료 <b>${doneCount()}건</b>`;
+  if(state.view==='list') renderList(); else renderCalendar();
+}
+
+/* ---------------- 모달 ---------------- */
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; document.body.style.overflow=''; }
+function openDetail(id){
+  const c = state.campaigns.find(x=>x.id===id);
+  if(!c) return;
+  const statusOpts = Object.keys(STATUS_META).map(k=>`<option value="${k}" ${c.status===k?'selected':''}>${STATUS_META[k].group}</option>`).join('');
+  const stepLabels = c.type==='배송형' ? ['수령','촬영','작성','등록','유지'] : ['예약','방문','사진','작성','등록'];
+  const stepsEdit = stepLabels.map((lb,i)=>`<label class="step-chip ${c.steps[i]?'on':''}">
+      <input type="checkbox" data-step="${i}" ${c.steps[i]?'checked':''}>${lb}
+    </label>`).join('');
+  const linkHTML = c.link? `<a href="${esc(c.link)}" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:700">${esc(c.link)} ↗</a>` : '—';
+  const metaBadges = [c.cid?('#'+c.cid):'', c.applied?('신청 '+fmtMD(c.applied)):'', c.applyClose?('모집 ~'+fmtMD(c.applyClose)):''].filter(Boolean);
+  document.getElementById('modalRoot').innerHTML = `
+  <div class="overlay" id="ov">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div style="min-width:0">
+          <div class="badges" style="margin-bottom:7px">
+            <span class="badge b-site">${esc(c.site)}</span>
+            <span class="badge b-type">${esc(c.type)}</span>
+            <span class="badge ${STATUS_META[c.status].badge}" id="mStatusBadge">${STATUS_META[c.status].label}</span>
+          </div>
+          <h3>${esc(c.name)}</h3>
+          ${metaBadges.length?`<div class="dl-inline">${metaBadges.map(b=>`<span class="mini-badge">${esc(b)}</span>`).join('')}</div>`:''}
+        </div>
+        <button class="close-btn" id="mClose">✕</button>
+      </div>
+
+      <div class="detail-box">
+        <div><b>제공</b> · ${esc(c.offer||'—')}</div>
+        <div style="margin-top:6px"><b>핵심 조건</b><br>${esc((c.memo||[]).join('\n')).replace(/\n/g,'<br>')}</div>
+        <div style="margin-top:6px"><b>링크</b> · ${linkHTML}</div>
+      </div>
+
+      <div class="field">
+        <label>진행 체크 (${c.steps.filter(Boolean).length}/5)</label>
+        <div class="steps-edit" id="mSteps">${stepsEdit}</div>
+      </div>
+
+      <div class="field">
+        <label>상태</label>
+        <select id="mStatus">${statusOpts}</select>
+        <div class="field-hint">'완료'로 바꿔 저장하면 목록의 완료 섹션으로 옮겨지고, 위 요약 카드의 완료 숫자도 함께 바뀌어요.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label>발표일</label><input type="date" id="mAnn" value="${c.ann||''}"></div>
+        <div class="field"><label>방문·예약일</label><input type="date" id="mVisit" value="${c.visit||''}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>리뷰 마감일</label><input type="date" id="mDue" value="${c.due||''}"></div>
+        <div class="field"><label>모집 마감일</label><input type="date" id="mApplyClose" value="${c.applyClose||''}"></div>
+      </div>
+
+      <div class="field">
+        <label>메모 · 예약 정보 (한 줄에 하나씩)</label>
+        <textarea id="mMemo">${esc((c.memo||[]).join('\n'))}</textarea>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="primary-btn" id="mSave">저장</button>
+        <button class="del" id="mDel">삭제</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.style.overflow='hidden';
+  document.getElementById('ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeModal(); });
+  document.getElementById('mClose').addEventListener('click', closeModal);
+  document.querySelectorAll('#mSteps input').forEach(inp=>{
+    inp.addEventListener('change',()=>{ inp.closest('.step-chip').classList.toggle('on', inp.checked); });
+  });
+  document.getElementById('mSave').addEventListener('click',()=>{
+    const st = document.getElementById('mStatus').value;
+    c.status = st;
+    c.ann = document.getElementById('mAnn').value || null;
+    c.visit = document.getElementById('mVisit').value || null;
+    c.due = document.getElementById('mDue').value || null;
+    c.applyClose = document.getElementById('mApplyClose').value || null;
+    c.memo = document.getElementById('mMemo').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    c.steps = Array.from(document.querySelectorAll('#mSteps input')).map(i=>i.checked);
+    save(); closeModal(); render(); toast('저장했어요');
+  });
+  document.getElementById('mDel').addEventListener('click',()=>{
+    if(!confirm('이 캠페인을 목록에서 삭제할까요?')) return;
+    state.campaigns = state.campaigns.filter(x=>x.id!==c.id);
+    if(SEED.some(s=>s.id===c.id) && state.removed.indexOf(c.id)<0) state.removed.push(c.id);
+    save(); closeModal(); buildFilters(); render(); toast('삭제했어요');
+  });
+}
+
+function openNew(){
+  document.getElementById('modalRoot').innerHTML = `
+  <div class="overlay" id="ov">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div><h3>새 캠페인 추가</h3></div>
+        <button class="close-btn" id="mClose">✕</button>
+      </div>
+      <div class="field"><label>캠페인명 *</label><input type="text" id="nName" placeholder="예) 성남 파스타집 체험단"></div>
+      <div class="field-row">
+        <div class="field"><label>사이트 *</label><input type="text" id="nSite" list="siteList" placeholder="리뷰노트">
+          <datalist id="siteList">${Array.from(new Set(state.campaigns.map(c=>c.site))).map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
+        </div>
+        <div class="field"><label>유형</label><select id="nType"><option>방문형</option><option>배송형</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>상태</label><select id="nStatus">
+          <option value="pending">발표 대기</option><option value="selected">선정 · 진행중</option>
+          <option value="done">완료</option><option value="rejected">미선정</option></select></div>
+        <div class="field"><label>발표일</label><input type="date" id="nAnn"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>방문·예약일</label><input type="date" id="nVisit"></div>
+        <div class="field"><label>리뷰 마감일</label><input type="date" id="nDue"></div>
+      </div>
+      <div class="field"><label>제공 내역</label><input type="text" id="nOffer" placeholder="예) 2인 식사권 5만 원"></div>
+      <div class="field"><label>메모 (한 줄에 하나씩)</label><textarea id="nMemo" placeholder="예약 방법, 방문 가능 시간, 미션 조건"></textarea></div>
+      <div class="sheet-actions"><button class="primary-btn" id="nSave">추가하기</button></div>
+    </div>
+  </div>`;
+  document.body.style.overflow='hidden';
+  document.getElementById('ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeModal(); });
+  document.getElementById('mClose').addEventListener('click', closeModal);
+  document.getElementById('nSave').addEventListener('click',()=>{
+    const name = document.getElementById('nName').value.trim();
+    const site = document.getElementById('nSite').value.trim();
+    if(!name || !site){ toast('캠페인명과 사이트를 입력해 주세요'); return; }
+    state.campaigns.unshift({
+      id:'c'+Date.now(), name, site,
+      type:document.getElementById('nType').value,
+      status:document.getElementById('nStatus').value,
+      ann:document.getElementById('nAnn').value||null,
+      visit:document.getElementById('nVisit').value||null,
+      due:document.getElementById('nDue').value||null,
+      offer:document.getElementById('nOffer').value.trim(),
+      memo:document.getElementById('nMemo').value.split('\n').map(s=>s.trim()).filter(Boolean),
+      link:'', steps:[false,false,false,false,false], note:'직접 추가'
+    });
+    save(); closeModal(); buildFilters(); render(); toast('캠페인을 추가했어요');
+  });
+}
+
+/* ---------------- 토스트 ---------------- */
+let toastTimer=null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 1900);
+}
+
+/* ---------------- 이벤트 바인딩 ---------------- */
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur==='dark'?'light':'dark';
+  applyTheme(next);
+  try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+});
+document.getElementById('addBtn').addEventListener('click', openNew);
+document.getElementById('copyBtn').addEventListener('click', async ()=>{
+  const url='https://blog.naver.com/ekgml927';
+  try{
+    await navigator.clipboard.writeText(url);
+    toast('블로그 주소를 복사했어요');
+  }catch(e){
+    const ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('블로그 주소를 복사했어요'); }catch(_){ toast('복사가 안 되면 길게 눌러 복사해 주세요'); }
+    ta.remove();
+  }
+});
+document.querySelectorAll('#tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{ state.view = b.dataset.view; syncTabs(); render(); });
+});
+document.getElementById('q').addEventListener('input', e=>{ state.q = e.target.value; renderList(); });
+document.getElementById('fStatus').addEventListener('change', e=>{ state.fStatus = e.target.value; state.quick=null; render(); });
+document.getElementById('fSite').addEventListener('change', e=>{ state.fSite = e.target.value; renderList(); });
+document.getElementById('fType').addEventListener('change', e=>{ state.fType = e.target.value; renderList(); });
+document.getElementById('fSort').addEventListener('change', e=>{ state.fSort = e.target.value; renderList(); });
+document.getElementById('upMore').addEventListener('click',()=>{ state.upExpanded = !state.upExpanded; renderUpcoming(); });
+document.getElementById('prevM').addEventListener('click',()=>{
+  state.calMonth--; if(state.calMonth<0){ state.calMonth=11; state.calYear--; } renderCalendar();
+});
+document.getElementById('nextM').addEventListener('click',()=>{
+  state.calMonth++; if(state.calMonth>11){ state.calMonth=0; state.calYear++; } renderCalendar();
+});
+document.getElementById('calToday').addEventListener('click',()=>{
+  const t=today(); state.calYear=t.getFullYear(); state.calMonth=t.getMonth(); state.selectedDate=iso(t); renderCalendar();
+});
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const data = {version:1, exportedAt:new Date().toISOString(), blog:'https://blog.naver.com/ekgml927', campaigns:state.campaigns};
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'campaign-dashboard-'+iso(today())+'.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('JSON 파일로 내보냈어요');
+});
+document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const obj = JSON.parse(r.result);
+      const list = Array.isArray(obj)?obj:obj.campaigns;
+      if(!Array.isArray(list)) throw new Error('형식 오류');
+      if(!confirm('불러온 '+list.length+'건으로 현재 목록을 바꿀까요?')) return;
+      state.campaigns = list;
+      state.removed = SEED.map(s=>s.id).filter(id=> !list.some(c=>c.id===id));
+      save(); buildFilters(); render(); toast('불러왔어요');
+    }catch(err){ toast('JSON 파일을 읽지 못했어요'); }
+    e.target.value='';
+  };
+  r.readAsText(f);
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('이 브라우저에 저장된 수정 내용을 지우고 처음 데이터로 되돌릴까요?')) return;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  state.campaigns = JSON.parse(JSON.stringify(SEED));
+  state.fold={}; state.removed=[];
+  save(); buildFilters(); render(); toast('처음 상태로 되돌렸어요');
+});
+
+/* ---------------- 시작 ---------------- */
+(function init(){
+  initTheme();
+  load();
+  document.getElementById('todayLabel').textContent = fmtKR(today());
+  buildFilters();
+  syncTabs();
+  render();
+  save();
+})();
+})();
+</script>
+</body>
+</html>
