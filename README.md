@@ -2,6 +2,6 @@
 
 네이버 블로그(ekgml927) 체험단의 신청·발표·방문·리뷰 마감 일정을 관리하는 대시보드입니다.
 
-- 주소: https://cmdahui-debug.github.io/campaign-dashboard/
+- 주소: https://cmdahui-debug.github.io/hig.hig/
 - 휴대폰에서 주소를 연 뒤 브라우저 메뉴의 **홈 화면에 추가**를 누르면 앱처럼(주소창 없이) 실행됩니다.
 - 데이터는 각 기기의 브라우저(localStorage)에 저장되고, `JSON 내보내기/불러오기`로 옮길 수 있습니다.
