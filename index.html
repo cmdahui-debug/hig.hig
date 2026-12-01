@@ -545,7 +545,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 <script>
 (function(){
 /* ============================================================
-   체험단 데이터 — ekgml927 · 2026-11-30 21:00 기준
+   체험단 데이터 — ekgml927 · 2026-12-01 15:00 기준
    출처: memory/topics/naver-blog/docs/campaigns.md,
         downloads/campaign-check-2026-11-29.md (11-29 아침 점검),
         downloads/campaign-check-2026-11-28.md,
@@ -562,12 +562,12 @@ const SEED = [
     ann:'2026-11-19', visit:'2026-12-01', due:'2026-12-06', applied:'2026-11-19', cid:'320315',
     offer:'음료 2잔 + 디저트 (2만 원 한도)',
     memo:[
-      '12/1(화) 14:00 방문 확정 · 예약번호 1419559726',
-      '네이버 플레이스 예약 시 "[리플]" 기재 · 010-3380-0915',
-      '사진 15장 · 1,000자 · 동영상 · 지도 + 방문자 리뷰 · 마감 12/6(일)'
+      '12/1(화) 14:00 방문 완료 (사용자 확인) · 예약번호 1419559726',
+      '리뷰 작성 대기 — 마감 12/6(일)까지 5일',
+      '사진 15장 · 1,000자 · 동영상 · 지도 + 방문자 리뷰'
     ],
-    link:'https://www.reviewplace.co.kr/pr/?id=320315', steps:[false,false,false,false,false],
-    note:'12/1(화) 14:00 예약 확정 · 판교 알파리움 카페'
+    link:'https://www.reviewplace.co.kr/pr/?id=320315', steps:[true,true,false,false,false],
+    note:'12/1 방문 완료 · 리뷰 마감 12/6'
   },
   {
     id:'nopo', name:'노포숯불 남위례역점', site:'포포몬', type:'방문형', status:'selected',
@@ -598,26 +598,25 @@ const SEED = [
     ann:'2026-11-27', visit:'2026-12-07', due:'2026-12-16', applied:'2026-11-25', applyClose:'2026-12-02', cid:'351952',
     offer:'3만 원 상당 햄버거·피자 (블로그 단독)',
     memo:[
-      '12/7(월) 방문 예정으로 변경 · 리뷰 마감 12/16(수)',
-      '⚠️ 12/7에 콩가원(14~19시 도착·시흥동) 겹침 — 한쪽은 점심, 한쪽은 저녁으로 시간 분리 필요',
+      '12/7(월) 방문 예정 · 리뷰 마감 12/16(수)',
       '매일 11:00~22:00 · 정자일로 132 1층(정자역 3번 출구 도보 10분) · 주차 2시간 무료',
       '예약 안내 상충 — 방문정보 "예약 없이" vs 본문 "오시기 전 예약" → 010-5551-4461로 확인',
       '스폰서 배너·사진+영상 필수 · 방문 후 방문확인'
     ],
     link:'https://popomon.com/next/campaign/351952', steps:[false,false,false,false,false],
-    note:'12/7(월) 방문 예정 · 콩가원과 같은 날 · 마감 12/16'
+    note:'12/7(월) 방문 예정 · 마감 12/16'
   },
   {
     id:'kongawon', name:'콩가원 4차', site:'어디야', type:'방문형', status:'selected',
-    ann:'2026-11-27', visit:'2026-12-07', due:'2026-12-11', applied:'2026-11-20', cid:'141456',
+    ann:'2026-11-27', visit:'2026-12-02', due:'2026-12-11', applied:'2026-11-20', cid:'141456',
     offer:'3코스 중 택1 (두부짜글이+솥밥+생선 / 맛보기보쌈+단품2 / 콩가원밥상)',
     memo:[
-      '12/7(월) 방문 예정 · 12/4~6 사이 031-754-3777 전화 예약 (당일 예약 불가)',
+      '12/2(수) 방문 확정 — 사용자가 직접 예약 (12/7 → 12/2로 앞당김)',
       '14~19시 도착 (19시까지 매장 도착) · 무료 주차',
       '사진 15장 · 1,000자 · 네이버 지도 링크 필수 · 마감 12/11(금)'
     ],
-    link:'https://odiya.kr/detail.php?number=141456&category=829', steps:[false,false,false,false,false],
-    note:'12/7(월) 방문 예정 · 수정구 시흥동 · 차 13분'
+    link:'https://odiya.kr/detail.php?number=141456&category=829', steps:[true,false,false,false,false],
+    note:'12/2(수) 방문 확정 · 수정구 시흥동 · 차 13분'
   },
   {
     id:'ppui', name:'쁘이치킨 4차', site:'어디야', type:'방문형', status:'selected',
@@ -801,15 +800,9 @@ const SEED = [
     note:'11/25 신청 (25/20)'
   },
   {
-    id:'yatap8', name:'야탑8돈', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1559220',
-    offer:'삼겹 2인분 + 목살 1인분 (51,000원)',
-    memo:[
-      '17~20시 방문 시간에 맞춰 일정 조율',
-      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
-    ],
-    link:'https://www.reviewnote.co.kr/campaigns/1559220', steps:[false,false,false,false,false],
-    note:'11/25 신청 (44/15)'
+    id:'yatap8', name:'야탑8돈', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-01', date:'2026-12-01', cid:'1559220',
+    note:'발표 12-01 · 미선정 (알림함 확인)'
   },
   {
     id:'gome', name:'고메스퀘어 성남세이브존점', site:'리뷰노트', type:'방문형', status:'pending',
@@ -849,16 +842,9 @@ const SEED = [
   {id:'kkambo', name:'깜보 모란점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-29', cid:'1554345', note:'발표 11-29 · 미선정'},
   {id:'goban', name:'고반식당 미금역점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-30', cid:'1553808', note:'발표 11-30 · 미선정'},
   {
-    id:'cheonggye', name:'청계산수타짬뽕', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-05', visit:null, due:'2026-12-18', applied:'2026-11-24', cid:'1556100',
-    offer:'3만 원 체험권 (2인)',
-    memo:[
-      '전 요일 10:30~20:00 · 당일 예약·방문 불가',
-      '분당구 판교동 621-2',
-      '사진 15장 · 1,000자 · 지도 · 동영상'
-    ],
-    link:'https://www.reviewnote.co.kr/campaigns/1556100', steps:[false,false,false,false,false],
-    note:'11/24 신청 (35/4)'
+    id:'cheonggye', name:'청계산수타짬뽕', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-01', date:'2026-12-01', cid:'1556100',
+    note:'발표 12-01 · 미선정 (알림함 확인)'
   },
   {
     id:'chuncheon', name:'전통춘천닭갈비 모란점', site:'리뷰노트', type:'방문형', status:'pending',
@@ -935,27 +921,15 @@ const SEED = [
     note:'11/29 신청 · 발표 12/6'
   },
   {
-    id:'hwarichari', name:'화리화리 성남가천대본점', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-01', visit:null, due:'2026-12-14', applied:'2026-11-29', cid:'1552315',
-    offer:'3만 8천 원 상당 (2인)',
-    memo:[
-      '발표 12/1 · 리뷰 마감 12/14',
-      '블로그 단독 · 선정 시 방문 요일·예약 방법 확인'
-    ],
-    link:'https://www.reviewnote.co.kr/campaigns/1552315', steps:[false,false,false,false,false],
-    note:'11/29 신청 · 발표 12/1'
+    id:'hwarichari', name:'화리화리 성남가천대본점', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-01', date:'2026-12-01', cid:'1552315',
+    note:'발표 12-01 · 미선정 (알림함 확인)'
   },
   {id:'cheongdam', name:'청담닭칼국수', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-30', cid:'1550045', note:'발표 11-30 · 미선정'},
   {
-    id:'flamber', name:'플랑 리브르', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-01', visit:null, due:'2026-12-14', applied:'2026-11-29', cid:'1553426',
-    offer:'음료 2 + 디저트 1',
-    memo:[
-      '발표 12/1 · 리뷰 마감 12/14',
-      '블로그 단독 · 선정 시 방문 요일·예약 방법 확인'
-    ],
-    link:'https://www.reviewnote.co.kr/campaigns/1553426', steps:[false,false,false,false,false],
-    note:'11/29 신청 · 발표 12/1'
+    id:'flamber', name:'플랑 리브르', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-01', date:'2026-12-01', cid:'1553426',
+    note:'발표 12-01 · 미선정 (알림함 확인)'
   },
   {id:'hyundaiok', name:'현대옥 위례신도시점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-30', cid:'1553829', note:'발표 11-30 · 미선정'},
   {
@@ -982,36 +956,40 @@ const SEED = [
     note:'기존 신청 · 발표 12/3'
   },
   {
-    id:'dq_alabo', name:'알라보 정자점', site:'디너의여왕', type:'방문형', status:'pending',
-    ann:'2026-12-01', visit:null, due:null, applied:null, cid:'1662186',
-    offer:'제공 내역 미확인 (발표 후 상세 확인)',
-    memo:['기존 신청분 · 발표 12/1(화)','선정 시 방문 요일·예약 방법 확인'],
+    id:'dq_alabo', name:'알라보 정자점', site:'디너의여왕', type:'방문형', status:'selected',
+    ann:'2026-12-01', visit:null, due:'2026-12-16', applied:null, cid:'1662186',
+    offer:'2만5천 원 식사권 (2인 기준 1팀 · 추가비용 본인부담)',
+    memo:[
+      '12/1 선정 · 리뷰 기간 12/2~12/16 (마감 12/16)',
+      '예약 필수 — 방문 2~3일 전 전화 예약, 당일 체험 불가 (번호는 초대권 링크)',
+      '평일 10:00~21:00 / 주말 10:30~20:30 · 연중무휴 · 정자동 165-1',
+      '사진 15장 · 1,000자 · 영상 1개 · 배너 · 지도 · 키워드 정자역 샐러드'
+    ],
     link:'https://dinnerqueen.net/taste/1662186', steps:[false,false,false,false,false],
-    note:'기존 신청 · 발표 12/1'
+    note:'12/1 선정 · 전화 예약 필수 · 마감 12/16'
   },
   {
-    id:'dq_ganggyeong', name:'강경불고기 분당서현점', site:'디너의여왕', type:'방문형', status:'pending',
-    ann:'2026-12-01', visit:null, due:null, applied:null, cid:'1661968',
-    offer:'제공 내역 미확인 (발표 후 상세 확인)',
-    memo:['기존 신청분 · 발표 12/1(화)','선정 시 방문 요일·예약 방법 확인'],
-    link:'https://dinnerqueen.net/taste/1661968', steps:[false,false,false,false,false],
-    note:'기존 신청 · 발표 12/1'
+    id:'dq_ganggyeong', name:'강경불고기 분당서현점', site:'디너의여왕', type:'방문형', status:'rejected',
+    ann:'2026-12-01', date:'2026-12-01', cid:'1661968',
+    note:'발표 12-01 · 미선정 (캠페인 페이지 확인)'
   },
   {
-    id:'dq_kimo', name:'모란 카페 키모', site:'디너의여왕', type:'방문형', status:'pending',
-    ann:'2026-12-01', visit:null, due:null, applied:null, cid:'1648696',
-    offer:'제공 내역 미확인 (발표 후 상세 확인)',
-    memo:['기존 신청분 · 발표 12/1(화)','모란 · 선정 시 방문 요일·예약 방법 확인'],
+    id:'dq_kimo', name:'모란 카페 키모', site:'디너의여왕', type:'방문형', status:'selected',
+    ann:'2026-12-01', visit:null, due:'2026-12-16', applied:null, cid:'1648696',
+    offer:'2인 음료 2잔 + 디저트 1개 (2만 원 상당 · 4인 방문 시 디저트 추가)',
+    memo:[
+      '12/1 선정 · 리뷰 기간 12/2~12/16 (마감 12/16)',
+      '문자 예약 필수 — 디너의여왕 닉네임·인원·방문시간 문자',
+      '12~20시 · 휴무 없음 · 중원구 둔촌대로101번길 6-10 1층',
+      '사진 15장 · 1,000자 · 영상 1개 · 배너 · 지도 · 키워드 성남동카페'
+    ],
     link:'https://dinnerqueen.net/taste/1648696', steps:[false,false,false,false,false],
-    note:'기존 신청 · 발표 12/1'
+    note:'12/1 선정 · 문자 예약 필수 · 마감 12/16'
   },
   {
-    id:'dq_usblanc', name:'우스블랑 판교파미어스몰점', site:'디너의여왕', type:'방문형', status:'pending',
-    ann:'2026-12-01', visit:null, due:null, applied:null, cid:'1664897',
-    offer:'제공 내역 미확인 (발표 후 상세 확인)',
-    memo:['기존 신청분 · 발표 12/1(화)','판교 · 선정 시 방문 요일·예약 방법 확인'],
-    link:'https://dinnerqueen.net/taste/1664897', steps:[false,false,false,false,false],
-    note:'기존 신청 · 발표 12/1'
+    id:'dq_usblanc', name:'우스블랑 판교파미어스몰점', site:'디너의여왕', type:'방문형', status:'rejected',
+    ann:'2026-12-01', date:'2026-12-01', cid:'1664897',
+    note:'발표 12-01 · 미선정 (캠페인 페이지 확인)'
   },
   {
     id:'dq_juni', name:'더주니감자탕', site:'디너의여왕', type:'방문형', status:'pending',
@@ -1093,6 +1071,45 @@ const SEED = [
     link:'https://dinnerqueen.net/taste/1661396', steps:[false,false,false,false,false],
     note:'기존 신청 · 발표 12/7'
   },
+  {
+    id:'dq_fault', name:'폴트버거 판교점', site:'디너의여왕', type:'방문형', status:'pending',
+    ann:'2026-12-02', visit:null, due:'2026-12-17', applied:'2026-11-30', cid:'1668946',
+    offer:'3만 원 (버거 2개 + 음료 1개 + 사이드 1개 주문 필수 · 포장 불가)',
+    memo:[
+      '신청완료 · 발표 12/2(수) · 리뷰 기간 12/3~12/17(목)',
+      '예약 없이 방문 · 평일만(주말·공휴일 불가) · 런치 13~15시 / 디너 16:30~20:30',
+      '백현동 534 판교테크원 · 사진 15장·1,000자·영상·배너·지도',
+      'Ai 리뷰·플레이스 사진 금지 · 직원에게 초대권 먼저 제시'
+    ],
+    link:'https://dinnerqueen.net/taste/1668946', steps:[false,false,false,false,false],
+    note:'사용자 직접 신청 · 발표 12/2'
+  },
+  {
+    id:'aeham', name:'애햄부대찌개 성남본점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-11', visit:null, due:'2026-12-24', applied:'2026-11-30', applyClose:'2026-12-10', cid:'1569215',
+    offer:'자유식사권 3만 원',
+    memo:[
+      '신청확인(22/10) · 발표 12/11(금) · 체험 12/11~12/24 · 마감 12/24(목)',
+      '월~토 13:00~20:00 (15:00~16:30 브레이크) · 당일 예약 불가 · 담당자와 일정 조율',
+      '중원구 성남대로997번길 27-8 (여수동) 1층 · 집에서 차 10분',
+      '사진 15장 · 1,000자 · 지도 · 영상/GIF · 공정위 표기'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1569215', steps:[false,false,false,false,false],
+    note:'11/30 신청 (22/10) · 발표 12/11'
+  },
+  {
+    id:'daehwa', name:'대화숯불가든 성남점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-11', visit:null, due:'2026-12-24', applied:'2026-11-30', applyClose:'2026-12-10', cid:'1568514',
+    offer:'양념 소갈비살 / 한판(500g) 59,000원',
+    memo:[
+      '신청확인(32/10) · 발표 12/11(금) · 체험 12/11~12/24 · 마감 12/24(목)',
+      '월~목만 16:30~22:30 (금·토·일·공휴일 불가) · 당일 예약 불가 · 담당자와 일정 조율',
+      '수정구 수정로 260 (신흥동) 산성역자이푸르지오 1단지 B상가 1층 · 차 10분',
+      '사진 15장 · 1,000자 · 지도 · 영상/GIF · 공정위 표기'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1568514', steps:[false,false,false,false,false],
+    note:'11/30 신청 (32/10) · 발표 12/11'
+  },
 
   /* ================= 미선정 ================= */
   {id:'r01', name:'봉고기 정육식당', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1539676', note:'알림 확인 (11-23)'},
@@ -1146,16 +1163,17 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 6;
+const SEED_REV = 7;
 const SEED_UPDATES = {
   abyss:{
     visit:'2026-12-01',
     memo:[
-      '12/1(화) 14:00 방문 확정 · 예약번호 1419559726',
-      '네이버 플레이스 예약 시 "[리플]" 기재 · 010-3380-0915',
-      '사진 15장 · 1,000자 · 동영상 · 지도 + 방문자 리뷰 · 마감 12/6(일)'
+      '12/1(화) 14:00 방문 완료 (사용자 확인) · 예약번호 1419559726',
+      '리뷰 작성 대기 — 마감 12/6(일)까지 5일',
+      '사진 15장 · 1,000자 · 동영상 · 지도 + 방문자 리뷰'
     ],
-    note:'12/1(화) 14:00 예약 확정 · 판교 알파리움 카페'
+    note:'12/1 방문 완료 · 리뷰 마감 12/6',
+    stepsDone:[0,1]
   },
   nopo:{
     visit:'2026-12-03',
@@ -1170,13 +1188,12 @@ const SEED_UPDATES = {
     status:'selected', ann:'2026-11-27', visit:'2026-12-07', due:'2026-12-16',
     offer:'3만 원 상당 햄버거·피자 (블로그 단독)',
     memo:[
-      '12/7(월) 방문 예정으로 변경 · 리뷰 마감 12/16(수)',
-      '12/7에 콩가원(14~19시 도착·시흥동) 겹침 — 한쪽은 점심, 한쪽은 저녁으로 시간 분리 필요',
+      '12/7(월) 방문 예정 · 리뷰 마감 12/16(수)',
       '매일 11:00~22:00 · 정자일로 132 1층(정자역 3번 출구 도보 10분) · 주차 2시간 무료',
       '예약 안내 상충 — 방문정보 "예약 없이" vs 본문 "오시기 전 예약" → 010-5551-4461로 확인',
       '스폰서 배너·사진+영상 필수 · 방문 후 방문확인'
     ],
-    note:'12/7(월) 방문 예정 · 콩가원과 같은 날 · 마감 12/16'
+    note:'12/7(월) 방문 예정 · 마감 12/16'
   },
   jackson_wr:{
     status:'selected', ann:'2026-11-30', visit:null, due:'2026-12-17',
@@ -1198,13 +1215,14 @@ const SEED_UPDATES = {
   gukmin:{status:'rejected', date:'2026-11-29', note:'모집 11-29 종료 · 선정 안내 없음(사실상 미선정)'},
   jungang:{status:'rejected', date:'2026-11-29', note:'모집 11-29 종료 · 미선정'},
   kongawon:{
-    visit:'2026-12-07',
+    visit:'2026-12-02',
     memo:[
-      '12/7(월) 방문 예정 · 12/4~6 사이 031-754-3777 전화 예약 (당일 예약 불가)',
+      '12/2(수) 방문 확정 — 사용자가 직접 예약 (12/7 → 12/2로 앞당김)',
       '14~19시 도착 (19시까지 매장 도착) · 무료 주차',
       '사진 15장 · 1,000자 · 네이버 지도 링크 필수 · 마감 12/11(금)'
     ],
-    note:'12/7(월) 방문 예정 · 수정구 시흥동 · 차 13분'
+    note:'12/2(수) 방문 확정 · 수정구 시흥동 · 차 13분',
+    stepsDone:[0]
   },
   ppui:{
     visit:'2026-12-09',
@@ -1227,7 +1245,35 @@ const SEED_UPDATES = {
   yukbujang:{
     status:'rejected', date:'2026-11-27',
     note:'발표 11-27 · 미선정 (알림함 확인)'
-  }
+  },
+  dq_alabo:{
+    status:'selected', ann:'2026-12-01', due:'2026-12-16',
+    offer:'2만5천 원 식사권 (2인 기준 1팀 · 추가비용 본인부담)',
+    memo:[
+      '12/1 선정 · 리뷰 기간 12/2~12/16 (마감 12/16)',
+      '예약 필수 — 방문 2~3일 전 전화 예약, 당일 체험 불가 (번호는 초대권 링크)',
+      '평일 10:00~21:00 / 주말 10:30~20:30 · 연중무휴 · 정자동 165-1',
+      '사진 15장 · 1,000자 · 영상 1개 · 배너 · 지도 · 키워드 정자역 샐러드'
+    ],
+    note:'12/1 선정 · 전화 예약 필수 · 마감 12/16'
+  },
+  dq_kimo:{
+    status:'selected', ann:'2026-12-01', due:'2026-12-16',
+    offer:'2인 음료 2잔 + 디저트 1개 (2만 원 상당 · 4인 방문 시 디저트 추가)',
+    memo:[
+      '12/1 선정 · 리뷰 기간 12/2~12/16 (마감 12/16)',
+      '문자 예약 필수 — 디너의여왕 닉네임·인원·방문시간 문자',
+      '12~20시 · 휴무 없음 · 중원구 둔촌대로101번길 6-10 1층',
+      '사진 15장 · 1,000자 · 영상 1개 · 배너 · 지도 · 키워드 성남동카페'
+    ],
+    note:'12/1 선정 · 문자 예약 필수 · 마감 12/16'
+  },
+  dq_ganggyeong:{status:'rejected', date:'2026-12-01', note:'발표 12-01 · 미선정 (캠페인 페이지 확인)'},
+  dq_usblanc:{status:'rejected', date:'2026-12-01', note:'발표 12-01 · 미선정 (캠페인 페이지 확인)'},
+  hwarichari:{status:'rejected', date:'2026-12-01', note:'발표 12-01 · 미선정 (알림함 확인)'},
+  flamber:{status:'rejected', date:'2026-12-01', note:'발표 12-01 · 미선정 (알림함 확인)'},
+  cheonggye:{status:'rejected', date:'2026-12-01', note:'발표 12-01 · 미선정 (알림함 확인)'},
+  yatap8:{status:'rejected', date:'2026-12-01', note:'발표 12-01 · 미선정 (알림함 확인)'}
 };
 
 const STATUS_META = {
