@@ -528,7 +528,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
   <footer class="foot">
     <div class="foot-left">
       <div class="save-line"><span class="live"></span><span id="saveLine">이 브라우저에 자동 저장돼요</span></div>
-      <div class="base-line">데이터 기준 2026-12-03 13:57 확인 · 오코게 조기 선정(선정 18건) · 판교집 수내직영점 신청(발표 12/13) · 으뜸플러스안경·커뮨타코·커피랑도서관 미선정 반영 · 더피플라운지 방문 12/4(금) 11:00 확정 반영 · 방문 일정(12/3 노포숯불 · 12/4 더피플라운지 11:00 · 12/4 오코게 체험 시작 · 12/7 로스터버거 · 12/9 쁘이치킨 · 12/6 어비스 래빗 리뷰 마감 · 12/17 잭슨피자·디너의여왕 5곳 리뷰 마감 · 12/19 오코게·더피플라운지 리뷰 마감)</div>
+      <div class="base-line">데이터 기준 2026-12-04 07:25 확인 · 디너의여왕 미소집 7차 선정 반영(선정·진행중 18건) · 어비스 래빗 리뷰등록완료 → 완료 2건 · 직화 대쪽갈비 성남본점 미선정 반영 · 방문 일정(12/4 더피플라운지 11:00 · 12/7 로스터버거 · 12/9 쁘이치킨(예약 미확인) · 12/16 알라보·카페 키모 리뷰 마감 · 12/17 잭슨피자·디너의여왕 5곳 리뷰 마감 · 12/18 미소집 리뷰 마감 · 12/19 오코게·더피플라운지 리뷰 마감)</div>
     </div>
     <div class="foot-actions">
       <button class="ghost-btn" id="exportBtn">JSON 내보내기</button>
@@ -557,18 +557,6 @@ const DEFAULT_STEPS = [false,false,false,false,false];
 
 const SEED = [
   /* ================= 선정 · 진행중 ================= */
-  {
-    id:'abyss', name:'어비스 래빗', site:'리뷰플레이스', type:'방문형', status:'selected',
-    ann:'2026-11-19', visit:'2026-12-01', due:'2026-12-06', applied:'2026-11-19', cid:'320315',
-    offer:'음료 2잔 + 디저트 (2만 원 한도)',
-    memo:[
-      '12/1(화) 14:00 방문 완료 (사용자 확인) · 예약번호 1419559726',
-      '리뷰 작성 대기 — 마감 12/6(일)까지 5일',
-      '사진 15장 · 1,000자 · 동영상 · 지도 + 방문자 리뷰'
-    ],
-    link:'https://www.reviewplace.co.kr/pr/?id=320315', steps:[true,true,false,false,false],
-    note:'12/1 방문 완료 · 리뷰 마감 12/6'
-  },
   {
     id:'nopo', name:'노포숯불 남위례역점', site:'포포몬', type:'방문형', status:'selected',
     ann:'2026-11-20', visit:'2026-12-03', due:'2026-12-08', applied:'2026-11-20', cid:'347290',
@@ -655,6 +643,20 @@ const SEED = [
     note:'11/27 선정 · 마감 목표 12/02'
   },
 
+  {
+    id:'dq_miso', name:'미소집', site:'디너의여왕', type:'방문형', status:'selected',
+    ann:'2026-12-03', visit:null, due:'2026-12-18', applied:null, cid:'1671109',
+    offer:'3만 원 자유 식사권 (2인 기준 1팀 · 추가금액 본인부담)',
+    memo:[
+      '12/3 10:46 선정 확정 (7차) · 체험 12/4~12/18 · 리뷰 마감 12/18(금)',
+      '매일 13:00~17:00 · 연중무휴 · 분당구 수내동 21-2',
+      '예약 필수 — 방문 2~3일 전 초대권 링크 번호로 문의, 당일 체험 불가 (예약 시 디너의여왕 당첨자로 밝히기)',
+      '사진 15장 · 1,000자 · 영상 1개 · 배너 · 지도 · 키워드 수내역 맛집/미소집 본점/미나리 소뼈탕'
+    ],
+    link:'https://dinnerqueen.net/taste/1671109', steps:[false,false,false,false,false],
+    note:'12/3 선정 · 예약 필수 · 마감 12/18(금)'
+  },
+
   /* ================= 완료 ================= */
   {
     id:'haesungdang', name:'해성당', site:'리뷰노트', type:'방문형', status:'done',
@@ -667,6 +669,19 @@ const SEED = [
     ],
     link:'https://www.reviewnote.co.kr/campaigns/1529252', steps:[true,true,true,true,true],
     note:'리뷰 등록 완료 (11/26)'
+  },
+
+  {
+    id:'abyss', name:'어비스 래빗', site:'리뷰플레이스', type:'방문형', status:'done',
+    ann:'2026-11-19', visit:'2026-12-01', due:'2026-12-06', applied:'2026-11-19', cid:'320315',
+    offer:'음료 2잔 + 디저트 (2만 원 한도)',
+    memo:[
+      '12/1(화) 14:00 방문 완료 · 예약번호 1419559726',
+      '12/4 리뷰플레이스 "리뷰등록완료" 확인 — 등록 리뷰 1건 (체험기간 11/20~12/6)',
+      '사진 15장 · 1,000자 · 동영상 · 지도 + 방문자 리뷰'
+    ],
+    link:'https://www.reviewplace.co.kr/pr/?id=320315', steps:[true,true,true,true,true],
+    note:'리뷰 등록 완료 (12/4 확인)'
   },
 
   /* ================= 발표 대기 ================= */
@@ -813,17 +828,6 @@ const SEED = [
     link:'https://www.reviewnote.co.kr/campaigns/1568036', steps:[false,false,false,false,false],
     note:'11/25 신청 (41/20)'
   },
-  {
-    id:'daejjok', name:'직화 대쪽갈비 성남본점', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1558784',
-    offer:'쪽갈비 2인분 + 라면/주먹밥 (43,000~44,000원 상당)',
-    memo:[
-      '13시 30분 이후 방문으로 일정 조율 · 태평역 근처',
-      '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
-    ],
-    link:'https://www.reviewnote.co.kr/campaigns/1558784', steps:[false,false,false,false,false],
-    note:'11/25 신청 (39/15)'
-  },
   {id:'jungang', name:'판교 중앙국밥', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-29', cid:'350251', note:'모집 11-29 종료 · 미선정'},
   {
     id:'haibo', name:'하이보 판교점', site:'포포몬', type:'방문형', status:'pending',
@@ -947,14 +951,6 @@ const SEED = [
   },
 
   /* ---------------- 디너의여왕 기존 신청 15건 ---------------- */
-  {
-    id:'dq_miso', name:'미소집', site:'디너의여왕', type:'방문형', status:'pending',
-    ann:'2026-12-03', visit:null, due:null, applied:null, cid:'1671109',
-    offer:'3만 원 자유 식사권 (미나리 소뼈탕·갈비찜)',
-    memo:['기존 신청분 · 발표 12/3(목) · 4일 남음','수내동 · 체험 13~17시 · 연중무휴','사진 15장+영상+1,000자+지도+배너 필수'],
-    link:'https://dinnerqueen.net/taste/1671109', steps:[false,false,false,false,false],
-    note:'기존 신청 · 발표 12/3'
-  },
   {
     id:'dq_alabo', name:'알라보 정자점', site:'디너의여왕', type:'방문형', status:'selected',
     ann:'2026-12-01', visit:null, due:'2026-12-16', applied:null, cid:'1662186',
@@ -1128,6 +1124,8 @@ const SEED = [
   },
 
   /* ================= 미선정 ================= */
+  {id:'daejjok', name:'직화 대쪽갈비 성남본점', site:'리뷰노트', type:'방문형', status:'rejected',
+    date:'2026-12-03', cid:'1558784', note:'발표 12-03 · 미선정 (알림함 확인)'},
   {id:'r01', name:'봉고기 정육식당', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1539676', note:'알림 확인 (11-23)'},
   {id:'r02', name:'교촌치킨 야탑역점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1543124', note:'알림 확인 (11-23)'},
   {id:'r03', name:'보배반점 성남금광점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-23', cid:'1537248', note:'알림 확인 (11-23)'},
@@ -1179,17 +1177,32 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 12;
+const SEED_REV = 13;
 const SEED_UPDATES = {
-  abyss:{
-    visit:'2026-12-01',
+  dq_miso:{
+    status:'selected', ann:'2026-12-03', visit:null, due:'2026-12-18',
+    offer:'3만 원 자유 식사권 (2인 기준 1팀 · 추가금액 본인부담)',
     memo:[
-      '12/1(화) 14:00 방문 완료 (사용자 확인) · 예약번호 1419559726',
-      '리뷰 작성 대기 — 마감 12/6(일)까지 5일',
+      '12/3 10:46 선정 확정 (7차) · 체험 12/4~12/18 · 리뷰 마감 12/18(금)',
+      '매일 13:00~17:00 · 연중무휴 · 분당구 수내동 21-2',
+      '예약 필수 — 방문 2~3일 전 초대권 링크 번호로 문의, 당일 체험 불가 (예약 시 디너의여왕 당첨자로 밝히기)',
+      '사진 15장 · 1,000자 · 영상 1개 · 배너 · 지도 · 키워드 수내역 맛집/미소집 본점/미나리 소뼈탕'
+    ],
+    note:'12/3 선정 · 예약 필수 · 마감 12/18(금)'
+  },
+  abyss:{
+    status:'done', visit:'2026-12-01',
+    memo:[
+      '12/1(화) 14:00 방문 완료 · 예약번호 1419559726',
+      '12/4 리뷰플레이스 "리뷰등록완료" 확인 — 등록 리뷰 1건 (체험기간 11/20~12/6)',
       '사진 15장 · 1,000자 · 동영상 · 지도 + 방문자 리뷰'
     ],
-    note:'12/1 방문 완료 · 리뷰 마감 12/6',
-    stepsDone:[0,1]
+    note:'리뷰 등록 완료 (12/4 확인)',
+    stepsDone:[2,3,4]
+  },
+  daejjok:{
+    status:'rejected', date:'2026-12-03', ann:null, due:null, visit:null,
+    note:'발표 12-03 · 미선정 (알림함 확인)'
   },
   nopo:{
     visit:'2026-12-03',
