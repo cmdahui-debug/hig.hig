@@ -528,7 +528,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
   <footer class="foot">
     <div class="foot-left">
       <div class="save-line"><span class="live"></span><span id="saveLine">이 브라우저에 자동 저장돼요</span></div>
-      <div class="base-line">데이터 기준 2026-12-02 12:35 확인 · 더피플라운지 런치세트 조기 선정 반영 · 방문 일정(12/2 콩가원 · 12/3 노포숯불 · 12/7 로스터버거 · 12/9 쁘이치킨 · 12/6 어비스 래빗 리뷰 마감 · 12/17 잭슨피자·디너의여왕 5곳 리뷰 마감)</div>
+      <div class="base-line">데이터 기준 2026-12-03 09:00 확인 · 오코게 조기 선정(선정 18건) · 판교집 수내직영점 신청(발표 12/13) · 으뜸플러스안경·커뮨타코·커피랑도서관 미선정 반영 · 방문 일정(12/3 노포숯불 · 12/4 오코게 체험 시작 · 12/7 로스터버거 · 12/9 쁘이치킨 · 12/6 어비스 래빗 리뷰 마감 · 12/17 잭슨피자·디너의여왕 5곳 리뷰 마감 · 12/19 오코게·더피플라운지 리뷰 마감)</div>
     </div>
     <div class="foot-actions">
       <button class="ghost-btn" id="exportBtn">JSON 내보내기</button>
@@ -545,7 +545,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 <script>
 (function(){
 /* ============================================================
-   체험단 데이터 — ekgml927 · 2026-12-02 12:00 기준
+   체험단 데이터 — ekgml927 · 2026-12-03 09:00 기준
    출처: memory/topics/naver-blog/docs/campaigns.md,
         downloads/campaign-check-2026-11-29.md (11-29 아침 점검),
         downloads/campaign-check-2026-11-28.md,
@@ -683,16 +683,10 @@ const SEED = [
     note:'11/27 신청 (9/20) · 집에서 가장 가까움'
   },
   {
-    id:'commune', name:'커뮨타코 분당서현본점', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-07', visit:null, due:'2026-12-20', applied:'2026-11-27', applyClose:'2026-12-06', cid:'1561715',
-    offer:'파히타 바르바코아 + 1/2 멕시칸치즈프라이 (42,800원)',
-    memo:[
-      '토·일 18:00~20:00만 · 예약 문자 필수 (이름·날짜·시간·인원)',
-      '마감일(12/20) 당일 체험 불가 · 포장 불가 · 일정 변경 협의 불가',
-      '넓은 무료주차 · 지정 문구 8개 항목'
-    ],
-    link:'https://www.reviewnote.co.kr/campaigns/1561715', steps:[false,false,false,false,false],
-    note:'11/27 신청 (29/8)'
+    id:'commune', name:'커뮨타코 분당서현본점', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-03', date:'2026-12-03', applied:'2026-11-27', cid:'1561715',
+    link:'https://www.reviewnote.co.kr/campaigns/1561715',
+    note:'발표 12-03 · 미선정 (모집 마감·내 체험단에서 사라짐)'
   },
   {
     id:'kidsbay', name:'키즈베이 위례점', site:'포포몬', type:'방문형', status:'pending',
@@ -707,16 +701,10 @@ const SEED = [
     note:'11/27 신청 (19/20) · 헌릉로 999'
   },
   {
-    id:'eottum', name:'으뜸플러스안경 성남산성역점', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-26', applyClose:'2026-12-05', cid:'1556054',
-    offer:'안경테 + 안경렌즈 5만 원 상당 (초과분 본인 부담)',
-    memo:[
-      '산성역 포레스티아 동문상가 2층 · 매일 10:00~20:00',
-      '당일 예약·방문 가능 (주말 혼잡) · 손님·안경사 얼굴 모자이크',
-      '맞춘 안경과 실제 결제 가격 기재 · 사진 15장·1,000자·지도·영상·공정위'
-    ],
-    link:'https://www.reviewnote.co.kr/campaigns/1556054', steps:[false,false,false,false,false],
-    note:'11/26 신청 (7/3) · 집에서 차 5~8분'
+    id:'eottum', name:'으뜸플러스안경 성남산성역점', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-03', date:'2026-12-03', applied:'2026-11-26', cid:'1556054',
+    link:'https://www.reviewnote.co.kr/campaigns/1556054',
+    note:'발표 12-03 · 미선정 (모집 마감·내 체험단에서 사라짐)'
   },
   {
     id:'pizzafaceoff', name:'피자페이스오프 위례중앙점', site:'포포몬', type:'방문형', status:'pending',
@@ -744,16 +732,10 @@ const SEED = [
   },
   {id:'gukmin', name:'국민한우집 서판교직영점', site:'포포몬', type:'방문형', status:'rejected', date:'2026-11-29', cid:'350323', note:'모집 11-29 종료 · 선정 안내 없음(사실상 미선정)'},
   {
-    id:'coffeelib', name:'커피랑도서관 분당서현점', site:'포포몬', type:'방문형', status:'pending',
-    ann:'2026-12-02', visit:null, due:'2026-12-09', applied:'2026-11-26', applyClose:'2026-12-02', cid:'351741',
-    offer:'3만 원 상당 스터디룸 3시간 또는 자유석 30시간',
-    memo:[
-      '상시 선정 · 모집 12/2까지 · 서현역 도보 5분',
-      '예약 없이 바로 방문 가능',
-      '본문 1,300자 · 사진+동영상 10장 이상 · 위치·운영시간 필수'
-    ],
-    link:'https://popomon.com/next/campaign/351741', steps:[false,false,false,false,false],
-    note:'11/26 신청 (4/7)'
+    id:'coffeelib', name:'커피랑도서관 분당서현점', site:'포포몬', type:'방문형', status:'rejected',
+    ann:'2026-12-02', date:'2026-12-03', applied:'2026-11-26', cid:'351741',
+    link:'https://popomon.com/next/campaign/351741',
+    note:'모집 12-02 종료 · 선정 통지 없음 → 미선정 (재공고 356446은 별건)'
   },
   {
     id:'perro', name:'페로어페로 위례', site:'리뷰노트', type:'방문형', status:'pending',
@@ -767,15 +749,17 @@ const SEED = [
     note:'11/25 신청 (8/5)'
   },
   {
-    id:'okoge', name:'오코게', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-06', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1559989',
+    id:'okoge', name:'오코게', site:'리뷰노트', type:'방문형', status:'selected',
+    ann:'2026-12-03', visit:null, due:'2026-12-19', applied:'2026-11-25', cid:'1559989',
     offer:'누룽지 샤브샤브 2인 기준 (등심·해물·해물우동 중 택2)',
     memo:[
-      '월~토 13:30~19:30 · 문자 예약',
-      '수내동 · 2인 기준 · 사진 15장 · 1,000자 · 지도 · 영상'
+      '12/3 조기 선정 (공고상 발표 12/4) · 체험 12/4~12/19 · 리뷰 마감 12/19(토)',
+      '수내동 538-3 1층 · 월~토 13:00~19:30 · 당일 예약 불가',
+      '방문 전 문자 예약 필수 010-4467-3066 · 인원 추가 시 추가주문',
+      '사진 15장 · 1,000자 · 지도 · 영상 · 공정위 표기'
     ],
     link:'https://www.reviewnote.co.kr/campaigns/1559989', steps:[false,false,false,false,false],
-    note:'11/25 신청 (10/5)'
+    note:'12/3 조기 선정 · 문자 예약 010-4467-3066 · 마감 12/19(토)'
   },
   {
     id:'pangyojip', name:'판교집 서판교직영점', site:'리뷰노트', type:'방문형', status:'pending',
@@ -787,6 +771,19 @@ const SEED = [
     ],
     link:'https://www.reviewnote.co.kr/campaigns/1560267', steps:[false,false,false,false,false],
     note:'11/25 신청 (10/10)'
+  },
+  {
+    id:'pangyojip_sn', name:'판교집 수내직영점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-13', visit:null, due:'2026-12-26', applied:'2026-12-03', applyClose:'2026-12-12', cid:'1573306',
+    offer:'55,000원 식사이용권 (블로그 단독)',
+    memo:[
+      '12/3 신청 (24/15) · 신청 마감 12/12 · 발표 12/13(일) · 체험 12/13~12/26',
+      '월~일 13:00~20:00 (평일 14:30~16:30 브레이크·주말 노브레이크) · 당일 예약·방문 불가',
+      '분당구 백현로101번길 16 수내동 대덕프라자 102호 (수내역 2번 출구 도보 3분)',
+      '사진 15장 · 1,000자 · 지도 · 영상/GIF · 공정위 · 키워드 수내역 맛집/삼겹살/회식'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1573306', steps:[false,false,false,false,false],
+    note:'12/3 신청 (24/15) · 발표 12/13 · 마감 12/26'
   },
   {
     id:'bundanggrill', name:'분당그릴', site:'리뷰노트', type:'방문형', status:'pending',
@@ -1181,7 +1178,7 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 10;
+const SEED_REV = 11;
 const SEED_UPDATES = {
   abyss:{
     visit:'2026-12-01',
@@ -1368,7 +1365,24 @@ const SEED_UPDATES = {
       '키워드: 성남 태평동 맛집 · 성남 브런치카페 · 성남 와인바'
     ],
     note:'12/2 조기 선정 · 매일 11~14시 · 당일 예약 가능 (010-5791-7233)'
-  }
+  },
+  okoge:{
+    status:'selected', ann:'2026-12-03', visit:null, due:'2026-12-19',
+    offer:'누룽지 샤브샤브 2인 기준 (등심·해물·해물우동 중 택2)',
+    memo:[
+      '12/3 조기 선정 (공고상 발표 12/4) · 체험 12/4~12/19 · 리뷰 마감 12/19(토)',
+      '수내동 538-3 1층 · 월~토 13:00~19:30 · 당일 예약 불가',
+      '방문 전 문자 예약 필수 010-4467-3066 · 인원 추가 시 추가주문',
+      '사진 15장 · 1,000자 · 지도 · 영상 · 공정위 표기'
+    ],
+    note:'12/3 조기 선정 · 문자 예약 010-4467-3066 · 마감 12/19(토)'
+  },
+  eottum:{status:'rejected', ann:'2026-12-03', date:'2026-12-03', due:null, visit:null,
+    note:'발표 12-03 · 미선정 (모집 마감·내 체험단에서 사라짐)'},
+  commune:{status:'rejected', ann:'2026-12-03', date:'2026-12-03', due:null, visit:null,
+    note:'발표 12-03 · 미선정 (모집 마감·내 체험단에서 사라짐)'},
+  coffeelib:{status:'rejected', date:'2026-12-03', due:null, visit:null,
+    note:'모집 12-02 종료 · 선정 통지 없음 → 미선정 (재공고 356446은 별건)'}
 };
 
 const STATUS_META = {
