@@ -233,7 +233,7 @@ html[data-theme="dark"] .segmented button.active{background:#3a3550; color:#fff}
 .card{
   text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
   padding:14px 15px 12px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:9px;
-  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; min-width:0;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; min-width:0; cursor:pointer;
 }
 .card:hover{transform:translateY(-1px); box-shadow:0 10px 26px rgba(28,26,43,.09); border-color:var(--line-strong)}
 .badges{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
@@ -1708,7 +1708,7 @@ function cardHTML(c){
   const dots = (c.steps||[]).map(v=>`<span class="dot ${v?'on':''}"></span>`).join('');
   const link = c.link ? `<a class="link-btn" href="${esc(c.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">링크 ↗</a>` : '';
   const rlink = c.review ? `<a class="link-btn" href="${esc(c.review)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">리뷰 ↗</a>` : '';
-  return `<button class="card" data-id="${c.id}">
+  return `<div class="card" role="button" tabindex="0" data-id="${c.id}">
     <div class="badges">
       <span class="badge b-site">${esc(c.site)}</span>
       <span class="badge b-type">${esc(c.type)}</span>
@@ -1721,7 +1721,7 @@ function cardHTML(c){
       <span class="dots">${dots}<span class="pt">${done}/5</span></span>
       ${rlink}${link}
     </div>
-  </button>`;
+  </div>`;
 }
 function rejRowHTML(c){
   return `<button class="rej-row" data-id="${c.id}">
@@ -1764,6 +1764,9 @@ function renderList(){
   groups.innerHTML = html;
   groups.querySelectorAll('.card,.rej-row').forEach(el=>{
     el.addEventListener('click',()=> openDetail(el.dataset.id));
+    if(el.classList.contains('card')){
+      el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDetail(el.dataset.id); } });
+    }
   });
   groups.querySelectorAll('[data-fold]').forEach(btn=>{
     btn.addEventListener('click',()=>{
