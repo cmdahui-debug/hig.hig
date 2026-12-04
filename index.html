@@ -545,7 +545,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 <script>
 (function(){
 /* ============================================================
-   체험단 데이터 — ekgml927 · 2026-12-04 18:10 기준
+   체험단 데이터 — ekgml927 · 2026-12-05 02:40 기준
    출처: memory/topics/naver-blog/docs/campaigns.md,
         downloads/campaign-check-2026-11-29.md (11-29 아침 점검),
         downloads/campaign-check-2026-11-28.md,
@@ -558,18 +558,6 @@ const DEFAULT_STEPS = [false,false,false,false,false];
 
 const SEED = [
   /* ================= 선정 · 진행중 ================= */
-  {
-    id:'nopo', name:'노포숯불 남위례역점', site:'포포몬', type:'방문형', status:'selected',
-    ann:'2026-11-20', visit:'2026-12-03', due:'2026-12-08', applied:'2026-11-20', cid:'347290',
-    offer:'5만 원 식사권 (2인)',
-    memo:[
-      '12/3(목) 방문 예정 · 문자 예약 010-3185-6742 (월~금만 방문)',
-      '2,000자 · 사진 20장 + 영수증 리뷰',
-      "방문 후 포포몬 '방문확인' 필수 · 주차 확인"
-    ],
-    link:'https://popomon.com/next/campaign/347290', steps:[false,false,false,false,false],
-    note:'12/3(목) 방문 예정 · 문자 예약 필요'
-  },
   {
     id:'greencook', name:'그린쿡', site:'포포몬', type:'방문형', status:'selected',
     ann:'2026-11-26', visit:'2026-11-27', due:'2026-12-10', applied:'2026-11-26', cid:'352479',
@@ -647,6 +635,22 @@ const SEED = [
   },
 
   /* ================= 완료 ================= */
+  {
+    id:'nopo', name:'노포숯불 남위례역점', site:'포포몬', type:'방문형', status:'done',
+    ann:'2026-11-20', visit:'2026-12-03', due:'2026-12-08', applied:'2026-11-20', cid:'347290',
+    offer:'5만 원 식사권 (2인)',
+    memo:[
+      '12/3(목) 방문 완료 · 문자 예약 010-3185-6742 (월~금만 방문)',
+      '12/5 02:22 블로그 리뷰 발행 — "남위례역맛집 노포숯불, 연말 모임하기 좋은 위례고기집"',
+      '포포몬 방문확인 + 리뷰 등록 완료 (12/5 사용자 확인)',
+      '2,000자 · 사진 20장 + 영수증 리뷰 · 마감 12/8(화)'
+    ],
+    link:'https://popomon.com/next/campaign/347290',
+    review:'https://blog.naver.com/ekgml927/224504652353',
+    steps:[true,true,true,true,true],
+    note:'리뷰 등록 완료 (12/5) · 포포몬 방문확인'
+  },
+
   {
     id:'haesungdang', name:'해성당', site:'리뷰노트', type:'방문형', status:'done',
     ann:'2026-11-18', visit:null, due:'2026-12-03', applied:'2026-11-18', cid:'1529252',
@@ -1257,7 +1261,7 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 15;
+const SEED_REV = 16;
 const SEED_UPDATES = {
   dq_miso:{
     status:'selected', ann:'2026-12-03', visit:null, due:'2026-12-18',
@@ -1285,13 +1289,16 @@ const SEED_UPDATES = {
     note:'발표 12-03 · 미선정 (알림함 확인)'
   },
   nopo:{
-    visit:'2026-12-03',
+    status:'done',
     memo:[
-      '12/3(목) 방문 예정 · 문자 예약 010-3185-6742 (월~금만 방문)',
-      '2,000자 · 사진 20장 + 영수증 리뷰',
-      "방문 후 포포몬 '방문확인' 필수 · 주차 확인"
+      '12/3(목) 방문 완료 · 문자 예약 010-3185-6742 (월~금만 방문)',
+      '12/5 02:22 블로그 리뷰 발행 — "남위례역맛집 노포숯불, 연말 모임하기 좋은 위례고기집"',
+      '포포몬 방문확인 + 리뷰 등록 완료 (12/5 사용자 확인)',
+      '2,000자 · 사진 20장 + 영수증 리뷰 · 마감 12/8(화)'
     ],
-    note:'12/3(목) 방문 예정 · 문자 예약 필요'
+    review:'https://blog.naver.com/ekgml927/224504652353',
+    note:'리뷰 등록 완료 (12/5) · 포포몬 방문확인',
+    stepsDone:[0,1,2,3,4]
   },
   roaster:{
     status:'selected', ann:'2026-11-27', visit:'2026-12-07', due:'2026-12-16',
