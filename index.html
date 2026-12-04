@@ -545,13 +545,14 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 <script>
 (function(){
 /* ============================================================
-   체험단 데이터 — ekgml927 · 2026-12-03 09:00 기준
+   체험단 데이터 — ekgml927 · 2026-12-04 18:10 기준
    출처: memory/topics/naver-blog/docs/campaigns.md,
         downloads/campaign-check-2026-11-29.md (11-29 아침 점검),
         downloads/campaign-check-2026-11-28.md,
         downloads/apply-2026-11-28/applied-3-summary.md (파채꽃도리탕·페이딤·위례 고운),
         downloads/apply-2026-11-29/* (로라바운스 2 · 리뷰노트 7건),
-        디너의여왕 신청건 (dinnerqueen.net/taste · 12-02 발표 10건 확인)
+        디너의여왕 신청건 (dinnerqueen.net/taste · 12-02 발표 10건 확인),
+        강남맛집 신청 6건 (xn--939au0g4vj8sq.net · 12-04 접수 · 마이페이지 '신청한 캠페인' 확인)
    ============================================================ */
 const DEFAULT_STEPS = [false,false,false,false,false];
 
@@ -691,6 +692,79 @@ const SEED = [
   /* 완료 캠페인은 review(리뷰 글 주소)를 넣으면 카드·상세에 '리뷰 ↗' 링크로 보인다. */
 
   /* ================= 발표 대기 ================= */
+
+  /* ---------------- 12/4 강남맛집 신청 6건 (모두 발표 대기) ---------------- */
+  {
+    id:'gm_pangyomyeonhak', name:'판교면학', site:'강남맛집', type:'방문형', status:'pending',
+    ann:'2026-12-10', visit:null, due:'2026-12-31', applied:'2026-12-04', cid:'2378183',
+    offer:'라멘 택2 + 교자/도리카라아게(小) 택1 (2인 홀)',
+    memo:[
+      '12/4 신청 (19/10) · 발표 12/10(목) · 리뷰 12/11~12/31',
+      '경기 성남시 분당구 삼평동 682 (판교역) · 13~15시·17~20시 체험',
+      '일요일·포장 불가 · 홀 이용'
+    ],
+    link:'https://xn--939au0g4vj8sq.net/cp/?id=2378183', steps:[false,false,false,false,false],
+    note:'12/4 신청 (19/10) · 발표 12/10 · 마감 12/31'
+  },
+  {
+    id:'gm_amis', name:'아미스 모찌&푸룻', site:'강남맛집', type:'방문형', status:'pending',
+    ann:'2026-12-11', visit:null, due:'2026-12-31', applied:'2026-12-04', cid:'2379830',
+    offer:'모찌 3 + 바나나푸딩 1 + 음료 1',
+    memo:[
+      '12/4 신청 (4/10) · 발표 12/11(금) · 리뷰 12/11~12/31',
+      '경기 성남시 분당구 판교로 519 (야탑동) · 11:00~16:00 체험'
+    ],
+    link:'https://xn--939au0g4vj8sq.net/cp/?id=2379830', steps:[false,false,false,false,false],
+    note:'12/4 신청 (4/10) · 발표 12/11 · 마감 12/31'
+  },
+  {
+    id:'gm_kimchi1978', name:'1978 김치집', site:'강남맛집', type:'방문형', status:'pending',
+    ann:'2026-12-11', visit:null, due:'2026-12-31', applied:'2026-12-04', cid:'2379434',
+    offer:'3만 원 체험권',
+    memo:[
+      '12/4 신청 (6/8) · 발표 12/11(금) · 리뷰 12/11~12/31',
+      '경기 성남시 분당구 분당로53번길 14 (서현동) · 일요일 휴무',
+      '방문 2~3일 전 예약 필수'
+    ],
+    link:'https://xn--939au0g4vj8sq.net/cp/?id=2379434', steps:[false,false,false,false,false],
+    note:'12/4 신청 (6/8) · 발표 12/11 · 예약 필수'
+  },
+  {
+    id:'gm_baekhyunkimbap', name:'백현김밥', site:'강남맛집', type:'방문형', status:'pending',
+    ann:'2026-12-11', visit:null, due:'2026-12-31', applied:'2026-12-04', cid:'2379499',
+    offer:'원하는 김밥 2줄 + 떡볶이 + 음료 2개',
+    memo:[
+      '12/4 신청 (3/5) · 발표 12/11(금) · 리뷰 12/11~12/31',
+      '경기 성남시 분당구 백현동 552 · 월~금 10~11시 또는 14~15시만 체험',
+      '주말 불가'
+    ],
+    link:'https://xn--939au0g4vj8sq.net/cp/?id=2379499', steps:[false,false,false,false,false],
+    note:'12/4 신청 (3/5) · 발표 12/11 · 평일만'
+  },
+  {
+    id:'gm_tecoco', name:'테코코', site:'강남맛집', type:'방문형', status:'pending',
+    ann:'2026-12-11', visit:null, due:'2026-12-31', applied:'2026-12-04', cid:'2379968',
+    offer:'보틀 초콜릿 2개 포장 체험권',
+    memo:[
+      '12/4 신청 (6/3) · 발표 12/11(금) · 리뷰 12/11~12/31',
+      '경기 성남시 분당구 정자동 43-10 · 포장 체험',
+      '방문 2~3일 전 예약 필수'
+    ],
+    link:'https://xn--939au0g4vj8sq.net/cp/?id=2379968', steps:[false,false,false,false,false],
+    note:'12/4 신청 (6/3) · 발표 12/11 · 예약 필수'
+  },
+  {
+    id:'gm_tacotirano', name:'타코 티라노', site:'강남맛집', type:'방문형', status:'pending',
+    ann:'2026-12-11', visit:null, due:'2026-12-31', applied:'2026-12-04', cid:'2379606',
+    offer:'타코/브리또/퀘사디아 택1 + 치미창가/치폴레 택1 + 음료 2잔',
+    memo:[
+      '12/4 신청 (6/2) · 발표 12/11(금) · 리뷰 12/11~12/31',
+      '경기 성남시 분당구 동판교로 92 (백현동) · 13:00~15:00 체험'
+    ],
+    link:'https://xn--939au0g4vj8sq.net/cp/?id=2379606', steps:[false,false,false,false,false],
+    note:'12/4 신청 (6/2) · 발표 12/11 · 13~15시만'
+  },
+
   {
     id:'woojoo', name:'우주파스타 성남본점', site:'리뷰노트', type:'방문형', status:'pending',
     ann:'2026-12-07', visit:null, due:'2026-12-20', applied:'2026-11-27', applyClose:'2026-12-06', cid:'1563199',
@@ -1183,7 +1257,7 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 14;
+const SEED_REV = 15;
 const SEED_UPDATES = {
   dq_miso:{
     status:'selected', ann:'2026-12-03', visit:null, due:'2026-12-18',
@@ -1857,7 +1931,7 @@ function renderCalendar(){
 /* ---------------- 필터 UI ---------------- */
 function buildFilters(){
   const sites = Array.from(new Set(state.campaigns.map(c=>c.site)));
-  const order = ['리뷰노트','포포몬','리뷰플레이스','어디야','디너의여왕','레뷰','마멘토리','네이버 브랜드 커넥트','구글폼(개별)'];
+  const order = ['리뷰노트','포포몬','리뷰플레이스','어디야','디너의여왕','강남맛집','레뷰','마멘토리','네이버 브랜드 커넥트','구글폼(개별)'];
   sites.sort((a,b)=> (order.indexOf(a)+1||99)-(order.indexOf(b)+1||99) || a.localeCompare(b,'ko'));
   document.getElementById('fStatus').innerHTML =
     `<option value="all">상태 전체</option>
