@@ -178,6 +178,10 @@ html[data-theme="dark"] .kpi:hover{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .week-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px}
 @media(min-width:760px){.week-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}}
 @media(min-width:1080px){.week-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:759px){
+  .week-panel .up-head{flex-wrap:wrap}
+  .week-sub{flex:1 1 100%; margin-left:0; white-space:normal; text-align:left}
+}
 .wk-cell{
   text-align:left; background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
   padding:10px 11px; display:flex; flex-direction:column; gap:5px; min-width:0; cursor:pointer;
