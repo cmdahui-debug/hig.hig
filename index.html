@@ -528,7 +528,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
   <footer class="foot">
     <div class="foot-left">
       <div class="save-line"><span class="live"></span><span id="saveLine">이 브라우저에 자동 저장돼요</span></div>
-      <div class="base-line">데이터 기준 2026-12-04 10:40 확인 · 콩가원 4차 블로그 리뷰 발행·어디야 리뷰등록완료 → 완료 3건(선정·진행중 17건) · 방문·마감 일정(12/4 더피플라운지 11:00 · 12/7 로스터버거 · 12/9 쁘이치킨(예약 미확인) · 12/11 쁘이치킨 리뷰 마감 · 12/16 알라보·카페 키모 리뷰 마감 · 12/17 잭슨피자·디너의여왕 5곳 리뷰 마감 · 12/18 미소집 리뷰 마감 · 12/19 오코게·더피플라운지 리뷰 마감)</div>
+      <div class="base-line">데이터 기준 2026-12-05 11:40 확인 · 리뷰노트 3건 신규 신청(깜보 위례·원허닛타코·옥된장, 모두 발표 12/15) · 페로어페로·더피플라운지 모닝 미선정 반영 · 방문·마감 일정(12/7 로스터버거 · 12/9 쁘이치킨(예약 미확인) · 12/11 쁘이치킨 리뷰 마감 · 12/13 판교집 수내 발표 · 12/15 리뷰노트 3건 발표 · 12/16 알라보·카페 키모 · 12/17 잭슨피자·디너의여왕 5곳 · 12/18 미소집 · 12/19 오코게·더피플라운지 · 12/28 리뷰노트 3건 마감)</div>
     </div>
     <div class="foot-actions">
       <button class="ghost-btn" id="exportBtn">JSON 내보내기</button>
@@ -545,14 +545,15 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 <script>
 (function(){
 /* ============================================================
-   체험단 데이터 — ekgml927 · 2026-12-05 02:40 기준
+   체험단 데이터 — ekgml927 · 2026-12-05 11:40 기준
    출처: memory/topics/naver-blog/docs/campaigns.md,
         downloads/campaign-check-2026-11-29.md (11-29 아침 점검),
         downloads/campaign-check-2026-11-28.md,
         downloads/apply-2026-11-28/applied-3-summary.md (파채꽃도리탕·페이딤·위례 고운),
         downloads/apply-2026-11-29/* (로라바운스 2 · 리뷰노트 7건),
         디너의여왕 신청건 (dinnerqueen.net/taste · 12-02 발표 10건 확인),
-        강남맛집 신청 6건 (xn--939au0g4vj8sq.net · 12-04 접수 · 마이페이지 '신청한 캠페인' 확인)
+        강남맛집 신청 6건 (xn--939au0g4vj8sq.net · 12-04 접수 · 마이페이지 '신청한 캠페인' 확인),
+        리뷰노트 12-05 신청 3건 (깜보 위례 삼겹살·원허닛타코·옥된장 수내점 · 접수 확인)
    ============================================================ */
 const DEFAULT_STEPS = [false,false,false,false,false];
 
@@ -697,6 +698,47 @@ const SEED = [
 
   /* ================= 발표 대기 ================= */
 
+  /* ---------------- 12/5 리뷰노트 신청 3건 (모두 발표 대기) ---------------- */
+  {
+    id:'kkambo_wr', name:'깜보 위례 삼겹살', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-15', visit:null, due:'2026-12-28', applied:'2026-12-05', applyClose:'2026-12-14', cid:'1584523',
+    offer:'식사권 35,000원',
+    memo:[
+      '12/5 신청 (24/15) · 발표 12/15(화) · 체험 12/15~12/28 · 마감 12/28(월)',
+      '수정구 창곡동 위례광장로 104 오벨리스크 센트럴스퀘어 1023호 1층',
+      '월~일 14:30~22:00 (토·일·공휴일 11:30 오픈) · 당일 예약·방문 불가 · 사전 일정 협의',
+      '블로그 단독 · 사진 15장·1,000자·지도·영상/GIF·공정위 · 키워드 위례맛집/위례삼겹살/위례고기집'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1584523', steps:[false,false,false,false,false],
+    note:'12/5 신청 (24/15) · 발표 12/15 · 마감 12/28'
+  },
+  {
+    id:'wonheo', name:'원허닛타코', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-15', visit:null, due:'2026-12-28', applied:'2026-12-05', applyClose:'2026-12-14', cid:'1579414',
+    offer:'3만 원 이하 이용권 (대표 비리아타코)',
+    memo:[
+      '12/5 신청 (13/5) · 발표 12/15(화) · 체험 12/15~12/28 · 마감 12/28(월)',
+      '수정구 창곡동 위례광장로 27 으뜸프라자 1층',
+      '월·화·수·목·금·일 12:00~21:00 (토 제외) · 당일 예약·방문 불가',
+      '블로그 단독 · 사진 15장·1,000자·지도·영상/GIF·공정위 · 키워드 위례맛집/위례혼밥/타코맛집'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1579414', steps:[false,false,false,false,false],
+    note:'12/5 신청 (13/5) · 발표 12/15 · 토 제외 · 마감 12/28'
+  },
+  {
+    id:'okdoenjang', name:'옥된장 수내점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-15', visit:null, due:'2026-12-28', applied:'2026-12-05', applyClose:'2026-12-14', cid:'1579183',
+    offer:'모둠수육전골(소) + 오징어미나리전 45,000원',
+    memo:[
+      '12/5 신청 (33/10) · 발표 12/15(화) · 체험 12/15~12/28 · 마감 12/28(월)',
+      '분당구 수내동 백현로101번길 16 대덕프라자 104호',
+      '월~금 17:00~21:00만 · 당일 예약·방문 불가 · 대리체험 불가',
+      '블로그 단독 · 사진 15장·1,000자·지도·영상/GIF·공정위 · 키워드 수내맛집/수내한식/수내회식'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1579183', steps:[false,false,false,false,false],
+    note:'12/5 신청 (33/10) · 발표 12/15 · 평일 저녁만 · 마감 12/28'
+  },
+
   /* ---------------- 12/4 강남맛집 신청 6건 (모두 발표 대기) ---------------- */
   {
     id:'gm_pangyomyeonhak', name:'판교면학', site:'강남맛집', type:'방문형', status:'pending',
@@ -837,15 +879,15 @@ const SEED = [
     note:'모집 12-02 종료 · 선정 통지 없음 → 미선정 (재공고 356446은 별건)'
   },
   {
-    id:'perro', name:'페로어페로 위례', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-05', visit:null, due:'2026-12-18', applied:'2026-11-25', cid:'1556041',
+    id:'perro', name:'페로어페로 위례', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-05', date:'2026-12-04', visit:null, due:'2026-12-18', applied:'2026-11-25', cid:'1556041',
     offer:'콥샐러드 + 미니팬케이크 + 오늘의 와인 1잔',
     memo:[
       '월~금 17~21시 영업 · 하루 전 문자 예약',
       '사진 15장 · 1,000자 · 지도 · 동영상 · 공정위'
     ],
     link:'https://www.reviewnote.co.kr/campaigns/1556041', steps:[false,false,false,false,false],
-    note:'11/25 신청 (8/5)'
+    note:'11/25 신청 (8/5) · 12/4 미선정 알림 (공고 발표 12/5)'
   },
   {
     id:'okoge', name:'오코게', site:'리뷰노트', type:'방문형', status:'selected',
@@ -984,15 +1026,15 @@ const SEED = [
   {id:'lola_pc', name:'로라바운스 평촌점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-30', cid:'1553279', note:'발표 11-30 · 미선정 (142/10)'},
   {id:'lola_ch', name:'로라바운스 천호점', site:'리뷰노트', type:'방문형', status:'rejected', date:'2026-11-30', cid:'1553204', note:'발표 11-30 · 미선정 (199/10)'},
   {
-    id:'people_am', name:'더피플라운지 모닝세트', site:'리뷰노트', type:'방문형', status:'pending',
-    ann:'2026-12-08', visit:null, due:'2026-12-21', applied:'2026-11-29', cid:'1559459',
+    id:'people_am', name:'더피플라운지 모닝세트', site:'리뷰노트', type:'방문형', status:'rejected',
+    ann:'2026-12-08', date:'2026-12-04', visit:null, due:'2026-12-21', applied:'2026-11-29', cid:'1559459',
     offer:'모닝세트 (1만 5천 원 상당)',
     memo:[
       '발표 12/8 · 리뷰 마감 12/21',
       '블로그 단독 (커플 디너세트는 인스타 필수라 제외)'
     ],
     link:'https://www.reviewnote.co.kr/campaigns/1559459', steps:[false,false,false,false,false],
-    note:'11/29 신청 · 발표 12/8'
+    note:'11/29 신청 · 12/4 미선정 알림 (발표 12/8 예정분) · 런치세트(#1559457) 선정 건은 유지'
   },
   {
     id:'people_ln', name:'더피플라운지 런치세트', site:'리뷰노트', type:'방문형', status:'selected',
@@ -1261,7 +1303,7 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 16;
+const SEED_REV = 17;
 const SEED_UPDATES = {
   dq_miso:{
     status:'selected', ann:'2026-12-03', visit:null, due:'2026-12-18',
@@ -1486,7 +1528,11 @@ const SEED_UPDATES = {
   commune:{status:'rejected', ann:'2026-12-03', date:'2026-12-03', due:null, visit:null,
     note:'발표 12-03 · 미선정 (모집 마감·내 체험단에서 사라짐)'},
   coffeelib:{status:'rejected', date:'2026-12-03', due:null, visit:null,
-    note:'모집 12-02 종료 · 선정 통지 없음 → 미선정 (재공고 356446은 별건)'}
+    note:'모집 12-02 종료 · 선정 통지 없음 → 미선정 (재공고 356446은 별건)'},
+  perro:{status:'rejected', ann:'2026-12-05', date:'2026-12-04', due:null, visit:null,
+    note:'11/25 신청 (8/5) · 12/4 미선정 알림 (공고 발표 12/5)'},
+  people_am:{status:'rejected', ann:'2026-12-08', date:'2026-12-04', due:null, visit:null,
+    note:'11/29 신청 · 12/4 미선정 알림 (발표 12/8 예정분) · 런치세트(#1559457) 선정 건은 유지'}
 };
 
 const STATUS_META = {
