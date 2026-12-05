@@ -1859,7 +1859,7 @@ function renderWeek(){
     list.forEach(c=>{
       const p = c.plan || {};
       if(p.resv==='확정') confirmed++; else need++;
-      const meta = [p.phone||'', c.due?('마감 '+fmtMD(c.due)):''].filter(Boolean).join(' · ');
+      const meta = [p.phone?String(p.phone).split('/')[0].trim():'', c.due?('마감 '+fmtMD(c.due)):''].filter(Boolean).join(' · ');
       cells += `<div class="wk-cell ${todays?'today':''}" data-id="${c.id}" role="button" tabindex="0">
         <div class="wk-date"><span class="wk-dow">${WEEK_KO[d.getDay()]}</span>${fmtMD(ds)}${todays?' · 오늘':''}</div>
         <div class="wk-name">${esc(c.name)}</div>
