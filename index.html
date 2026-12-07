@@ -1800,7 +1800,7 @@ function mondayOf(dt){
 function renderWeek(){
   const t = today();
   const rows = document.getElementById('weekRows');
-  const visits = state.campaigns.filter(c=>c.visit && c.status!=='rejected' && c.status!=='done');
+  const visits = state.campaigns.filter(c=>c.visit && c.status!=='rejected' && c.status!=='done' && c.status!=='canceled');
   if(!visits.length){
     document.getElementById('weekTitle').textContent = '📅 방문 일정';
     document.getElementById('weekRange').textContent = '—';
@@ -2028,7 +2028,7 @@ function renderCalendar(){
   // 날짜별 이벤트 수집
   const map = {};
   state.campaigns.forEach(c=>{
-    if(c.status==='rejected') return;
+    if(c.status==='rejected'||c.status==='canceled') return;
     eventsOf(c).forEach(ev=>{
       (map[ev.date] = map[ev.date] || {ann:0,visit:0,due:0});
       map[ev.date][ev.type]++;
@@ -2070,7 +2070,7 @@ function renderCalendar(){
     const dt = parseISO(sel);
     title = fmtKR(dt);
     state.campaigns.forEach(c=>{
-      if(c.status==='rejected') return;
+      if(c.status==='rejected'||c.status==='canceled') return;
       eventsOf(c).forEach(ev=>{ if(ev.date===sel) evs.push({c, type:ev.type}); });
     });
     const order={visit:0,ann:1,due:2};
