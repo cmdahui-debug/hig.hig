@@ -568,7 +568,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
   <footer class="foot">
     <div class="foot-left">
       <div class="save-line"><span class="live"></span><span id="saveLine">이 브라우저에 자동 저장돼요</span></div>
-      <div class="base-line">데이터 기준 2026-12-05 12:40 확인 · 다음 주 방문 일정 반영(12/7 월 로스터버거 예약확정 · 12/8 화 알라보 정자(전화) · 12/9 수 우주부대찌개(문자) · 12/10 목 쁘이치킨(전화) · 12/11 금 쉼 · 12/12 토 영웅반점(문자)) · 리뷰노트 3건 신규 신청(깜보 위례·원허닛타코·옥된장, 모두 발표 12/15) · 페로어페로·더피플라운지 모닝 미선정 반영 · 마감 일정(12/11 쁘이치킨 · 12/13 판교집 수내 발표 · 12/15 리뷰노트 3건 발표 · 12/16 로스터버거·알라보·카페 키모 · 12/17 잭슨피자·우주부대·영웅반점·디너의여왕 · 12/18 미소집 · 12/19 오코게·더피플라운지 · 12/28 리뷰노트 3건 마감)</div>
+      <div class="base-line">데이터 기준 2026-12-07 17:10 확인 · 다음 주 방문 일정 반영(12/7 월 로스터버거 예약확정 · 12/8 화 알라보 정자 18:30 예약확정 · 12/9 수 우주부대찌개(문자) · 12/11 금 쉼 · 12/12 토 영웅반점(문자) · 12/10 목 쁘이치킨은 12/7 페널티 없이 취소) · 리뷰노트 3건 신규 신청(깜보 위례·원허닛타코·옥된장, 모두 발표 12/15) · 페로어페로·더피플라운지 모닝 미선정 반영 · 마감 일정(12/13 판교집 수내 발표 · 12/15 리뷰노트 3건 발표 · 12/16 로스터버거·알라보·카페 키모 · 12/17 잭슨피자·우주부대·영웅반점·디너의여왕 · 12/18 미소집 · 12/19 오코게·더피플라운지 · 12/28 리뷰노트 3건 마감)</div>
     </div>
     <div class="foot-actions">
       <button class="ghost-btn" id="exportBtn">JSON 내보내기</button>
@@ -1349,8 +1349,26 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 18;
+const SEED_REV = 19;
 const SEED_UPDATES = {
+  ppui:{
+    status:'canceled', date:'2026-12-07', due:null, visit:null,
+    plan:{resv:'취소'},
+    memo:[
+      '12/7 사용자 요청으로 취소 — 어디야 고객센터에 부재중 통화기록 근거로 문의해 페널티 없이 취소 완료 (사용자 확인)',
+      '당초 12/10(목) 방문 예정이던 일정과 12/11 리뷰 마감은 모두 없어짐'
+    ],
+    note:'12/7 페널티 없이 취소 완료'
+  },
+  dq_alabo:{
+    plan:{resv:'확정', phone:'031-607-5515'},
+    memo:[
+      '12/8(화) 18:30 방문 — 12/7 전화 예약 확정 (사용자 확인) · 리뷰 마감 12/16(수)',
+      '평일 10:00~21:00 (브레이크 14:30~16:30) · 정자동 165-1 · 031-607-5515 / 0507-1348-5517',
+      '사진 15장 · 1,000자 · 영상 1개 · 배너 · 지도 · 키워드 정자역 샐러드'
+    ],
+    note:'12/8(화) 18:30 방문 · 예약 확정 · 마감 12/16'
+  },
   dq_miso:{
     status:'selected', ann:'2026-12-03', visit:null, due:'2026-12-18',
     offer:'3만 원 자유 식사권 (2인 기준 1팀 · 추가금액 본인부담)',
@@ -1592,9 +1610,10 @@ const STATUS_META = {
   selected:{label:'선정', group:'선정 · 진행중', badge:'b-selected', color:'var(--mint)'},
   pending:{label:'발표대기', group:'발표 대기', badge:'b-pending', color:'var(--amber)'},
   done:{label:'완료', group:'완료', badge:'b-done', color:'var(--accent)'},
+  canceled:{label:'취소', group:'취소', badge:'b-rejected', color:'#9c97ae'},
   rejected:{label:'미선정', group:'미선정', badge:'b-rejected', color:'#9c97ae'}
 };
-const GROUP_ORDER = ['selected','pending','done','rejected'];
+const GROUP_ORDER = ['selected','pending','done','canceled','rejected'];
 const WEEK_KO = ['일','월','화','수','목','금','토'];
 const STORE_KEY = 'campaignDashboard.ekgml927.v1';
 const THEME_KEY = 'campaignDashboard.theme';
