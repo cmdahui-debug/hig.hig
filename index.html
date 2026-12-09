@@ -612,18 +612,18 @@ const SEED = [
     note:'방문확인 완료 · 리뷰 링크 제출 12/10까지'
   },
   {
-    id:'roaster', name:'로스터버거', site:'포포몬', type:'방문형', status:'selected',
+    id:'roaster', name:'로스터버거', site:'포포몬', type:'방문형', status:'done',
     ann:'2026-11-27', visit:'2026-12-07', due:'2026-12-16', applied:'2026-11-25', applyClose:'2026-12-02', cid:'351952',
     offer:'3만 원 상당 햄버거·피자 (블로그 단독)',
     plan:{resv:'확정'},
     memo:[
-      '12/7(월) 방문 완료 · 포포몬 방문확인까지 끝남 (19:52 기록, 방문/배송 예정 0건)',
+      '12/7(월) 방문 완료 · 12/9(수) 블로그 발행 및 포포몬 리뷰 제출 완료',
       '매일 11:00~22:00 · 정자일로 132 1층(정자역 3번 출구 도보 10분) · 주차 2시간 무료',
       '예약 문의 010-5551-4461 · 예약 확정 상태로 방문함',
       '스폰서 배너·사진+영상 필수 · 차별점 3가지(비건 도우 피자·메뉴마다 다른 수제 소스·맥주) 꼭 소개'
     ],
-    link:'https://popomon.com/next/campaign/351952', steps:[true,true,false,false,false],
-    note:'방문확인 완료 · 리뷰 링크 제출 12/16(수)까지'
+    link:'https://popomon.com/next/campaign/351952', steps:[true,true,true,true,true],
+    note:'12/9(수) 블로그 발행 및 포포몬 리뷰 제출 완료'
   },
   {
     id:'ppui', name:'쁘이치킨 4차', site:'어디야', type:'방문형', status:'canceled',
@@ -1364,8 +1364,18 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 30;
+const SEED_REV = 31;
 const SEED_UPDATES = {
+  roaster:{
+    status:'done', steps:[true,true,true,true,true], stepsDone:[0,1,2,3,4],
+    note:'12/9(수) 블로그 발행 및 포포몬 리뷰 제출 완료',
+    memo:[
+      '12/7(월) 방문 완료 · 12/9(수) 블로그 발행 및 포포몬 리뷰 제출 완료',
+      '매일 11:00~22:00 · 정자일로 132 1층(정자역 3번 출구 도보 10분) · 주차 2시간 무료',
+      '예약 문의 010-5551-4461 · 예약 확정 상태로 방문함',
+      '스폰서 배너·사진+영상 필수 · 차별점 3가지(비건 도우 피자·메뉴마다 다른 수제 소스·맥주) 꼭 소개'
+    ]
+  },
   dq_budae:{
     status:'selected', visit:'2026-12-09', due:'2026-12-17',
     note:'12/9(수) 18:30 방문 · 17:00 출발 · 마감 12/17'
