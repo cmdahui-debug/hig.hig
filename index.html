@@ -177,7 +177,7 @@ html[data-theme="dark"] .kpi:hover{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .week-sub{font-size:12px; color:var(--muted); font-weight:600; margin-left:auto; white-space:nowrap}
 .week-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px}
 @media(min-width:760px){.week-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}}
-@media(min-width:1080px){.week-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:1080px){.week-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:759px){
   .week-panel .up-head{flex-wrap:wrap}
   .week-sub{flex:1 1 100%; margin-left:0; white-space:normal; text-align:left}
@@ -1846,13 +1846,13 @@ function renderWeek(){
   const title = mon.getTime()===thisMon.getTime() ? '이번 주 방문 일정' :
                 mon.getTime()===nextMon.getTime() ? '다음 주 방문 일정' : fmtMD(iso(mon))+' 주 방문 일정';
   document.getElementById('weekTitle').textContent = '📅 '+title;
-  const sat = new Date(mon.getTime()); sat.setDate(sat.getDate()+5);
+  const sun = new Date(mon.getTime()); sun.setDate(sun.getDate()+6);
   document.getElementById('weekRange').textContent =
-    fmtMD(iso(mon))+'('+WEEK_KO[mon.getDay()]+')~'+fmtMD(iso(sat))+'('+WEEK_KO[sat.getDay()]+')';
+    fmtMD(iso(mon))+'('+WEEK_KO[mon.getDay()]+')~'+fmtMD(iso(sun))+'('+WEEK_KO[sun.getDay()]+')';
 
   let cells = '';
   let days = 0, confirmed = 0, need = 0;
-  for(let i=0;i<6;i++){
+  for(let i=0;i<7;i++){
     const d = new Date(mon.getTime()); d.setDate(d.getDate()+i);
     const ds = iso(d);
     const todays = ds===iso(t);
