@@ -2683,7 +2683,7 @@ function gwCardHTML(g){
   const annLeft = gwLeft(g.announce);
   const done = g.status==='done';
   const dcls = left===null?'dash':(left<0?'past':left===0?'today':left<=3?'soon':'');
-  const dtext = left===null?'기간 미표기':(left<0?'마감':'D-'+left);
+  const dtext = left===null?'기간 미표기':(left<0?'마감':left===0?'D-DAY':'D-'+left);
   const annTxt = g.announce
     ? `${fmtMD(g.announce)}${annLeft!==null && annLeft>=0 && annLeft<=3 ? ` <span class="dday soon">D-${annLeft}</span>` : ''}`
     : (g.method ? esc(g.method) : '공지 미표기');
