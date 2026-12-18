@@ -520,6 +520,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
     <div class="segmented" id="tabs">
       <button data-view="list" class="active">목록</button>
       <button data-view="cal">캘린더</button>
+      <button data-view="gw">🎁 경품응모</button>
     </div>
     <div class="view-meta" id="viewMeta"></div>
   </div>
@@ -565,10 +566,33 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
     </div>
   </div>
 
+  <div id="gwView" class="hide">
+    <section class="kpi-grid" id="gwKpi" style="margin-top:14px"></section>
+    <div class="filters" style="margin-top:12px">
+      <div class="sel"><select id="gwStatus">
+        <option value="all">전체 상태</option>
+        <option value="done">응모완료</option>
+        <option value="hold">보류</option>
+      </select></div>
+      <div class="sel"><select id="gwCat">
+        <option value="all">전체 경품</option>
+        <option value="가전/고액">가전 · 고액</option>
+        <option value="기프티콘/상품권">기프티콘 · 상품권</option>
+      </select></div>
+      <div class="sel"><select id="gwSort">
+        <option value="deadline">마감 임박순</option>
+        <option value="announce">발표 임박순</option>
+        <option value="applied">응모 최신순</option>
+      </select></div>
+    </div>
+    <div class="viewbar" style="margin-top:12px"><span class="view-meta" id="gwMeta"></span></div>
+    <div class="groups" id="gwList"></div>
+  </div>
+
   <footer class="foot">
     <div class="foot-left">
       <div class="save-line"><span class="live"></span><span id="saveLine">이 브라우저에 자동 저장돼요</span></div>
-      <div class="base-line">데이터 기준 2026-12-17 22:47 확인 · 12/17(목) 마감분 처리 — 잭슨피자 위례점(#1554371) 11:40 발행·리뷰노트 등록(리뷰 https://blog.naver.com/ekgml927/224520028953) · 올리바름(#1669582) 22:21 발행·디너의여왕 등록(리뷰 https://blog.naver.com/ekgml927/224520820593) · 영웅반점 모란본점(#1668217) 12/16 발행·등록 확인(리뷰 https://blog.naver.com/ekgml927/224518684178 · "성남 모란 맛집" 본문 2회로 1회 추가 필요) · ★미소집 필수 키워드 3개 중 "미소집 본점"·"미나리 소뼈탕" 없음 — 글 수정 필요(리뷰 https://blog.naver.com/ekgml927/224517015183) · 다음 일정(12/18 금 18:30 오코게 네이버 예약 1438540225 · 3명 / 12/19 토 17:20 더리틀즈 위례 쿠킹클래스 / 12/21 월 18:30 헤비스테이크 판교 3명·네이버 폼 제출 완료(12/17 22:44)·리뷰 마감 12/22 / 12/22 화 12:40 1차 실업인정일 + 18:30 원허닛타코 위례 3명·문자 조율 중(010-9512-1846)·마감 12/28 / 12/24 목 두향 8차 포장 픽업(시간 미정·네이버 예약 필요·마감 12/30) / 12/25~27 천안 친정) · 12/17(목) 아침 확인: 강남맛집 가야한정식(#2383214) 선정(마감 1/6·예약 필수) · 달달고기(#2383625)·비로(#2383265) 선정 목록에 없어 미선정 · 히든오아시스 성남직영점은 블로그랩 2차 공고(디저트2+음료2·상시등록)로 갱신 · 발표 대기 4건 = 버터브루 26차·판교돈 서현점 70차(12/18) · 판교집 본점(12/20) · 키즈베이 위례점(상시 ~12/23) · 그 밖에 완료 13건(미소집·두부상회·우주부대찌개·못말리는고양이·알라보 정자점·모란 카페 키모·더피플라운지·노포숯불·콩가원·어비스래빗·로스터버거·그린쿡·해성당)·취소 2건(우주파스타·쁘이치킨)</div></div></div>
+      <div class="base-line">데이터 기준 2026-12-18 10:55 확인 · 12/18(금) 무료 경품 34건 응모 완료(36건 중 보류 2건) — 오늘 완료: 경륜·경정 브랜드 공감도 조사(네이버페이 5천·200명·발표 12/30) · 양평군 군정홍보 실태조사(편의점 1만·200명·발표 12/23, 12/18 23:30 마감) → 경품응모 탭에서 전체 내역·발표일 확인 · 체험단 신규 신청 3건 반영: 박가네명가순두부 성남본점(리뷰노트 #1603335 · 발표 12/28 · 마감 1/10) · 옛날 욕쟁이 장마담집 26차(디너의여왕 #1704804 · 발표 12/23 · 평일만 체험) · 솔솥 분당야탑점(강남맛집 #2390508 · 발표 12/23 · 13시 이후) · 가야한정식(#2383214) 12/16 선정 유지 — 마감 2027-01-06 · 예약 필수(단대동) · 다음 일정(12/18 금 18:30 오코게 네이버 예약 1438540225 · 3명 / 12/19 토 17:20 더리틀즈 위례 쿠킹클래스 / 12/21 월 18:30 헤비스테이크 판교 3명 / 12/22 화 12:40 1차 실업인정일 + 18:30 원허닛타코 위례 3명 / 12/24 목 두향 8차 포장 픽업(네이버 예약 필요) / 12/25~27 천안 친정) · ★미소집 필수 키워드 2개("미소집 본점"·"미나리 소뼈탕") 글 수정 필요 · 잔여 확인: 버터브루 26차·판교돈 서현점 70차 12/18 발표</div></div></div>
     </div>
     <div class="foot-actions">
       <button class="ghost-btn" id="exportBtn">JSON 내보내기</button>
@@ -1396,6 +1420,48 @@ const SEED = [
     link:'https://xn--939au0g4vj8sq.net/cp/?id=2383214', steps:[false,false,false,false,false],
     note:'12/16(수) 선정 · 단대동 · 예약 필수 · 마감 2027-01-06(수)'
   },
+
+  /* ---------------- 12/17 신청 3건 (발표 대기) ---------------- */
+  {
+    id:'rv_parkgane', name:'박가네명가순두부 성남본점', site:'리뷰노트', type:'방문형', status:'pending',
+    ann:'2026-12-28', visit:null, due:'2027-01-10', applied:'2026-12-17', applyClose:'2026-12-27', cid:'1603335',
+    offer:'25,000원 식사권',
+    memo:[
+      '12/17(목) 23:18 신청 (23/10) · 발표 12/28(월) · 체험 12/28~1/10 · 리뷰 마감 1/10',
+      '경기 성남시 수정구 시민로 146 (신흥동) — 신흥역·수진역 키워드 · 24시간 영업',
+      '★당일 예약·방문 불가 · 담당자 사전 조율 필수',
+      '미션: 사진 15장↑ · 1,000자↑ · 지도 첨부 · 동영상 or GIF · 공정위 표기'
+    ],
+    link:'https://www.reviewnote.co.kr/campaigns/1603335', steps:[false,false,false,false,false],
+    note:'12/17 신청 · 발표 12/28(월) · 마감 1/10'
+  },
+  {
+    id:'dq_jangmadam26', name:'옛날 욕쟁이 장마담집 26차', site:'디너의여왕', type:'방문형', status:'pending',
+    ann:'2026-12-23', visit:null, due:'2027-01-07', applied:'2026-12-17', applyClose:'2026-12-22', cid:'1704804',
+    offer:'닭도가니 中(5만 원) 또는 닭도리탕(5.5만 원) 체험권 · 2인 기준 1팀',
+    memo:[
+      '12/17(목) 23:19 신청 · 발표 12/23(수) · 체험 12/24~1/7',
+      '경기 성남시 수정구 단대동 산164-3 (남한산성 방면) · 예약 필수',
+      '★평일 11:00~20:00만 · 주말·공휴일·초복·중복·설날·추석 당일 불가 → 12/28~12/31, 1/2만 가능',
+      '미션: 키워드(남한산성 백숙 맛집·남한산성 가족모임·산성역 맛집) 제목 필수, 본문 3회↑, 태그 전체 · 영상 1개 · 배너 · 1,000자↑ · 사진 15장↑ · 지도'
+    ],
+    link:'https://dinnerqueen.net/taste/1704804', steps:[false,false,false,false,false],
+    note:'12/17 신청 · 발표 12/23(수) · 평일만 체험 가능'
+  },
+  {
+    id:'gm_solpot', name:'솔솥 분당야탑점', site:'강남맛집', type:'방문형', status:'pending',
+    ann:'2026-12-23', visit:null, due:'2027-01-13', applied:'2026-12-17', applyClose:'2026-12-22', cid:'2390508',
+    offer:'솥밥 메뉴 2개(장어솥밥 제외) + 유린기 또는 직접만든새우튀김 3pcs',
+    memo:[
+      '12/17(목) 23:23 신청 (신청 86/모집 30) · 발표 12/23(수) · 리뷰 등록 12/24~1/13 · 결과발표 1/14',
+      '경기 성남시 분당구 야탑동 353-3 104호 (차 10분) · 11:00~21:00 · 휴무 없음 · 브레이크 15~17시',
+      '★13시부터 체험 가능 · 방문 2~3일 전 예약 필수 · 당일 예약 불가',
+      '미션: 사진 15장↑(동영상 포함) · 지도 링크 · 1,000자↑ · 키워드 야탑솥밥/야탑밥집/야탑혼밥/야탑역혼밥/야탑맛집 제목1+본문3 · 자율 키워드 3회 · 스폰서 배너 최상단',
+      'SNS(인스타·클립)는 선택 — 신청서에 "블로그 단독 리뷰 가능"으로 적음 · 12/22까지 신청내용 수정 가능'
+    ],
+    link:'https://xn--939au0g4vj8sq.net/cp/?id=2390508', steps:[false,false,false,false,false],
+    note:'12/17 신청 · 발표 12/23(수) · 13시 이후 방문'
+  },
   {
     id:'gm_daldalgogi', name:'달달고기', site:'강남맛집', type:'방문형', status:'rejected',
     ann:'2026-12-16', date:'2026-12-16', visit:null, due:null, applied:'2026-12-10', applyClose:'2026-12-15', cid:'2383625',
@@ -1489,7 +1555,7 @@ const SEED = [
    이 브라우저에 이미 저장된 목록은 새 SEED로 덮어쓰지 않는다.
    그래서 기존 사용자에게도 꼭 보여야 할 변경만 여기에 모아 두고,
    SEED_REV가 오른 뒤 한 번 적용한다. (사용자가 직접 체크한 진행 단계는 지우지 않음) */
-const SEED_REV = 56;
+const SEED_REV = 57;
 const SEED_UPDATES = {
   /* 12/11 리뷰노트 발표 2건 미선정 (알림함 12/11 확인) */
   daehwa:{
@@ -2020,6 +2086,7 @@ let state = {
   fType: 'all',
   fSort: 'auto',
   quick: null,            // null | 'annToday' | 'dueSoon'
+  gwStatus:'all', gwCat:'all', gwSort:'deadline',
   upExpanded: false,
   calYear: null, calMonth: null,
   selectedDate: null,
@@ -2546,6 +2613,7 @@ function syncTabs(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.view===state.view));
   document.getElementById('listView').classList.toggle('hide', state.view!=='list');
   document.getElementById('calendarView').classList.toggle('hide', state.view!=='cal');
+  document.getElementById('gwView').classList.toggle('hide', state.view!=='gw');
 }
 function renderQuickChip(){
   const chip = document.getElementById('quickChip');
@@ -2561,7 +2629,120 @@ function render(){
   renderUpcoming();
   renderQuickChip();
   document.getElementById('viewMeta').innerHTML = `전체 <b>${state.campaigns.length}건</b> · 진행중 <b>${selectedCount()}건</b> · 완료 <b>${doneCount()}건</b>`;
-  if(state.view==='list') renderList(); else renderCalendar();
+  if(state.view==='list') renderList(); else if(state.view==='gw') renderGiveaways(); else renderCalendar();
+}
+
+const GW_DATA = [
+  {"id": "1", "title": "SK브로드밴드 B world 리뉴얼 이벤트", "host": "SK브로드밴드", "prize": "맥북 에어 M5, 다이슨 에어랩, 네이버페이 5만 원, 배달의민족 3만 원 등", "deadline": "2026-12-31", "announce": "", "url": "https://www.bworld.co.kr/benefit/event/bworld-renewal-entry", "status": "done", "applied": "2026-12-18 00:34", "category": "가전/고액", "method": "당첨자 개별 연락", "note": ""},
+  {"id": "2", "title": "도전! 이삭토스트 알바왕 리듬게임", "host": "이삭토스트", "prize": "네스프레소 버츄오, 아이패드 Air 11, LG 광파오븐, 닌텐도 스위치2, 1만 원권 20명 등(점수 상위 3명 + 참여자 추첨 총 50명)", "deadline": "2026-12-22", "announce": "2026-12-28", "url": "https://isaacs5.mycafe24.com/", "status": "done", "applied": "2026-12-18 00:36", "category": "가전/고액", "method": "이삭토스트 홈페이지 공지", "note": "원격 브라우저에서는 리듬게임 입력 타이밍을 맞출 수 없어 최종 점수 0점(예상 순위 4,908위)으로 기록됨. 공식 규정상 참여 완료 조건은 '게임 종료 후 개인정보 입력 및 동의'이며, 경품은 점수 상위 3명과 참여자 추첨(총 50명)으로 나뉘어 추첨 응모 자격은 성립한다고 판단. 다만 0점 기록이 검증에서 문제가 되면 이 건은 무효가 될 수 있음."},
+  {"id": "3", "title": "국회예산정책처 '예산춘추' 독자 만족도 조사", "host": "국회예산정책처", "prize": "아이패드 미니, 음료 5천 원권 50명", "deadline": "2026-12-18", "announce": "", "url": "https://docs.google.com/forms/d/e/1FAIpQLSeXHl-N7qJPe0RvJQvumXbC9hw8U3sZQ8pLmpmLE8T4e2grcA/viewform", "status": "done", "applied": "2026-12-18 00:39", "category": "가전/고액", "method": "당첨자 개별 연락", "note": ""},
+  {"id": "4", "title": "반도건설 웹진 ARCHIVE B '연말 회식비 지원' 이벤트", "host": "반도건설(ARCHIVE B)", "prize": "백화점 상품권 50만 원, 커피 5천 원권 100명", "deadline": "2026-12-20", "announce": "2026-12-23", "url": "https://archiveb.kr/반도건설-웹진-연말-회식비-지원-이벤트", "status": "done", "applied": "2026-12-18 00:41", "category": "기프티콘/상품권", "method": "당첨자 개별 연락", "note": "남긴 메시지: '올 한 해 육아와 일을 함께 버텨줘서 고마워. 연말엔 맛있는 거 먹으면서 고생했다고 전하고 싶어!' / 고마웠던 순간: '제가 새 일을 준비하느라 정신없던 날에도 아이를 챙기고 저녁까지 차려둔 날이 가장 고마웠어요.'"},
+  {"id": "5", "title": "2026 ACE ETF 고객 감사제 2 — 의견 설문 이벤트", "host": "한국투자신탁운용(ACE ETF)", "prize": "다이슨 슈퍼소닉 트래블 헤어드라이어 5명, 투썸플레이스 케이크 기프티콘 100명", "deadline": "2026-12-20", "announce": "2026-12-24", "url": "https://www.aceetf.co.kr/cs/notice/7463 (공지 내 삽입 설문, 플레이 페이지 CACGBBCABCDJEIICCBDI)", "status": "done", "applied": "2026-12-18 00:44", "category": "가전/고액", "method": "ACE ETF 홈페이지(aceetf.co.kr) 공지", "note": "비보유자도 참여 가능한 2번 이벤트만 진행. 1번(보유 고객 대상)은 ACE ETF 보유 인증이 필요해 제외."},
+  {"id": "6", "title": "2026 서울시 10대 뉴스 시민투표", "host": "서울특별시·다음(DK비즈니스센터)", "prize": "치킨 50명, 투썸 커피 300명", "deadline": "2026-12-18", "announce": "2026-12-24", "url": "https://campaign.daum-kg.net/2026seoulnews/", "status": "done", "applied": "2026-12-18 00:46", "category": "기프티콘/상품권", "method": "캠페인 페이지 공지", "note": "성별 여성·연령 30대 선택, 뉴스 3개(2026 서울국제정원박람회 / 2026 한강 드론라이트쇼 / 저출생 대응 정책) 선택, 이름·연락처(010-3689-1550) 입력, 개인정보 취급방침·취급위탁 필수 2건 체크."},
+  {"id": "7", "title": "영상물등급위원회 「우리 가족 미디어 서약」 캠페인 설문조사", "host": "영상물등급위원회", "prize": "네이버페이 1만 원권 206명", "deadline": "2026-12-18", "announce": "2026-12-21", "url": "https://forms.gle/tWYakqCELAPmEnxn7", "status": "done", "applied": "2026-12-18 00:48", "category": "기프티콘/상품권", "method": "영상물등급위원회 누리집/SNS 공지", "note": "폼 안내문의 기간 표기가 '2026.12.11~12.17'로 마감일과 달랐으나, 12/18 00:48 현재 폼이 열려 있어 제출이 접수됨."},
+  {"id": "8", "title": "대한어머니회 계란 공급·안전관리·가격 인식조사", "host": "대한어머니회", "prize": "3천 원 모바일 기프티콘 선착순 800명 + 추첨 200명", "deadline": "2026-12-19", "announce": "2026-12-29", "url": "https://forms.gle/qfMacQre4qAkziS49", "status": "done", "applied": "2026-12-18 00:51", "category": "기프티콘/상품권", "method": "당첨자 개별 문자 발송", "note": ""},
+  {"id": "9", "title": "2026년도 성평등가족부 대표 누리집 이용 만족도 조사", "host": "성평등가족부", "prize": "커피·제과 상품권 1만 원 300명", "deadline": "2026-12-20", "announce": "2026-12-24", "url": "https://forms.gle/qBqAYrDdLrEm7ANK9", "status": "done", "applied": "2026-12-18 00:54", "category": "기프티콘/상품권", "method": "성평등가족부 누리집 공지", "note": ""},
+  {"id": "10-1", "title": "행정안전부×다음 「쉽게 배우는 사회연대경제」 공익캠페인 — 이벤트 01 사회연대경제 능력고사", "host": "행정안전부·다음", "prize": "치킨·피자 세트 60명, 커피·카페 금액권 300명 등 총 360명(코너별 추첨)", "deadline": "2026-12-20", "announce": "2026-12-24", "url": "https://campaign.daum-kg.net/2026sse/", "status": "done", "applied": "2026-12-18 00:52", "category": "기프티콘/상품권", "method": "캠페인 페이지 공지", "note": ""},
+  {"id": "10-2", "title": "행정안전부×다음 「쉽게 배우는 사회연대경제」 공익캠페인 — 이벤트 02 나는 어떤 타입?", "host": "행정안전부·다음", "prize": "치킨·피자 세트 60명, 커피·카페 금액권 300명 등 총 360명(코너별 추첨)", "deadline": "2026-12-20", "announce": "2026-12-24", "url": "https://campaign.daum-kg.net/2026sse/", "status": "done", "applied": "2026-12-18 00:55", "category": "기프티콘/상품권", "method": "캠페인 페이지 공지", "note": "결과 카드의 카카오톡 공유는 선택 사항이라 SNS 공유는 하지 않고 창만 닫음."},
+  {"id": "10-3", "title": "행정안전부×다음 「쉽게 배우는 사회연대경제」 공익캠페인 — 이벤트 03 퍼즐", "host": "행정안전부·다음", "prize": "치킨·피자 세트 60명, 커피·카페 금액권 300명 등 총 360명(코너별 추첨)", "deadline": "2026-12-20", "announce": "2026-12-24", "url": "https://campaign.daum-kg.net/2026sse/", "status": "done", "applied": "2026-12-18 00:57", "category": "기프티콘/상품권", "method": "캠페인 페이지 공지", "note": ""},
+  {"id": "11", "title": "방송통계포털 12월 OX 퀴즈 이벤트", "host": "방송미디어통신위원회·정보통신정책연구원(방송통계포털)", "prize": "통합온라인 상품권 3만 원 1명, 치킨 세트 3명, 커피 기프티콘 200명(총 204명)", "deadline": "2026-12-21", "announce": "2026-12-23", "url": "https://www.mediastat.or.kr/kor/event/EventPage.html", "status": "done", "applied": "2026-12-18 00:59", "category": "기프티콘/상품권", "method": "방송통계포털 공지", "note": "12월 문항은 '2024년 우리나라 방송 프로그램 수출액은 수입액보다 많다'로, 정답 O 선택(브리프의 '정답 O'와 일치). 이름·휴대전화 입력, 개인정보 활용 동의 1건 체크."},
+  {"id": "12", "title": "SH 청렴일보 - 도전! 시민 팩트체커 퀴즈", "host": "서울주택도시개발공사(SH)", "prize": "메가커피 카페라떼 기프티콘 100명", "deadline": "2026-12-24", "announce": "", "url": "https://form.naver.com/response/IMG7wP92VsG", "status": "done", "applied": "2026-12-18 01:00", "category": "기프티콘/상품권", "method": "당첨자 개별 연락", "note": "정답: ① 부패방지 및 규범준수 국제표준 통합인증 ② 모바일 청렴 클린콜 ③ SH 퇴직자의 윤리적 행동지침(공개 정답 대조 확인). 정책투표 1건, 선택 의견 1건 작성, 개인정보 동의+이름·연락처 입력."},
+  {"id": "extra-01", "title": "국가정상화 프로젝트 캠페인 만족도 조사", "host": "국가정상화 프로젝트", "prize": "장보기 1만원 / 문화상품권 5천원 / 편의점 2천원 (200명)", "deadline": "2026-12-31", "announce": "2027-01-08", "url": "https://form.naver.com/response/ELzF1DEjgGU", "status": "done", "applied": "2026-12-18 00:52", "category": "기프티콘/상품권", "method": "개별 연락", "note": ""},
+  {"id": "extra-02", "title": "행복한교육 2026 겨울호 빈칸 퀴즈", "host": "교육부 행복한교육", "prize": "모바일 상품권", "deadline": "2026-12-31", "announce": "", "url": "https://happyedu.moe.go.kr/happy/happyEventPopup.do", "status": "done", "applied": "2026-12-18 00:56", "category": "기프티콘/상품권", "method": "홈페이지 공지", "note": "정답 '사회정서' 입력, '이벤트가 참여되었습니다' 알림 확인"},
+  {"id": "extra-03", "title": "12월 성인지 통계 퀴즈", "host": "한국여성정책연구원", "prize": "온라인 문화상품권", "deadline": "2026-12-31", "announce": "", "url": "https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html", "status": "done", "applied": "2026-12-18 00:59", "category": "기프티콘/상품권", "method": "홈페이지 공지·개별 연락", "note": "1번 특정직/51.7, 2번 O(GII 0.038·172개국 12위로 UNDP 자료 교차확인)"},
+  {"id": "extra-04", "title": "원-윈도우 홈페이지 만족도 설문조사", "host": "한국지능정보사회진흥원", "prize": "편의점 모바일 상품권 5천원 (100명)", "deadline": "2026-12-27", "announce": "", "url": "https://forms.gle/1bMQJ13RPqagvbxS8", "status": "done", "applied": "2026-12-18 01:02", "category": "기프티콘/상품권", "method": "개별 연락", "note": ""},
+  {"id": "extra-05", "title": "모두의 AI 실험실 바이브코딩 체험 이벤트", "host": "한국지능정보사회진흥원", "prize": "아이폰 18 Pro 256GB·아이패드 프로 11·애플워치12·투썸 1만원 (103명)", "deadline": "2026-12-23", "announce": "2026-12-31", "url": "https://myevent.kr/events/141453", "status": "hold", "applied": "", "category": "가전/고액", "method": "홈페이지 공지", "note": "서비스 가입 후 4만 포인트 소진·게시판 업로드 등 참여 이력이 필요해 로그인/가입 필수로 보류"},
+  {"id": "extra-06", "title": "내가 뽑은 정책소통 K - 4분기 국민심사", "host": "문화체육관광부 정책소통K", "prize": "갤럭시 워치9·버즈4·아이스 아메리카노 (700~1,000명)", "deadline": "2026-12-23", "announce": "", "url": "https://form.naver.com/response/4xuXAnzHhCB", "status": "done", "applied": "2026-12-18 01:05", "category": "가전/고액", "method": "홈페이지 공지", "note": ""},
+  {"id": "extra-07a", "title": "<내 곁에 국민연금> 2026년 하반기호 OX 퀴즈", "host": "국민연금공단", "prize": "편의점·커피 기프티콘", "deadline": "2026-12-25", "announce": "2027-01-15", "url": "https://form.naver.com/response/GPydxAZDVPH", "status": "done", "applied": "2026-12-18 01:08", "category": "기프티콘/상품권", "method": "웹진 공지·개별 연락", "note": "O/O/O, 뉴스레터 미구독 선택"},
+  {"id": "extra-07b", "title": "<내 곁에 국민연금> 2026년 하반기호 초성 퀴즈", "host": "국민연금공단", "prize": "편의점·커피 기프티콘", "deadline": "2026-12-25", "announce": "2027-01-15", "url": "https://form.naver.com/response/85CTF0wqK8r", "status": "done", "applied": "2026-12-18 01:10", "category": "기프티콘/상품권", "method": "웹진 공지·개별 연락", "note": "정답 '치매안심 재산관리서비스'"},
+  {"id": "extra-08", "title": "자동차주행거리통계 대국민 의견 설문조사", "host": "한국교통안전공단 교통안전TV", "prize": "네이버페이 5천원 (100명)", "deadline": "2026-12-18", "announce": "2026-12-24", "url": "https://forms.gle/pNj9rxWJKGv9x2Hp7", "status": "done", "applied": "2026-12-18 00:54", "category": "기프티콘/상품권", "method": "개별 문자", "note": "퀴즈 ② 37.8km"},
+  {"id": "extra-09", "title": "2026 더술닷컴 채널 이용자 만족도 조사", "host": "한국농수산식품유통공사 더술닷컴", "prize": "네이버페이 5,000원 (120명)", "deadline": "2026-12-21", "announce": "2026-12-24", "url": "https://forms.gle/pcnhPEvCL5RNvHuJ7", "status": "hold", "applied": "", "category": "기프티콘/상품권", "method": "홈페이지 공지", "note": "8페이지 설문 중 6페이지까지 응답을 마치고 구글폼 초안으로 저장됨. 마지막 제출 직전 docs.google.com 연결이 끊겨(ERR_CONNECTION_CLOSED) 제출은 미완 — 재접속 시 초안에서 이어서 제출 예정."},
+  {"id": "extra-10", "title": "2026년 함께학교 이용자 만족도 조사", "host": "교육부·EBS 함께학교", "prize": "편의점 모바일 상품권 5,000원 (100명)", "deadline": "2026-12-21", "announce": "2026-12-22", "url": "https://forms.gle/SUYaGLNx97i1nQwBA", "status": "done", "applied": "2026-12-18 01:12", "category": "기프티콘/상품권", "method": "홈페이지 공지·개별 연락", "note": ""},
+  {"id": "extra-11", "title": "청년의 오늘이 더 빛날 수 있도록 캠페인", "host": "교육부·Daum(카카오)", "prize": "투썸플레이스 아메리카노 (100명)", "deadline": "2026-12-27", "announce": "2026-12-31", "url": "https://campaign.daum-kg.net/shineyouth/", "status": "done", "applied": "2026-12-18 01:20", "category": "기프티콘/상품권", "method": "개별 연락", "note": "'정상적으로 접수 되었습니다' 확인"},
+  {"id": "extra-12", "title": "2026년 경기도농수산진흥원 10대 사업 선정 및 2027년 사업 수요조사", "host": "경기도농수산진흥원", "prize": "메가커피 기프티콘 (50명)", "deadline": "2026-12-21", "announce": "", "url": "https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform", "status": "done", "applied": "2026-12-18 01:14", "category": "기프티콘/상품권", "method": "개별 연락", "note": ""},
+  {"id": "extra-13", "title": "한국수산자원공단(FIRA) 콘텐츠 만족도 조사", "host": "한국수산자원공단", "prize": "커피 쿠폰 (30명)", "deadline": "2026-12-27", "announce": "", "url": "https://docs.google.com/forms/d/e/1FAIpQLScEd2wRZv07p-0UR0O0ubrRNfEkvxvEXkItsqRJkCCKVSPQxQ/viewform", "status": "done", "applied": "2026-12-18 01:16", "category": "기프티콘/상품권", "method": "개별 연락", "note": ""},
+  {"id": "extra-14", "title": "생생부천 '부천페이' 퀴즈 이벤트", "host": "부천시 생생부천", "prize": "커피 쿠폰 (100명)", "deadline": "2026-12-20", "announce": "", "url": "https://form.naver.com/response/7f6ZRebqA34", "status": "done", "applied": "2026-12-18 01:04", "category": "기프티콘/상품권", "method": "개별 연락", "note": "정답 2027년 1월 6일 / 쓴 만큼 혜택 / 실시간 캐시백 지급"},
+  {"id": "extra-15", "title": "2026년 12월 강남문화재단 홍보 이벤트 만족도 조사", "host": "강남문화재단", "prize": "네이버페이 1만원·커피 (127명)", "deadline": "2026-12-27", "announce": "", "url": "https://form.naver.com/response/JWE3vkc5d1B", "status": "done", "applied": "2026-12-18 01:09", "category": "기프티콘/상품권", "method": "개별 연락", "note": ""},
+  {"id": "extra-16", "title": "Eco Quiz (2026년 11월~12월)", "host": "소니코리아 에코매거진", "prize": "네이버포인트 1만원 (10명)", "deadline": "2026-12-25", "announce": "2026-12-31", "url": "https://forms.cloud.microsoft/r/3Q1LfX3b09", "status": "done", "applied": "2026-12-18 01:13", "category": "기프티콘/상품권", "method": "개별 확인 연락", "note": "정답 ① 플라스틱 병뚜껑"},
+  {"id": "extra-17", "title": "전력을 다해 맞혀라! 전력퀴즈 2차", "host": "한국전력공사", "prize": "투썸플레이스 아메리카노 (100명)", "deadline": "2026-12-31", "announce": "2027-01-07", "url": "https://kepcoquiz.kr/", "status": "done", "applied": "2026-12-18 01:18", "category": "기프티콘/상품권", "method": "개별 문자", "note": "정답 ② 11년 / ① 약 9분 / ③ 혁신상 5관왕, '응답이 성공적으로 제출되었습니다' 확인"},
+  {"id": "extra-18", "title": "2026년 에어코리아 고객만족도 조사", "host": "한국환경공단 에어코리아", "prize": "GS25 모바일 상품권 5,000원 (200명)", "deadline": "2026-12-31", "announce": "2027-01-08", "url": "https://www.airkorea.or.kr/web/eventPopup", "status": "done", "applied": "2026-12-18 01:19", "category": "기프티콘/상품권", "method": "개별 연락", "note": ""},
+  {"id": "extra-19", "title": "올 겨울, 나에게 필요한 부산처방은? (Warm Up in Busan)", "host": "부산관광공사 비짓부산", "prize": "부산 온기 꾸러미 (150명)", "deadline": "2027-01-04", "announce": "2027-01-07", "url": "https://naver.me/xhPp6ZQZ", "status": "done", "applied": "2026-12-18 01:21", "category": "기타", "method": "포털·SNS 공지 및 발송", "note": "온천 처방/동래온천, 주소는 남문로52번길 4-14 3층 13301호로 입력"},
+  {"id": "new-kyoungryun", "title": "2026 경륜·경정 브랜드 공감도 조사", "host": "국민체육진흥공단 경륜경정", "prize": "네이버페이 5,000원권 (200명)", "deadline": "2026-12-24", "announce": "2026-12-30", "url": "https://form.naver.com/response/JrXZLp8092S", "status": "done", "applied": "2026-12-18 10:07", "category": "기프티콘/상품권", "method": "당첨자 개별 연락", "note": "5개 파트 20문항 응답 후 \"답변이 제출되었습니다\" 확인 (12/18 10:07). 첫 제출은 네이버폼 네트워크 오류로 1회 재시도 후 성공."},
+  {"id": "new-yangpyeong", "title": "2026 양평군 군정홍보 선호도 및 실태조사", "host": "양평군", "prize": "모바일 편의점 상품권 1만원권 (200명)", "deadline": "2026-12-18", "announce": "2026-12-23", "url": "https://form.naver.com/response/AXwqcHBrOdW", "status": "done", "applied": "2026-12-18 10:50", "category": "기프티콘/상품권", "method": "개별 연락(문자)", "note": "13문항 응답 후 \"답변이 제출되었습니다\" 확인 (12/18 10:50). 거주지 \"양평군 외\"로 응모."}
+];
+
+/* ---------------- 무료 경품 응모 ---------------- */
+function gwLeft(dateStr){
+  const d = parseISO(dateStr); if(!d) return null;
+  return diffDays(today(), d);
+}
+function gwCardHTML(g){
+  const left = gwLeft(g.deadline);
+  const annLeft = gwLeft(g.announce);
+  const done = g.status==='done';
+  const dcls = left===null?'dash':(left<0?'past':left===0?'today':left<=3?'soon':'');
+  const dtext = left===null?'기간 미표기':(left<0?'마감':'D-'+left);
+  const annTxt = g.announce
+    ? `${fmtMD(g.announce)}${annLeft!==null && annLeft>=0 && annLeft<=3 ? ` <span class="dday soon">D-${annLeft}</span>` : ''}`
+    : (g.method ? esc(g.method) : '공지 미표기');
+  return `<div class="card">
+    <div class="badges">
+      <span class="badge ${done?'b-selected':'b-pending'}">${done?'응모완료':'보류'}</span>
+      <span class="badge b-type">${esc(g.category)}</span>
+      <span class="badge b-site">${esc(g.host||'—')}</span>
+    </div>
+    <h4>${esc(g.title)}</h4>
+    <div class="dates">
+      <div class="dline"><span class="dl">경품</span><span class="dv">${esc(g.prize||'공지 참조')}</span></div>
+      <div class="dline"><span class="dl">마감</span><span class="dv">${g.deadline?fmtMD(g.deadline):'—'} <span class="dday ${dcls}">${dtext}</span></span></div>
+      <div class="dline"><span class="dl">발표</span><span class="dv">${annTxt}</span></div>
+      ${g.applied?`<div class="dline"><span class="dl">응모</span><span class="dv">${esc(g.applied)}</span></div>`:''}
+    </div>
+    ${g.note?`<div class="memo">${esc(g.note)}</div>`:''}
+    <div class="card-foot">
+      <span class="dots"></span>
+      ${g.url?`<a class="link-btn" href="${esc(g.url)}" target="_blank" rel="noopener">응모 페이지 ↗</a>`:''}
+    </div>
+  </div>`;
+}
+function gwFiltered(){
+  const st = state.gwStatus||'all', cat = state.gwCat||'all', sort = state.gwSort||'deadline';
+  let list = GW_DATA.filter(g=>{
+    if(st!=='all' && g.status!==st) return false;
+    if(cat!=='all' && g.category!==cat) return false;
+    return true;
+  });
+  if(sort==='deadline'){
+    list.sort((a,b)=> (a.deadline||'9999').localeCompare(b.deadline||'9999') || a.title.localeCompare(b.title));
+  }else if(sort==='announce'){
+    list.sort((a,b)=> (a.announce||'9999').localeCompare(b.announce||'9999') || (a.deadline||'9999').localeCompare(b.deadline||'9999'));
+  }else{
+    list.sort((a,b)=> (b.applied||'').localeCompare(a.applied||''));
+  }
+  return list;
+}
+function renderGiveaways(){
+  const doneN = GW_DATA.filter(g=>g.status==='done').length;
+  const holdN = GW_DATA.filter(g=>g.status==='hold').length;
+  const todayClose = GW_DATA.filter(g=>g.status==='done' && gwLeft(g.deadline)===0).length;
+  const weekAnn = GW_DATA.filter(g=>g.status==='done' && g.announce && gwLeft(g.announce)!==null && gwLeft(g.announce)>=0 && gwLeft(g.announce)<=7).length;
+  const big = GW_DATA.filter(g=>g.category==='가전/고액' && g.status==='done').length;
+  document.getElementById('gwKpi').innerHTML = [
+    {cls:'k-selected', label:'응모 완료', value:doneN, sub:'보류 '+holdN+'건'},
+    {cls:'k-ann', label:'오늘 마감', value:todayClose, sub: todayClose?'오늘 안에 응모':'오늘 마감 없음'},
+    {cls:'k-due', label:'이번 주 발표', value:weekAnn, sub:'D-7 이내 발표'},
+    {cls:'k-done', label:'가전 · 고액 경품', value:big, sub:'응모 완료 기준'}
+  ].map(it=>`<div class="kpi ${it.cls}">
+      <span class="k-label"><span class="k-dot"></span>${it.label}</span>
+      <span class="k-value">${it.value}</span>
+      <span class="k-sub">${it.sub}</span>
+    </div>`).join('');
+  const list = gwFiltered();
+  document.getElementById('gwMeta').innerHTML = `무료 경품 응모 <b>${doneN}건</b> 완료 · 보류 <b>${holdN}건</b> · 지금 보이는 <b>${list.length}건</b>`;
+  const box = document.getElementById('gwList');
+  box.innerHTML = list.length
+    ? `<section class="panel" style="margin-top:14px"><div class="up-head"><h2>🎁 무료 경품 응모 내역</h2><span class="count-pill">${list.length}건</span></div><div class="cards">${list.map(gwCardHTML).join('')}</div></section>`
+    : '<div class="empty">조건에 맞는 응모 내역이 없어요.</div>';
 }
 
 /* ---------------- 모달 ---------------- */
@@ -2745,6 +2926,9 @@ document.getElementById('fSite').addEventListener('change', e=>{ state.fSite = e
 document.getElementById('fType').addEventListener('change', e=>{ state.fType = e.target.value; renderList(); });
 document.getElementById('fSort').addEventListener('change', e=>{ state.fSort = e.target.value; renderList(); });
 document.getElementById('upMore').addEventListener('click',()=>{ state.upExpanded = !state.upExpanded; renderUpcoming(); });
+document.getElementById('gwStatus').addEventListener('change', e=>{ state.gwStatus=e.target.value; renderGiveaways(); });
+document.getElementById('gwCat').addEventListener('change', e=>{ state.gwCat=e.target.value; renderGiveaways(); });
+document.getElementById('gwSort').addEventListener('change', e=>{ state.gwSort=e.target.value; renderGiveaways(); });
 document.getElementById('prevM').addEventListener('click',()=>{
   state.calMonth--; if(state.calMonth<0){ state.calMonth=11; state.calYear--; } renderCalendar();
 });
