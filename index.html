@@ -2405,18 +2405,38 @@ function subscribeRealtime(){
 }
 
 /* ---------------- 기기 localStorage에만 있던 수정분 복구 ---------------- */
+function stableStr(v){
+  if(v === null || typeof v !== 'object') return JSON.stringify(v);
+  if(Array.isArray(v)) return '[' + v.map(stableStr).join(',') + ']';
+  return '{' + Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stableStr(v[k])).join(',') + '}';
+}
+function upgradeLocalList(list, rev){
+  const lc = normalizeCampaignList(JSON.parse(JSON.stringify(list||[])));
+  if((Number(rev)||0) < SEED_REV){
+    lc.forEach(c=>{
+      const up = SEED_UPDATES[c.id];
+      if(!up) return;
+      Object.keys(up).forEach(k=>{
+        if(k==='stepsDone') return;
+        c[k] = JSON.parse(JSON.stringify(up[k]));
+      });
+      (up.stepsDone||[]).forEach(i=>{ c.steps[i] = true; });
+    });
+  }
+  return lc;
+}
 function diffLocalObj(obj){
   if(!obj || !Array.isArray(obj.campaigns)) return null;
   const remoteMap = new Map(state.campaigns.map(c=>[c.id, c]));
-  const lc = normalizeCampaignList(JSON.parse(JSON.stringify(obj.campaigns)));
+  const lc = upgradeLocalList(obj.campaigns, obj.rev);
   const addedLocally = lc.filter(c=>!remoteMap.has(c.id));
-  const changedLocally = lc.filter(c=>remoteMap.has(c.id) && JSON.stringify(c)!==JSON.stringify(remoteMap.get(c.id)));
+  const changedLocally = lc.filter(c=>remoteMap.has(c.id) && stableStr(c)!==stableStr(remoteMap.get(c.id)));
   const removedLocally = (Array.isArray(obj.removed)?obj.removed:[]).filter(id=>remoteMap.has(id));
   const localSaved = obj.savedAt ? new Date(obj.savedAt) : null;
   const remoteSaved = state.serverUpdatedAt ? new Date(state.serverUpdatedAt) : null;
   const localIsNewer = !!(localSaved && remoteSaved && localSaved.getTime() > remoteSaved.getTime() + 1000 && (Number(obj.rev)||0) >= (Number(state.rev)||SEED_REV));
   if(!addedLocally.length && !changedLocally.length && !removedLocally.length) return null;
-  return { obj, addedLocally, changedLocally, removedLocally, localIsNewer, localSaved };
+  return { obj, lc, addedLocally, changedLocally, removedLocally, localIsNewer, localSaved };
 }
 function checkLocalBackup(){
   const banner = document.getElementById('migrateBanner');
@@ -2449,13 +2469,13 @@ function checkLocalBackup(){
 function applyLocalBackup(){
   if(!pendingBackup) return;
   const local = pendingBackup.obj;
-  const localMap = new Map(normalizeCampaignList(JSON.parse(JSON.stringify(local.campaigns))).map(c=>[c.id, c]));
+  const localMap = new Map(pendingBackup.lc.map(c=>[c.id, c]));
   const merged = [];
   const seen = new Set();
   state.campaigns.forEach(rc=>{
     seen.add(rc.id);
     const lc = localMap.get(rc.id);
-    if(lc && JSON.stringify(lc)!==JSON.stringify(rc)){
+    if(lc && stableStr(lc)!==stableStr(rc)){
       if(pendingBackup.localIsNewer){
         const m = JSON.parse(JSON.stringify(lc));
         m.steps = (rc.steps||[false,false,false,false,false]).map((v,i)=> !!v || !!(lc.steps && lc.steps[i]));
