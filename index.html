@@ -2489,7 +2489,7 @@ function applyLocalBackup(){
     }
     merged.push(JSON.parse(JSON.stringify(rc)));
   });
-  localMap.forEach((lc,id)=>{ if(!seen.has(id)){ seen.add(id); merged.push(normalizeCampaignList(JSON.parse(JSON.stringify(lc)))); } });
+  localMap.forEach((lc,id)=>{ if(!seen.has(id)){ seen.add(id); merged.push(JSON.parse(JSON.stringify(lc))); } });
   const removedSet = new Set([...(state.removed||[]), ...(Array.isArray(local.removed)?local.removed:[])]);
   state.campaigns = merged.filter(c=> !(removedSet.has(c.id) && SEED.some(s=>s.id===c.id)));
   state.removed = Array.from(removedSet).filter(id=>SEED.some(s=>s.id===id));
