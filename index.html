@@ -429,6 +429,40 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 .mini-badge{font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--surface-3); color:var(--muted)}
 .hide{display:none !important}
 
+/* ---------- auth / sync ---------- */
+.auth-screen{min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px 18px;
+  background:radial-gradient(1200px 600px at 15% -10%, var(--accent-soft), transparent 60%), radial-gradient(900px 500px at 110% 110%, color-mix(in srgb, var(--mint) 14%, transparent), transparent 55%), var(--bg)}
+.auth-card{width:100%; max-width:380px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:26px 22px 22px; box-shadow:var(--shadow-lg)}
+.auth-brand{display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; margin-bottom:20px}
+.auth-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,var(--accent-soft),var(--surface-3)); border:1px solid var(--line-strong)}
+.auth-brand h1{margin:0; font-size:19px; letter-spacing:-.02em}
+.auth-brand p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.5}
+.auth-field{display:flex; flex-direction:column; gap:6px; margin-bottom:12px}
+.auth-field label{font-size:12.5px; font-weight:700; color:var(--text-2)}
+.auth-field input{width:100%; padding:12px 13px; border-radius:12px; border:1px solid var(--line-strong); background:var(--surface-2); outline:none; font-size:15px}
+.auth-field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%, transparent); background:var(--surface)}
+.auth-btn{width:100%; justify-content:center; padding:12px 16px; font-size:15px; border-radius:13px; margin-top:4px}
+.auth-btn[disabled]{opacity:.6; cursor:default}
+.auth-msg{min-height:18px; font-size:12.5px; margin-top:10px; text-align:center; color:var(--red); line-height:1.5}
+.auth-msg.ok{color:var(--mint-text)}
+.auth-links{margin-top:14px; text-align:center}
+.auth-link{font-size:12.5px; color:var(--accent-text); font-weight:600; text-decoration:underline; text-underline-offset:3px}
+.auth-note{margin-top:14px; font-size:11.5px; line-height:1.55; color:var(--muted-2); text-align:center}
+.auth-loading{display:flex; flex-direction:column; align-items:center; gap:12px; color:var(--muted); font-size:13px; text-align:center; line-height:1.6}
+.spinner{width:26px;height:26px;border-radius:50%; border:3px solid var(--line-strong); border-top-color:var(--accent); animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sync-pill{display:inline-flex; align-items:center; gap:5px; font-weight:700}
+.sync-pill::before{content:""; width:6px;height:6px;border-radius:50%; background:var(--muted-2)}
+.sync-pill.synced{color:var(--mint-text)} .sync-pill.synced::before{background:var(--mint)}
+.sync-pill.saving{color:var(--amber-text)} .sync-pill.saving::before{background:var(--amber)}
+.sync-pill.error{color:var(--red)} .sync-pill.error::before{background:var(--red)}
+.logout-btn{font-size:12.5px; font-weight:700; padding:0 12px; height:38px; border-radius:999px; display:inline-flex; align-items:center; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); color:var(--muted); white-space:nowrap}
+.logout-btn:hover{color:var(--text); background:var(--surface-2)}
+.migrate-banner{margin-top:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--amber-soft); border:1px solid color-mix(in srgb,var(--amber) 35%, transparent); color:var(--amber-text); border-radius:14px; padding:11px 14px; font-size:12.5px; font-weight:600; line-height:1.5}
+.migrate-banner .grow{flex:1 1 200px; min-width:0}
+.migrate-banner button{font-size:12px; font-weight:800; padding:6px 11px; border-radius:999px; background:var(--surface); color:var(--amber-text); border:1px solid color-mix(in srgb,var(--amber) 35%, transparent); white-space:nowrap}
+@media(max-width:430px){ .logout-btn{padding:0 10px; font-size:11.5px; height:34px} .brand-text p{font-size:10px} }
+
 /* ---------- small phones ---------- */
 @media(max-width:520px){
   .topbar-in{padding:10px 14px; gap:8px}
@@ -471,23 +505,73 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 </head>
 <body>
 
-<header class="topbar">
+<div id="authLoading" class="auth-screen"><div class="auth-loading"><div class="spinner"></div>불러오는 중…</div></div>
+
+<div id="authScreen" class="auth-screen hide">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-icon">📋</div>
+      <h1>체험단 일정 · 리뷰 관리</h1>
+      <p>다희 님 전용 대시보드<br>로그인하면 모든 기기에서 같은 내용으로 동기화돼요</p>
+    </div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="auth-field">
+        <label for="loginEmail">이메일</label>
+        <input id="loginEmail" type="email" autocomplete="username" inputmode="email" placeholder="cm.dahui@gmail.com" required>
+      </div>
+      <div class="auth-field">
+        <label for="loginPassword">비밀번호</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+      </div>
+      <button class="primary-btn auth-btn" id="loginBtn" type="submit">로그인</button>
+      <div class="auth-msg" id="loginMsg"></div>
+    </form>
+
+    <form id="setPwForm" class="hide" autocomplete="off">
+      <div class="auth-field">
+        <label for="newPassword">새 비밀번호</label>
+        <input id="newPassword" type="password" autocomplete="new-password" placeholder="8자 이상 입력" minlength="8" required>
+      </div>
+      <div class="auth-field">
+        <label for="newPassword2">새 비밀번호 확인</label>
+        <input id="newPassword2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" minlength="8" required>
+      </div>
+      <button class="primary-btn auth-btn" id="setPwBtn" type="submit">비밀번호 설정하고 시작하기</button>
+      <div class="auth-msg" id="setPwMsg"></div>
+      <div class="auth-links"><button type="button" class="auth-link" id="setPwCancel">취소하고 로그아웃</button></div>
+    </form>
+
+    <div class="auth-links" id="authLinks">
+      <button type="button" class="auth-link" id="forgotBtn">비밀번호 재설정 메일 받기</button>
+    </div>
+    <div class="auth-note">초대받은 이메일로만 가입할 수 있어요<br>처음이면 받은 초대 메일의 링크를 먼저 눌러 주세요</div>
+  </div>
+</div>
+
+<header class="topbar hide" id="topbar">
   <div class="topbar-in">
     <div class="brand">
       <div class="brand-icon">📋</div>
       <div class="brand-text">
         <h1>체험단 일정 · 리뷰 관리</h1>
-        <p><span id="todayLabel">2026년 11월 27일 (금)</span><span class="sep">·</span>성남<span class="sep">·</span>ekgml927</p>
+        <p><span id="todayLabel">2026년 11월 27일 (금)</span><span class="sep">·</span>성남<span class="sep">·</span>ekgml927<span class="sep">·</span><span id="syncPill" class="sync-pill">연결 중…</span></p>
       </div>
     </div>
     <div class="top-actions">
+      <button class="logout-btn" id="logoutBtn" title="로그아웃">로그아웃</button>
       <button class="icon-btn" id="themeBtn" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">🌙</button>
       <button class="primary-btn" id="addBtn">+ 새 캠페인</button>
     </div>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap hide" id="wrap">
+  <div id="migrateBanner" class="migrate-banner hide">
+    <span class="grow" id="migrateText"></span>
+    <button id="migrateApply" type="button">이 기기 내용 가져오기</button>
+    <button id="migrateDismiss" type="button">나중에</button>
+  </div>
   <section class="blog-card">
     <div class="grow">
       <div class="label">신청 블로그 (고정)</div>
@@ -595,6 +679,7 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
       <div class="base-line">데이터 기준 2026-12-20 10:55 확인 · 12/20 무료 경품 12건 추가 응모 완료(총 57건·보류 1건) — 인천관광공사 SNS 만족도(메가커피 50명) · 대덕라이프 십자말풀이(기프티콘) · 농정원 인스타 만족도(네이버페이 1천·305명) · 분당올림픽스포츠센터 설문(배민 1만·40명) · KCA 혁신과제 설문(온누리 2만·60명) · 국가보훈부 보훈문화 퀴즈(100명) · 코레일 베스트 서비스 투표(커피 500명) · 캠코 가치체계 설문(투썸 200명) · 비짓강원 SNS 만족도(투썸 20명) · 서점ON 만족도(다이소 5천·100명) · 기획예산처 정책 MVP 투표(2만·100명) · 대구시 금주의 퀴즈(5천·10명) → 경품응모 탭에서 전체 내역·발표일 확인 · 히든오아시스(블로그랩 #1778719266) 12/18 밤 블로그 발행(224522187389)·블로그랩 리뷰 URL 등록 완료(검수중 · 마감 12/19) — 발행 글 점검: 사진 17장·블로그랩 #협찬 배너·공정위 문구 미확인 → 수정요청 가능 · 12/17~20 무료 경품 57건 응모 완료(보류 1건) — 12/19(토) 추가 완료 9건: 더술닷컴 채널 만족도 조사(네이버페이 5천·120명·발표 12/24) · 지진안전 누리집 12월 퀴즈(모바일 5천·30명·발표 12/24) · 코리안메모리·온나루 만족도 조사(커피 100명·발표 12/29) · 서울교통공사 임산부 배려석 설문(올리브영 5천·50명) · 새만금개발공사 홈페이지 만족도(이디야 60명) · 스마트 양평톡톡 만족도(네이버페이 3만/1만) · 광진문화재단 운영 만족도(기념품) · 대전시설관리공단 올해의 뉴스 투표(스타벅스 10명·발표 12/21) · TS매거진 겨울호 안전수칙 퀴즈(파우치 50명·발표 1/5) → 경품응모 탭에서 전체 내역·발표일 확인 · 체험단 신규 신청 3건 반영: 박가네명가순두부 성남본점(리뷰노트 #1603335 · 발표 12/28 · 마감 1/10) · 옛날 욕쟁이 장마담집 26차(디너의여왕 #1704804 · 발표 12/23 · 평일만 체험) · 솔솥 분당야탑점(강남맛집 #2390508 · 발표 12/23 · 13시 이후) · 가야한정식(#2383214) 12/16 선정 유지 — 마감 2027-01-06 · 예약 필수(단대동) · 다음 일정(12/18 금 18:30 오코게 네이버 예약 1438540225 · 3명 / 12/19 토 17:20 더리틀즈 위례 쿠킹클래스 / 12/21 월 18:30 헤비스테이크 판교 3명 / 12/22 화 12:40 1차 실업인정일 + 18:30 원허닛타코 위례 3명(문자 예약 확정·아이 의자·식기 없음) / 12/24 목 두향 8차 포장 픽업(네이버 예약 필요) / 12/25~27 천안 친정) · 버터브루 26차·판교돈 서현점 70차 12/18 선정 완료(리뷰 12/19~1/2 · 마감 2027-01-02) — 버터브루: 모란역 예약 없이 방문·디저트 2+음료 2(2만 원 제한·신메뉴 필수 주문) / 판교돈 서현점: 16:00~00:30·방문 2~3일 전 예약 문의 필수(당일 체험 불가) · 원허닛타코 12/18 문자 12/22(화) 18:30 3명 예약 확정(아이용 의자·식기류 없음 안내 받음)</div></div></div>
     </div>
     <div class="foot-actions">
+      <button class="ghost-btn hide" id="backupBtn">기기 백업 복구</button>
       <button class="ghost-btn" id="exportBtn">JSON 내보내기</button>
       <button class="ghost-btn" id="importBtn">JSON 불러오기</button>
       <button class="ghost-btn danger" id="resetBtn">초기화</button>
@@ -606,8 +691,26 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 <div class="toast" id="toast"></div>
 <div id="modalRoot"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
+/* ============================================================
+   Supabase 프로젝트 설정 (공개 가능한 값만 — anon/publishable key)
+   ※ service_role key와 DB 비밀번호는 절대 여기에 넣지 않는다.
+   ============================================================ */
+const SUPABASE_URL = 'https://rluvhxqhcbnzluyscrin.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_4QV-x2MTJM5ss-bNEMM0-g_lBMrSJ3C';
+const AUTH_HASH_TYPE = (function(){
+  try{
+    const h = location.hash || '';
+    const m = /[#&]type=([a-z_]+)/i.exec(h);
+    return m ? m[1].toLowerCase() : '';
+  }catch(e){ return ''; }
+})();
+let sb = null;
+try{ if(window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){ console.error('supabase init failed', e); }
+const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
+
 /* ============================================================
    체험단 데이터 — ekgml927 · 2026-12-05 12:40 기준
    출처: memory/topics/naver-blog/docs/campaigns.md,
@@ -2127,60 +2230,256 @@ let state = {
   calYear: null, calMonth: null,
   selectedDate: null,
   fold: {},
-  removed: []
+  removed: [],
+  rev: SEED_REV,
+  baseLine: null,
+  serverUpdatedAt: null
 };
 
-function load(){
-  let list = null, removed = [], rev = 0;
-  try{
-    const raw = localStorage.getItem(STORE_KEY);
-    if(raw){
-      const obj = JSON.parse(raw);
-      if(obj && Array.isArray(obj.campaigns)) list = obj.campaigns;
-      if(obj && Array.isArray(obj.removed)) removed = obj.removed;
-      if(obj && typeof obj.rev==='number') rev = obj.rev;
-    }
-  }catch(e){}
-  if(!list){ list = JSON.parse(JSON.stringify(SEED)); }
-  // 새 배포본의 기본 항목은 기존 저장본에 없으면 합쳐 넣는다(직접 지운 항목은 제외)
-  const haveIds = new Set(list.map(c=>c.id));
-  SEED.forEach(s=>{
-    if(!haveIds.has(s.id) && removed.indexOf(s.id)<0){
-      haveIds.add(s.id);
-      list.push(JSON.parse(JSON.stringify(s)));
-    }
-  });
-  state.removed = removed;
-  // 기본값 보정
-  list.forEach(c=>{
+/* ---------------- 공유 DB(Supabase) 동기화 ---------------- */
+let authSession = null;
+let dashboardStarted = false;
+let realtimeChannel = null;
+let pendingSync = false, syncing = false, syncTimer = null;
+let pendingBackup = null;
+const LOCAL_BACKUP_KEY = STORE_KEY + '.backup';
+
+function normalizeCampaignList(list){
+  (list||[]).forEach(c=>{
     if(!Array.isArray(c.steps) || c.steps.length!==5){ c.steps=[false,false,false,false,false]; }
     if(c.memo && !Array.isArray(c.memo)) c.memo = String(c.memo).split('\n');
   });
-  // 저장본도 최신 기본 데이터로 한 번 맞춘다
-  if(rev < SEED_REV){
-    list.forEach(c=>{
-      const up = SEED_UPDATES[c.id];
-      if(!up) return;
-      Object.keys(up).forEach(k=>{
-        if(k==='stepsDone') return;
-        c[k] = JSON.parse(JSON.stringify(up[k]));
-      });
-      (up.stepsDone||[]).forEach(i=>{ c.steps[i] = true; });
+  return list;
+}
+function seedCampaignsFresh(){
+  const list = JSON.parse(JSON.stringify(SEED));
+  list.forEach(c=>{
+    const up = SEED_UPDATES[c.id];
+    if(!up) return;
+    Object.keys(up).forEach(k=>{
+      if(k==='stepsDone') return;
+      c[k] = JSON.parse(JSON.stringify(up[k]));
     });
-  }
-  state.campaigns = list;
+    (up.stepsDone||[]).forEach(i=>{ c.steps[i] = true; });
+  });
+  return normalizeCampaignList(list);
+}
+function loadPrefs(){
   const t = today();
   state.calYear = t.getFullYear(); state.calMonth = t.getMonth();
   state.selectedDate = iso(t);
   try{ state.fold = JSON.parse(localStorage.getItem(FOLD_KEY)||'{}') || {}; }catch(e){ state.fold={}; }
 }
-function save(){
+function applyData(data){
+  if(!data) return;
+  if(Array.isArray(data.campaigns)) state.campaigns = normalizeCampaignList(JSON.parse(JSON.stringify(data.campaigns)));
+  state.removed = Array.isArray(data.removed) ? data.removed.slice() : [];
+  if(Array.isArray(data.giveaways)) GW_DATA = data.giveaways;
+  if(typeof data.baseLine === 'string' && data.baseLine) state.baseLine = data.baseLine;
+  if(typeof data.rev === 'number') state.rev = data.rev;
+}
+function readLocalBackup(){
   try{
-    localStorage.setItem(STORE_KEY, JSON.stringify({version:2, rev:SEED_REV, savedAt:new Date().toISOString(), removed:state.removed||[], campaigns:state.campaigns}));
-    const d=new Date();
-    document.getElementById('saveLine').textContent =
-      '이 브라우저에 자동 저장돼요 · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' 저장';
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return null;
+    const obj = JSON.parse(raw);
+    if(obj && Array.isArray(obj.campaigns)) return obj;
   }catch(e){}
+  return null;
+}
+function currentPayload(){
+  const bl = document.querySelector('.base-line');
+  return {
+    version: 1,
+    schema: 'hig-dashboard',
+    rev: state.rev || SEED_REV,
+    blog: 'https://blog.naver.com/ekgml927',
+    baseLine: state.baseLine || (bl ? bl.textContent : ''),
+    campaigns: state.campaigns,
+    removed: state.removed || [],
+    giveaways: GW_DATA,
+    writer: CLIENT_ID
+  };
+}
+function setSyncState(kind, text){
+  const pill = document.getElementById('syncPill');
+  if(pill){ pill.className = 'sync-pill' + (kind ? ' ' + kind : ''); pill.textContent = text; }
+  const sl = document.getElementById('saveLine');
+  if(sl){
+    const d = new Date();
+    const hm = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    if(kind==='saving') sl.textContent = '저장 중…';
+    else if(kind==='error') sl.textContent = '저장 실패 — 연결을 확인한 뒤 다시 시도해 주세요';
+    else sl.textContent = '실시간 동기화됨 · ' + hm + ' 저장';
+  }
+}
+function saveLocalCache(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({version:2, rev: state.rev||SEED_REV, savedAt:new Date().toISOString(), removed:state.removed||[], campaigns:state.campaigns}));
+  }catch(e){}
+}
+async function upsertRemote(){
+  if(!sb || !authSession) return;
+  const res = await sb.from('dashboard_state').upsert({
+    id: 'main',
+    data: JSON.parse(JSON.stringify(currentPayload())),
+    updated_by: (authSession.user && authSession.user.email) || null
+  }, { onConflict: 'id' }).select('updated_at').single();
+  if(res.error) throw res.error;
+  state.serverUpdatedAt = res.data ? res.data.updated_at : null;
+}
+function save(){
+  saveLocalCache();
+  if(!authSession || !sb) return;
+  setSyncState('saving', '저장 중…');
+  pendingSync = true;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(flushSync, 250);
+}
+async function flushSync(){
+  if(syncing || !pendingSync) return;
+  if(!authSession || !sb) return;
+  pendingSync = false;
+  syncing = true;
+  try{
+    await upsertRemote();
+    syncing = false;
+    if(pendingSync){ clearTimeout(syncTimer); syncTimer = setTimeout(flushSync, 250); }
+    else setSyncState('synced', '실시간 동기화됨');
+  }catch(err){
+    console.error('dashboard sync failed', err);
+    syncing = false;
+    pendingSync = true;
+    setSyncState('error', '동기화 오류');
+    toast('서버에 저장하지 못했어요. 잠시 뒤 다시 시도할게요');
+    clearTimeout(syncTimer); syncTimer = setTimeout(flushSync, 5000);
+  }
+}
+async function loadRemote(){
+  const { data, error } = await sb.from('dashboard_state').select('id, data, updated_at').eq('id', 'main').maybeSingle();
+  if(error) throw error;
+  if(!data){
+    state.campaigns = seedCampaignsFresh();
+    state.removed = [];
+    state.rev = SEED_REV;
+    const bl = document.querySelector('.base-line');
+    if(bl) state.baseLine = bl.textContent.trim();
+    await upsertRemote();
+    return;
+  }
+  state.serverUpdatedAt = data.updated_at || null;
+  applyData(data.data);
+}
+function refreshAll(){
+  buildFilters();
+  syncTabs();
+  render();
+  const bl = document.querySelector('.base-line');
+  if(bl && state.baseLine) bl.textContent = state.baseLine;
+}
+function subscribeRealtime(){
+  if(!sb || realtimeChannel) return;
+  realtimeChannel = sb.channel('dashboard_state_main_' + Date.now())
+    .on('postgres_changes', { event:'UPDATE', schema:'public', table:'dashboard_state', filter:'id=eq.main' }, (payload)=>{
+      const row = payload && payload.new;
+      if(!row || !row.data) return;
+      if(state.serverUpdatedAt && row.updated_at === state.serverUpdatedAt) return;
+      state.serverUpdatedAt = row.updated_at || null;
+      if(row.data.writer === CLIENT_ID) return;
+      applyData(row.data);
+      refreshAll();
+      setSyncState('synced', '실시간 동기화됨');
+      toast('다른 기기의 변경을 불러왔어요');
+    })
+    .on('postgres_changes', { event:'INSERT', schema:'public', table:'dashboard_state', filter:'id=eq.main' }, (payload)=>{
+      const row = payload && payload.new;
+      if(!row || !row.data) return;
+      if(state.serverUpdatedAt && row.updated_at === state.serverUpdatedAt) return;
+      state.serverUpdatedAt = row.updated_at || null;
+      if(row.data.writer === CLIENT_ID) return;
+      applyData(row.data);
+      refreshAll();
+      setSyncState('synced', '실시간 동기화됨');
+    })
+    .subscribe();
+}
+
+/* ---------------- 기기 localStorage에만 있던 수정분 복구 ---------------- */
+function diffLocalObj(obj){
+  if(!obj || !Array.isArray(obj.campaigns)) return null;
+  const remoteMap = new Map(state.campaigns.map(c=>[c.id, c]));
+  const lc = normalizeCampaignList(JSON.parse(JSON.stringify(obj.campaigns)));
+  const addedLocally = lc.filter(c=>!remoteMap.has(c.id));
+  const changedLocally = lc.filter(c=>remoteMap.has(c.id) && JSON.stringify(c)!==JSON.stringify(remoteMap.get(c.id)));
+  const removedLocally = (Array.isArray(obj.removed)?obj.removed:[]).filter(id=>remoteMap.has(id));
+  const localSaved = obj.savedAt ? new Date(obj.savedAt) : null;
+  const remoteSaved = state.serverUpdatedAt ? new Date(state.serverUpdatedAt) : null;
+  const localIsNewer = !!(localSaved && remoteSaved && localSaved.getTime() > remoteSaved.getTime() + 1000 && (Number(obj.rev)||0) >= (Number(state.rev)||SEED_REV));
+  if(!addedLocally.length && !changedLocally.length && !removedLocally.length) return null;
+  return { obj, addedLocally, changedLocally, removedLocally, localIsNewer, localSaved };
+}
+function checkLocalBackup(){
+  const banner = document.getElementById('migrateBanner');
+  if(!banner) return;
+  let info = diffLocalObj(readLocalBackup());
+  if(info){
+    try{ if(!localStorage.getItem(LOCAL_BACKUP_KEY)) localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(info.obj)); }catch(e){}
+  }else{
+    try{
+      const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
+      if(raw) info = diffLocalObj(JSON.parse(raw));
+    }catch(e){}
+  }
+  const backupBtn = document.getElementById('backupBtn');
+  if(backupBtn) backupBtn.classList.toggle('hide', !info);
+  pendingBackup = info;
+  if(!info){ banner.classList.add('hide'); return; }
+  const parts = [];
+  if(info.addedLocally.length) parts.push('새 항목 ' + info.addedLocally.length + '건');
+  if(info.changedLocally.length) parts.push('바뀐 항목 ' + info.changedLocally.length + '건');
+  if(info.removedLocally.length) parts.push('기기에서 지운 항목 ' + info.removedLocally.length + '건');
+  let when = '';
+  if(info.localSaved){
+    const d = info.localSaved;
+    when = ' · 기기 저장 ' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + (info.localIsNewer ? ' (서버보다 최신)' : '');
+  }
+  document.getElementById('migrateText').textContent = '이 기기에만 저장돼 있던 내용이 있어요 (' + parts.join(' · ') + when + ')';
+  banner.classList.remove('hide');
+}
+function applyLocalBackup(){
+  if(!pendingBackup) return;
+  const local = pendingBackup.obj;
+  const localMap = new Map(normalizeCampaignList(JSON.parse(JSON.stringify(local.campaigns))).map(c=>[c.id, c]));
+  const merged = [];
+  const seen = new Set();
+  state.campaigns.forEach(rc=>{
+    seen.add(rc.id);
+    const lc = localMap.get(rc.id);
+    if(lc && JSON.stringify(lc)!==JSON.stringify(rc)){
+      if(pendingBackup.localIsNewer){
+        const m = JSON.parse(JSON.stringify(lc));
+        m.steps = (rc.steps||[false,false,false,false,false]).map((v,i)=> !!v || !!(lc.steps && lc.steps[i]));
+        merged.push(m);
+      }else{
+        const m = JSON.parse(JSON.stringify(rc));
+        m.steps = (rc.steps||[false,false,false,false,false]).map((v,i)=> !!v || !!(lc.steps && lc.steps[i]));
+        merged.push(m);
+      }
+      return;
+    }
+    merged.push(JSON.parse(JSON.stringify(rc)));
+  });
+  localMap.forEach((lc,id)=>{ if(!seen.has(id)){ seen.add(id); merged.push(normalizeCampaignList(JSON.parse(JSON.stringify(lc)))); } });
+  const removedSet = new Set([...(state.removed||[]), ...(Array.isArray(local.removed)?local.removed:[])]);
+  state.campaigns = merged.filter(c=> !(removedSet.has(c.id) && SEED.some(s=>s.id===c.id)));
+  state.removed = Array.from(removedSet).filter(id=>SEED.some(s=>s.id===id));
+  try{ localStorage.removeItem(LOCAL_BACKUP_KEY); }catch(e){}
+  pendingBackup = null;
+  const banner = document.getElementById('migrateBanner'); if(banner) banner.classList.add('hide');
+  const bb = document.getElementById('backupBtn'); if(bb) bb.classList.add('hide');
+  refreshAll();
+  save();
+  toast('이 기기 내용을 서버에 반영했어요');
 }
 
 /* ---------------- 테마 ---------------- */
@@ -2668,7 +2967,7 @@ function render(){
   if(state.view==='list') renderList(); else if(state.view==='gw') renderGiveaways(); else renderCalendar();
 }
 
-const GW_DATA = [
+const GW_SEED = [
   {"id": "d20-incheon-tourism", "title": "2026 인천관광공사 SNS 채널 만족도 조사 이벤트", "host": "인천관광공사", "prize": "메가MGC커피 아메리카노 HOT (50명)", "deadline": "2026-12-20", "announce": "", "url": "https://form.naver.com/response/ATYFIGQHErI", "status": "done", "applied": "2026-12-20 10:12", "category": "기프티콘/상품권", "method": "당첨자 개별 문자 발송", "note": "네이버폼 11페이지 설문, 채널 미구독 경로로 응답 후 \"답변이 제출되었습니다\" 확인. 마감 12/20 23:30."},
   {"id": "d20-daedeok-crossword", "title": "대덕라이프 2026년 12월호(263호) 십자말풀이 정답 입력", "host": "대전 대덕구", "prize": "기프티콘 (당첨 인원 공지 미표기)", "deadline": "2026-12-20", "announce": "", "url": "https://form.naver.com/response/6bPFs7yGQOI", "status": "done", "applied": "2026-12-20 10:16", "category": "기프티콘/상품권", "method": "개별 문자 안내", "note": "정답 10개(눈꽃·연말정산·붕어빵·들말두레소리·곶감 / 눈사람·지정석·어린이·보건소·감탄사) 입력 후 제출 완료."},
   {"id": "d20-epislab", "title": "2026 농정원 인스타그램 만족도 조사", "host": "농림수산식품교육문화정보원(농정원)", "prize": "네이버페이 1,000원(300명) + 파리바게뜨 케이크(5명) 총 305명", "deadline": "2026-12-20", "announce": "2026-12-23", "url": "https://form.naver.com/response/5Hz0mOuPEx2", "status": "done", "applied": "2026-12-20 10:18", "category": "기프티콘/상품권", "method": "12/23 일괄 발송", "note": "네이버폼 6페이지 설문 제출 완료(휴대폰 01036891550)."},
@@ -2728,6 +3027,7 @@ const GW_DATA = [
   {"id": "new-kyoungryun", "title": "2026 경륜·경정 브랜드 공감도 조사", "host": "국민체육진흥공단 경륜경정", "prize": "네이버페이 5,000원권 (200명)", "deadline": "2026-12-24", "announce": "2026-12-30", "url": "https://form.naver.com/response/JrXZLp8092S", "status": "done", "applied": "2026-12-18 10:07", "category": "기프티콘/상품권", "method": "당첨자 개별 연락", "note": "5개 파트 20문항 응답 후 \"답변이 제출되었습니다\" 확인 (12/18 10:07). 첫 제출은 네이버폼 네트워크 오류로 1회 재시도 후 성공."},
   {"id": "new-yangpyeong", "title": "2026 양평군 군정홍보 선호도 및 실태조사", "host": "양평군", "prize": "모바일 편의점 상품권 1만원권 (200명)", "deadline": "2026-12-18", "announce": "2026-12-23", "url": "https://form.naver.com/response/AXwqcHBrOdW", "status": "done", "applied": "2026-12-18 10:50", "category": "기프티콘/상품권", "method": "개별 연락(문자)", "note": "13문항 응답 후 \"답변이 제출되었습니다\" 확인 (12/18 10:50). 거주지 \"양평군 외\"로 응모."}
 ];
+let GW_DATA = GW_SEED;
 
 /* ---------------- 무료 경품 응모 ---------------- */
 function gwLeft(dateStr){
@@ -3024,23 +3324,215 @@ document.getElementById('importFile').addEventListener('change', e=>{
   r.readAsText(f);
 });
 document.getElementById('resetBtn').addEventListener('click',()=>{
-  if(!confirm('이 브라우저에 저장된 수정 내용을 지우고 처음 데이터로 되돌릴까요?')) return;
-  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
-  state.campaigns = JSON.parse(JSON.stringify(SEED));
+  if(!confirm('모든 기기에 공유된 내용을 지우고 처음 기본 목록으로 되돌릴까요?')) return;
+  state.campaigns = seedCampaignsFresh();
   state.fold={}; state.removed=[];
   save(); buildFilters(); render(); toast('처음 상태로 되돌렸어요');
 });
 
-/* ---------------- 시작 ---------------- */
-(function init(){
-  initTheme();
-  load();
+/* ---------------- 기기 백업 복구 ---------------- */
+document.getElementById('migrateApply').addEventListener('click', ()=>{ applyLocalBackup(); });
+document.getElementById('migrateDismiss').addEventListener('click', ()=>{ document.getElementById('migrateBanner').classList.add('hide'); });
+document.getElementById('backupBtn').addEventListener('click', ()=>{
+  const b = document.getElementById('migrateBanner');
+  if(b && pendingBackup) b.classList.remove('hide');
+  else toast('복구할 기기 백업이 없어요');
+});
+
+/* ---------------- 인증 화면 ---------------- */
+function setAuthMsg(id, text, ok){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.textContent = text || '';
+  el.className = 'auth-msg' + (ok ? ' ok' : '');
+}
+function showLoading(){
+  document.getElementById('authLoading').classList.remove('hide');
+  document.getElementById('authScreen').classList.add('hide');
+  document.getElementById('topbar').classList.add('hide');
+  document.getElementById('wrap').classList.add('hide');
+}
+function showLogin(){
+  document.getElementById('authLoading').classList.add('hide');
+  document.getElementById('authScreen').classList.remove('hide');
+  document.getElementById('loginForm').classList.remove('hide');
+  document.getElementById('setPwForm').classList.add('hide');
+  document.getElementById('authLinks').classList.remove('hide');
+  document.getElementById('topbar').classList.add('hide');
+  document.getElementById('wrap').classList.add('hide');
+  setAuthMsg('setPwMsg','');
+}
+function showSetPw(){
+  document.getElementById('authLoading').classList.add('hide');
+  document.getElementById('authScreen').classList.remove('hide');
+  document.getElementById('loginForm').classList.add('hide');
+  document.getElementById('setPwForm').classList.remove('hide');
+  document.getElementById('authLinks').classList.add('hide');
+  document.getElementById('topbar').classList.add('hide');
+  document.getElementById('wrap').classList.add('hide');
+  setAuthMsg('setPwMsg','');
+}
+function showApp(){
+  document.getElementById('authLoading').classList.add('hide');
+  document.getElementById('authScreen').classList.add('hide');
+  document.getElementById('topbar').classList.remove('hide');
+  document.getElementById('wrap').classList.remove('hide');
+}
+let awaitingPwSetup = false;
+let pendingHashType = AUTH_HASH_TYPE;
+
+async function startDashboard(){
+  if(dashboardStarted || !authSession) return;
+  dashboardStarted = true;
+  showApp();
   document.getElementById('todayLabel').textContent = fmtKR(today());
-  buildFilters();
-  syncTabs();
-  render();
-  save();
-})();
+  loadPrefs();
+  setSyncState('saving', '불러오는 중…');
+  let failed = false;
+  try{
+    await loadRemote();
+  }catch(err){
+    console.error('dashboard load failed', err);
+    failed = true;
+    state.campaigns = seedCampaignsFresh();
+    state.removed = [];
+    const bl = document.querySelector('.base-line');
+    if(bl) state.baseLine = bl.textContent.trim();
+  }
+  refreshAll();
+  subscribeRealtime();
+  checkLocalBackup();
+  if(failed) setSyncState('error', '불러오기 실패');
+  else setSyncState('synced', '실시간 동기화됨');
+}
+
+function handleSession(sess, event){
+  authSession = sess || null;
+  if(event === 'PASSWORD_RECOVERY'){ awaitingPwSetup = true; showSetPw(); return; }
+  if(event === 'SIGNED_OUT'){
+    dashboardStarted = false;
+    pendingSync = false;
+    clearTimeout(syncTimer);
+    if(realtimeChannel && sb){ try{ sb.removeChannel(realtimeChannel); }catch(e){} }
+    realtimeChannel = null;
+    if(!awaitingPwSetup) showLogin();
+    return;
+  }
+  if(!sess){ if(!awaitingPwSetup) showLogin(); return; }
+  if(awaitingPwSetup) return;
+  if((pendingHashType === 'invite' || pendingHashType === 'recovery') && !dashboardStarted){
+    awaitingPwSetup = true;
+    showSetPw();
+    return;
+  }
+  if(!dashboardStarted) setTimeout(()=>{ startDashboard(); }, 0);
+}
+
+function boot(){
+  initTheme();
+  if(!sb){
+    document.getElementById('authLoading').innerHTML = '<div class="auth-loading">로그인 모듈을 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 새로고침해 주세요.</div>';
+    return;
+  }
+  if(/error_description=|error_code=/.test(location.hash || '')){
+    try{
+      showLogin();
+      setAuthMsg('loginMsg', '초대 링크가 만료되었거나 올바르지 않아요. 비밀번호 재설정 메일을 받아 주세요.');
+      history.replaceState(null, '', location.pathname + location.search);
+    }catch(e){ showLogin(); }
+  }
+  sb.auth.onAuthStateChange((event, sess)=>{
+    try{ handleSession(sess, event); }catch(e){ console.error(e); }
+  });
+  sb.auth.getSession().then(({ data })=>{
+    const sess = data && data.session;
+    if(!sess && !awaitingPwSetup && !dashboardStarted && document.getElementById('authScreen').classList.contains('hide')){
+      showLogin();
+    }
+  }).catch(()=>{ if(!dashboardStarted) showLogin(); });
+}
+
+/* ---------------- 인증 버튼 ---------------- */
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  if(!sb) return;
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  if(!email || !pw) return;
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = '로그인 중…';
+  setAuthMsg('loginMsg', '');
+  try{
+    const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+    if(error){
+      let m = '이메일 또는 비밀번호를 확인해 주세요';
+      if(/Email not confirmed/i.test(error.message)) m = '초대 메일의 링크를 먼저 눌러 인증해 주세요';
+      else if(/Invalid login credentials/i.test(error.message)) m = '이메일 또는 비밀번호가 맞지 않아요';
+      setAuthMsg('loginMsg', m);
+      return;
+    }
+    document.getElementById('loginPassword').value = '';
+    if(!dashboardStarted && !awaitingPwSetup){ startDashboard(); }
+  }catch(err){
+    setAuthMsg('loginMsg', '로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요');
+  }finally{
+    btn.disabled = false; btn.textContent = '로그인';
+  }
+});
+
+document.getElementById('setPwForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  if(!sb) return;
+  const p1 = document.getElementById('newPassword').value;
+  const p2 = document.getElementById('newPassword2').value;
+  if(p1.length < 8){ setAuthMsg('setPwMsg', '비밀번호는 8자 이상으로 정해 주세요'); return; }
+  if(p1 !== p2){ setAuthMsg('setPwMsg', '두 비밀번호가 달라요. 다시 확인해 주세요'); return; }
+  const btn = document.getElementById('setPwBtn');
+  btn.disabled = true;
+  try{
+    const { error } = await sb.auth.updateUser({ password: p1 });
+    if(error) throw error;
+    awaitingPwSetup = false;
+    pendingHashType = '';
+    document.getElementById('newPassword').value = '';
+    document.getElementById('newPassword2').value = '';
+    showApp();
+    if(!dashboardStarted) await startDashboard();
+    toast('비밀번호를 설정했어요');
+  }catch(err){
+    setAuthMsg('setPwMsg', '비밀번호 설정에 실패했어요: ' + (err && err.message ? err.message : err));
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('setPwCancel').addEventListener('click', async ()=>{
+  awaitingPwSetup = false;
+  try{ if(sb) await sb.auth.signOut(); }catch(e){}
+  showLogin();
+});
+
+document.getElementById('forgotBtn').addEventListener('click', async ()=>{
+  if(!sb) return;
+  const email = (document.getElementById('loginEmail').value || '').trim();
+  if(!email){ setAuthMsg('loginMsg', '먼저 이메일 칸에 주소를 적어 주세요'); document.getElementById('loginEmail').focus(); return; }
+  try{
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: 'https://cmdahui-debug.github.io/hig.hig/' });
+    if(error) throw error;
+    setAuthMsg('loginMsg', '비밀번호 재설정 메일을 보냈어요. 메일함을 확인해 주세요.', true);
+  }catch(err){
+    setAuthMsg('loginMsg', '메일을 보내지 못했어요: ' + (err && err.message ? err.message : err));
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async ()=>{
+  if(!confirm('로그아웃할까요?')) return;
+  try{ if(sb) await sb.auth.signOut(); }catch(e){}
+  showLogin();
+});
+
+/* ---------------- 시작 ---------------- */
+boot();
 })();
 </script>
 </body>
