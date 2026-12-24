@@ -115,7 +115,7 @@ html[data-theme="dark"] .brand-icon{background:linear-gradient(145deg,#2c2549,#2
   .kpi.k-selected{order:1}
   .kpi.k-ann{order:2}
   .kpi.k-due{order:3}
-  .kpi.k-rej{order:4}
+  .kpi.k-pend{order:4}
   .kpi.k-done{order:5; grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px}
   .kpi.k-done .k-label{flex:0 0 auto}
   .kpi.k-done .k-value{margin:0; font-size:28px; line-height:1.15}
@@ -139,7 +139,7 @@ html[data-theme="dark"] .kpi:hover{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .kpi.k-ann{--kcolor:var(--amber)}
 .kpi.k-due{--kcolor:var(--red)}
 .kpi.k-done{--kcolor:var(--accent)}
-.kpi.k-rej{--kcolor:#9c97ae}
+.kpi.k-pend{--kcolor:var(--amber)}
 
 /* ---------- panels ---------- */
 .panel{
@@ -2548,6 +2548,7 @@ function dueSoonCount(){
   return state.campaigns.filter(c=>c.status==='selected' && c.due && diffDays(today(),parseISO(c.due))>=0 && diffDays(today(),parseISO(c.due))<=14).length;
 }
 function rejectedCount(){ return state.campaigns.filter(c=>c.status==='rejected').length; }
+function pendingCount(){ return state.campaigns.filter(c=>c.status==='pending').length; }
 function doneCount(){ return state.campaigns.filter(c=>c.status==='done').length; }
 
 function renderKPI(){
@@ -2555,14 +2556,14 @@ function renderKPI(){
     {key:'sel', cls:'k-selected', label:'선정 · 진행중', value:selectedCount(), sub:'선정 '+selectedCount()+' · 작성중 '+writingCount(), quick:'status:selected'},
     {key:'ann', cls:'k-ann', label:'오늘 발표', value:annTodayCount(), sub: annTodayCount()>0?'바로 확인해 보세요':'오늘 예정 없음', quick:'annToday'},
     {key:'due', cls:'k-due', label:'리뷰 마감 임박', value:dueSoonCount(), sub:'D-14 이내 마감', quick:'dueSoon'},
-    {key:'done', cls:'k-done', label:'완료', value:doneCount(), sub: doneCount()>0?'리뷰 등록 완료':'완료된 캠페인 없음', quick:'status:done'},
-    {key:'rej', cls:'k-rej', label:'미선정', value:rejectedCount(), sub:'확인 완료 '+rejectedCount()+'건', quick:'status:rejected'}
+    {key:'pend', cls:'k-pend', label:'발표대기', value:pendingCount(), sub: pendingCount()>0?'발표 결과를 기다리는 중':'발표 대기 없음', quick:'status:pending'},
+    {key:'done', cls:'k-done', label:'완료', value:doneCount(), sub: doneCount()>0?'리뷰 등록 완료':'완료된 캠페인 없음', quick:'status:done'}
   ];
   const activeKey =
     state.quick==='annToday'?'ann' : state.quick==='dueSoon'?'due' :
     (state.fStatus==='selected'&&!state.quick)?'sel' :
-    (state.fStatus==='done'&&!state.quick)?'done' :
-    (state.fStatus==='rejected'&&!state.quick)?'rej' : '';
+    (state.fStatus==='pending'&&!state.quick)?'pend' :
+    (state.fStatus==='done'&&!state.quick)?'done' : '';
   document.getElementById('kpiGrid').innerHTML = items.map(it=>`
     <button class="kpi ${it.cls} ${activeKey===it.key?'active':''}" data-quick="${it.quick}">
       <span class="k-label"><span class="k-dot"></span>${it.label}</span>
