@@ -429,6 +429,9 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 .del-confirm-text{flex:1; min-width:140px; font-size:12px; font-weight:700; color:var(--text); line-height:1.4; word-break:keep-all}
 .del-confirm button{font-size:12px; font-weight:700; padding:8px 12px; border-radius:9px; border:1px solid var(--line-strong); background:var(--surface); color:var(--text-2); cursor:pointer}
 .del-confirm button.del-ok{background:var(--red); border-color:var(--red); color:#fff}
+.gw-actions{display:inline-flex; align-items:center; gap:6px}
+.gw-del{font-size:12px; font-weight:700; color:var(--red); background:none; border:none; padding:6px 4px; cursor:pointer}
+.card > .del-confirm{margin-top:0}
 .dl-inline{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
 .mini-badge{font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--surface-3); color:var(--muted)}
 .hide{display:none !important}
@@ -2235,6 +2238,7 @@ let state = {
   selectedDate: null,
   fold: {},
   removed: [],
+  removedGiveaways: [],
   rev: SEED_REV,
   baseLine: null,
   serverUpdatedAt: null
@@ -2274,11 +2278,16 @@ function loadPrefs(){
   state.selectedDate = iso(t);
   try{ state.fold = JSON.parse(localStorage.getItem(FOLD_KEY)||'{}') || {}; }catch(e){ state.fold={}; }
 }
+function gwWithoutRemoved(list){
+  const rem = Array.isArray(state.removedGiveaways) ? state.removedGiveaways : [];
+  return (list||[]).filter(g=> !(g && g.id && rem.indexOf(g.id)>=0));
+}
 function applyData(data){
   if(!data) return;
   if(Array.isArray(data.campaigns)) state.campaigns = normalizeCampaignList(JSON.parse(JSON.stringify(data.campaigns)));
   state.removed = Array.isArray(data.removed) ? data.removed.slice() : [];
-  if(Array.isArray(data.giveaways)) GW_DATA = data.giveaways;
+  state.removedGiveaways = Array.isArray(data.removedGiveaways) ? data.removedGiveaways.slice() : [];
+  if(Array.isArray(data.giveaways)) GW_DATA = gwWithoutRemoved(data.giveaways);
   if(typeof data.baseLine === 'string' && data.baseLine) state.baseLine = data.baseLine;
   if(typeof data.rev === 'number') state.rev = data.rev;
 }
@@ -2301,6 +2310,7 @@ function currentPayload(){
     baseLine: state.baseLine || (bl ? bl.textContent : ''),
     campaigns: state.campaigns,
     removed: state.removed || [],
+    removedGiveaways: state.removedGiveaways || [],
     giveaways: GW_DATA,
     writer: CLIENT_ID
   };
@@ -2319,7 +2329,7 @@ function setSyncState(kind, text){
 }
 function saveLocalCache(){
   try{
-    localStorage.setItem(STORE_KEY, JSON.stringify({version:2, rev: state.rev||SEED_REV, savedAt:new Date().toISOString(), removed:state.removed||[], campaigns:state.campaigns}));
+    localStorage.setItem(STORE_KEY, JSON.stringify({version:2, rev: state.rev||SEED_REV, savedAt:new Date().toISOString(), removed:state.removed||[], removedGiveaways:state.removedGiveaways||[], campaigns:state.campaigns}));
   }catch(e){}
 }
 async function upsertRemote(){
@@ -2365,6 +2375,8 @@ async function loadRemote(){
   if(!data){
     state.campaigns = seedCampaignsFresh();
     state.removed = [];
+    state.removedGiveaways = [];
+    GW_DATA = gwWithoutRemoved(GW_SEED);
     state.rev = SEED_REV;
     const bl = document.querySelector('.base-line');
     if(bl) state.baseLine = bl.textContent.trim();
@@ -2436,11 +2448,12 @@ function diffLocalObj(obj){
   const addedLocally = lc.filter(c=>!remoteMap.has(c.id));
   const changedLocally = lc.filter(c=>remoteMap.has(c.id) && stableStr(c)!==stableStr(remoteMap.get(c.id)));
   const removedLocally = (Array.isArray(obj.removed)?obj.removed:[]).filter(id=>remoteMap.has(id));
+  const removedGwLocally = (Array.isArray(obj.removedGiveaways)?obj.removedGiveaways:[]).filter(id=>GW_DATA.some(g=>g.id===id));
   const localSaved = obj.savedAt ? new Date(obj.savedAt) : null;
   const remoteSaved = state.serverUpdatedAt ? new Date(state.serverUpdatedAt) : null;
   const localIsNewer = !!(localSaved && remoteSaved && localSaved.getTime() > remoteSaved.getTime() + 1000 && (Number(obj.rev)||0) >= (Number(state.rev)||SEED_REV));
-  if(!addedLocally.length && !changedLocally.length && !removedLocally.length) return null;
-  return { obj, lc, addedLocally, changedLocally, removedLocally, localIsNewer, localSaved };
+  if(!addedLocally.length && !changedLocally.length && !removedLocally.length && !removedGwLocally.length) return null;
+  return { obj, lc, addedLocally, changedLocally, removedLocally, removedGwLocally, localIsNewer, localSaved };
 }
 function checkLocalBackup(){
   const banner = document.getElementById('migrateBanner');
@@ -2462,6 +2475,7 @@ function checkLocalBackup(){
   if(info.addedLocally.length) parts.push('새 항목 ' + info.addedLocally.length + '건');
   if(info.changedLocally.length) parts.push('바뀐 항목 ' + info.changedLocally.length + '건');
   if(info.removedLocally.length) parts.push('기기에서 지운 항목 ' + info.removedLocally.length + '건');
+  if(info.removedGwLocally && info.removedGwLocally.length) parts.push('기기에서 지운 경품 ' + info.removedGwLocally.length + '건');
   let when = '';
   if(info.localSaved){
     const d = info.localSaved;
@@ -2497,6 +2511,9 @@ function applyLocalBackup(){
   const removedSet = new Set([...(state.removed||[]), ...(Array.isArray(local.removed)?local.removed:[])]);
   state.campaigns = merged.filter(c=> !(removedSet.has(c.id) && SEED.some(s=>s.id===c.id)));
   state.removed = Array.from(removedSet).filter(id=>SEED.some(s=>s.id===id));
+  const removedGwSet = new Set([...(state.removedGiveaways||[]), ...(Array.isArray(local.removedGiveaways)?local.removedGiveaways:[])]);
+  state.removedGiveaways = Array.from(removedGwSet);
+  GW_DATA = GW_DATA.filter(g=> !(g.id && removedGwSet.has(g.id)));
   try{ localStorage.removeItem(LOCAL_BACKUP_KEY); }catch(e){}
   pendingBackup = null;
   const banner = document.getElementById('migrateBanner'); if(banner) banner.classList.add('hide');
@@ -3068,7 +3085,9 @@ function gwCardHTML(g){
   const annTxt = g.announce
     ? `${fmtMD(g.announce)}${annLeft!==null && annLeft>=0 && annLeft<=3 ? ` <span class="dday soon">D-${annLeft}</span>` : ''}`
     : (g.method ? esc(g.method) : '공지 미표기');
-  return `<div class="card">
+  const gwId = g.id ? String(g.id) : '';
+  const gwIdx = GW_DATA.indexOf(g);
+  return `<div class="card" data-gwid="${esc(gwId)}" data-gwidx="${gwIdx}">
     <div class="badges">
       <span class="badge ${done?'b-selected':'b-pending'}">${done?'응모완료':'보류'}</span>
       <span class="badge b-type">${esc(g.category)}</span>
@@ -3084,9 +3103,31 @@ function gwCardHTML(g){
     ${g.note?`<div class="memo">${esc(g.note)}</div>`:''}
     <div class="card-foot">
       <span class="dots"></span>
-      ${g.url?`<a class="link-btn" href="${esc(g.url)}" target="_blank" rel="noopener">응모 페이지 ↗</a>`:''}
+      <span class="gw-actions">
+        ${g.url?`<a class="link-btn" href="${esc(g.url)}" target="_blank" rel="noopener">응모 페이지 ↗</a>`:''}
+        <button type="button" class="gw-del">삭제</button>
+      </span>
+    </div>
+    <div class="del-confirm hide" role="alertdialog" aria-label="경품 응모 삭제 확인">
+      <span class="del-confirm-text">이 경품 응모를 목록에서 삭제할까요? 삭제하면 되돌릴 수 없어요.</span>
+      <button type="button" class="gw-del-cancel">취소</button>
+      <button type="button" class="del-ok gw-del-ok">삭제 확인</button>
     </div>
   </div>`;
+}
+function removeGiveaway(gwId, idx){
+  let target = gwId ? GW_DATA.find(g=>String(g.id)===String(gwId)) : null;
+  if(!target && Number.isInteger(idx) && idx>=0 && idx<GW_DATA.length) target = GW_DATA[idx];
+  if(!target) return;
+  const id = target.id ? String(target.id) : '';
+  GW_DATA = GW_DATA.filter(g=>g!==target);
+  if(id){
+    if(!Array.isArray(state.removedGiveaways)) state.removedGiveaways = [];
+    if(state.removedGiveaways.indexOf(id)<0) state.removedGiveaways.push(id);
+  }
+  save();
+  renderGiveaways();
+  toast('삭제했어요');
 }
 function gwFiltered(){
   const st = state.gwStatus||'all', cat = state.gwCat||'all', sort = state.gwSort||'deadline';
@@ -3328,6 +3369,22 @@ document.getElementById('upMore').addEventListener('click',()=>{ state.upExpande
 document.getElementById('gwStatus').addEventListener('change', e=>{ state.gwStatus=e.target.value; renderGiveaways(); });
 document.getElementById('gwCat').addEventListener('change', e=>{ state.gwCat=e.target.value; renderGiveaways(); });
 document.getElementById('gwSort').addEventListener('change', e=>{ state.gwSort=e.target.value; renderGiveaways(); });
+document.getElementById('gwList').addEventListener('click', e=>{
+  const card = e.target.closest('.card[data-gwidx]');
+  if(!card) return;
+  const confirmBox = card.querySelector('.del-confirm');
+  const delBtn = card.querySelector('.gw-del');
+  if(e.target.closest('.gw-del')){
+    confirmBox.classList.remove('hide');
+    delBtn.classList.add('hide');
+    confirmBox.querySelector('.gw-del-ok').focus();
+  }else if(e.target.closest('.gw-del-cancel')){
+    confirmBox.classList.add('hide');
+    delBtn.classList.remove('hide');
+  }else if(e.target.closest('.gw-del-ok')){
+    removeGiveaway(card.getAttribute('data-gwid')||'', Number(card.getAttribute('data-gwidx')));
+  }
+});
 document.getElementById('prevM').addEventListener('click',()=>{
   state.calMonth--; if(state.calMonth<0){ state.calMonth=11; state.calYear--; } renderCalendar();
 });
@@ -3437,6 +3494,8 @@ async function startDashboard(){
     failed = true;
     state.campaigns = seedCampaignsFresh();
     state.removed = [];
+    state.removedGiveaways = [];
+    GW_DATA = gwWithoutRemoved(GW_SEED);
     const bl = document.querySelector('.base-line');
     if(bl) state.baseLine = bl.textContent.trim();
   }
