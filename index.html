@@ -425,6 +425,10 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
 .sheet-actions{display:flex; align-items:center; gap:8px; margin-top:18px}
 .sheet-actions .primary-btn{flex:1; justify-content:center; padding:13px}
 .sheet-actions .del{margin-left:auto; font-size:12px; color:var(--red); font-weight:700; padding:8px}
+.del-confirm{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; padding:10px 12px; border:1px solid color-mix(in srgb, var(--red) 35%, var(--line)); background:var(--red-soft); border-radius:12px}
+.del-confirm-text{flex:1; min-width:140px; font-size:12px; font-weight:700; color:var(--text); line-height:1.4; word-break:keep-all}
+.del-confirm button{font-size:12px; font-weight:700; padding:8px 12px; border-radius:9px; border:1px solid var(--line-strong); background:var(--surface); color:var(--text-2); cursor:pointer}
+.del-confirm button.del-ok{background:var(--red); border-color:var(--red); color:#fff}
 .dl-inline{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
 .mini-badge{font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--surface-3); color:var(--muted)}
 .hide{display:none !important}
@@ -3189,6 +3193,11 @@ function openDetail(id){
         <button class="primary-btn" id="mSave">저장</button>
         <button class="del" id="mDel">삭제</button>
       </div>
+      <div class="del-confirm hide" id="mDelConfirm" role="alertdialog" aria-label="캠페인 삭제 확인">
+        <span class="del-confirm-text">이 캠페인을 목록에서 삭제할까요? 삭제하면 되돌릴 수 없어요.</span>
+        <button type="button" id="mDelCancel">취소</button>
+        <button type="button" class="del-ok" id="mDelOk">삭제 확인</button>
+      </div>
     </div>
   </div>`;
   document.body.style.overflow='hidden';
@@ -3208,10 +3217,21 @@ function openDetail(id){
     c.steps = Array.from(document.querySelectorAll('#mSteps input')).map(i=>i.checked);
     save(); closeModal(); render(); toast('저장했어요');
   });
-  document.getElementById('mDel').addEventListener('click',()=>{
-    if(!confirm('이 캠페인을 목록에서 삭제할까요?')) return;
+  const mDelBtn = document.getElementById('mDel');
+  const mDelConfirm = document.getElementById('mDelConfirm');
+  mDelBtn.addEventListener('click',()=>{
+    mDelConfirm.classList.remove('hide');
+    mDelBtn.classList.add('hide');
+    document.getElementById('mDelOk').focus();
+  });
+  document.getElementById('mDelCancel').addEventListener('click',()=>{
+    mDelConfirm.classList.add('hide');
+    mDelBtn.classList.remove('hide');
+  });
+  document.getElementById('mDelOk').addEventListener('click',()=>{
     state.campaigns = state.campaigns.filter(x=>x.id!==c.id);
-    if(SEED.some(s=>s.id===c.id) && state.removed.indexOf(c.id)<0) state.removed.push(c.id);
+    if(!Array.isArray(state.removed)) state.removed = [];
+    if(state.removed.indexOf(c.id)<0) state.removed.push(c.id);
     save(); closeModal(); buildFilters(); render(); toast('삭제했어요');
   });
 }
