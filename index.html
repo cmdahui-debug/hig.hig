@@ -2239,6 +2239,7 @@ let state = {
   fold: {},
   removed: [],
   removedGiveaways: [],
+  removedResetAt: '',
   rev: SEED_REV,
   baseLine: null,
   serverUpdatedAt: null
@@ -2278,18 +2279,94 @@ function loadPrefs(){
   state.selectedDate = iso(t);
   try{ state.fold = JSON.parse(localStorage.getItem(FOLD_KEY)||'{}') || {}; }catch(e){ state.fold={}; }
 }
-function gwWithoutRemoved(list){
-  const rem = Array.isArray(state.removedGiveaways) ? state.removedGiveaways : [];
-  return (list||[]).filter(g=> !(g && g.id && rem.indexOf(g.id)>=0));
+function idList(arr){
+  const out = [];
+  const seen = new Set();
+  (Array.isArray(arr) ? arr : []).forEach(v=>{
+    if(v===null || v===undefined) return;
+    const s = String(v);
+    if(!s || seen.has(s)) return;
+    seen.add(s); out.push(s);
+  });
+  return out;
 }
+function unionIds(a, b){ return idList([...(Array.isArray(a)?a:[]), ...(Array.isArray(b)?b:[])]); }
+function filterByRemoved(list, removedIds){
+  const set = new Set(idList(removedIds));
+  return (list||[]).filter(x=> !(x && x.id!=null && set.has(String(x.id))));
+}
+function removedGen(v){ return (typeof v === 'string' && v.trim()) ? v.trim() : ''; }
+function gwWithoutRemoved(list){
+  return filterByRemoved(list, state.removedGiveaways);
+}
+function applyRemovedFilter(){
+  state.removed = idList(state.removed);
+  state.removedGiveaways = idList(state.removedGiveaways);
+  const rem = new Set(state.removed);
+  state.campaigns = (state.campaigns||[]).filter(c=> !(c && c.id!=null && rem.has(String(c.id))));
+  GW_DATA = filterByRemoved(GW_DATA, state.removedGiveaways);
+}
+/* 서버·다른 기기의 데이터를 합칠 때: 삭제 기록(removed·removedGiveaways)은 합집합으로 유지하고,
+   목록에서는 삭제된 ID를 시드·수동 추가 구분 없이 항상 제외한다. */
 function applyData(data){
-  if(!data) return;
-  if(Array.isArray(data.campaigns)) state.campaigns = normalizeCampaignList(JSON.parse(JSON.stringify(data.campaigns)));
-  state.removed = Array.isArray(data.removed) ? data.removed.slice() : [];
-  state.removedGiveaways = Array.isArray(data.removedGiveaways) ? data.removedGiveaways.slice() : [];
-  if(Array.isArray(data.giveaways)) GW_DATA = gwWithoutRemoved(data.giveaways);
+  if(!data) return { healNeeded: false };
+  const inRemoved = idList(data.removed);
+  const inRemovedGw = idList(data.removedGiveaways);
+  const inGen = removedGen(data.removedResetAt);
+  const curGen = removedGen(state.removedResetAt);
+  let removed, removedGw, gen;
+  if(inGen && inGen > curGen){
+    // 다른 기기에서 초기화·불러오기로 목록을 새로 바꾼 뒤라면 그 삭제 기록을 그대로 받는다.
+    gen = inGen; removed = inRemoved; removedGw = inRemovedGw;
+  }else if(curGen && curGen > inGen){
+    // 이 기기의 초기화가 더 최신이면 서버의 옛 삭제 기록은 되돌리지 않는다.
+    gen = curGen; removed = idList(state.removed); removedGw = idList(state.removedGiveaways);
+  }else{
+    gen = inGen || curGen || '';
+    removed = unionIds(state.removed, inRemoved);
+    removedGw = unionIds(state.removedGiveaways, inRemovedGw);
+  }
+  const missingRemoved = removed.some(id=> inRemoved.indexOf(id)<0);
+  const missingRemovedGw = removedGw.some(id=> inRemovedGw.indexOf(id)<0);
+  state.removedResetAt = gen;
+  state.removed = removed;
+  state.removedGiveaways = removedGw;
+  let campaigns = state.campaigns;
+  if(Array.isArray(data.campaigns)) campaigns = normalizeCampaignList(JSON.parse(JSON.stringify(data.campaigns)));
+  const remSet = new Set(removed);
+  const hadRemovedCampaign = campaigns.some(c=> c && c.id!=null && remSet.has(String(c.id)));
+  state.campaigns = campaigns.filter(c=> !(c && c.id!=null && remSet.has(String(c.id))));
+  let hadRemovedGw = false;
+  if(Array.isArray(data.giveaways)){
+    const gwSet = new Set(removedGw);
+    hadRemovedGw = data.giveaways.some(g=> g && g.id!=null && gwSet.has(String(g.id)));
+    GW_DATA = filterByRemoved(data.giveaways, removedGw);
+  }
   if(typeof data.baseLine === 'string' && data.baseLine) state.baseLine = data.baseLine;
   if(typeof data.rev === 'number') state.rev = data.rev;
+  return { healNeeded: !!(missingRemoved || missingRemovedGw || hadRemovedCampaign || hadRemovedGw) };
+}
+/* 이 기기 로컬 캐시에만 남아 있던 삭제 기록을 서버 상태와 합친다(새로고침 후에도 지운 항목이 되살아나지 않도록). */
+function mergeLocalCacheRemoved(){
+  const obj = readLocalBackup();
+  if(!obj) return { changed: false };
+  const localGen = removedGen(obj.removedResetAt);
+  const curGen = removedGen(state.removedResetAt);
+  if(curGen && curGen > localGen) return { changed: false };
+  const beforeRem = idList(state.removed), beforeRemGw = idList(state.removedGiveaways);
+  const beforeCamp = state.campaigns.length, beforeGw = GW_DATA.length;
+  if(localGen && localGen > curGen){
+    state.removedResetAt = localGen;
+    state.removed = idList(obj.removed);
+    state.removedGiveaways = idList(obj.removedGiveaways);
+  }else{
+    state.removed = unionIds(state.removed, obj.removed);
+    state.removedGiveaways = unionIds(state.removedGiveaways, obj.removedGiveaways);
+  }
+  applyRemovedFilter();
+  const changed = state.removed.length!==beforeRem.length || state.removedGiveaways.length!==beforeRemGw.length ||
+    state.campaigns.length!==beforeCamp || GW_DATA.length!==beforeGw || removedGen(state.removedResetAt)!==curGen;
+  return { changed };
 }
 function readLocalBackup(){
   try{
@@ -2309,8 +2386,9 @@ function currentPayload(){
     blog: 'https://blog.naver.com/ekgml927',
     baseLine: state.baseLine || (bl ? bl.textContent : ''),
     campaigns: state.campaigns,
-    removed: state.removed || [],
-    removedGiveaways: state.removedGiveaways || [],
+    removed: idList(state.removed),
+    removedGiveaways: idList(state.removedGiveaways),
+    removedResetAt: state.removedResetAt || '',
     giveaways: GW_DATA,
     writer: CLIENT_ID
   };
@@ -2329,7 +2407,7 @@ function setSyncState(kind, text){
 }
 function saveLocalCache(){
   try{
-    localStorage.setItem(STORE_KEY, JSON.stringify({version:2, rev: state.rev||SEED_REV, savedAt:new Date().toISOString(), removed:state.removed||[], removedGiveaways:state.removedGiveaways||[], campaigns:state.campaigns}));
+    localStorage.setItem(STORE_KEY, JSON.stringify({version:2, rev: state.rev||SEED_REV, savedAt:new Date().toISOString(), removed:idList(state.removed), removedGiveaways:idList(state.removedGiveaways), removedResetAt: state.removedResetAt||'', campaigns:state.campaigns}));
   }catch(e){}
 }
 async function upsertRemote(){
@@ -2342,13 +2420,20 @@ async function upsertRemote(){
   if(res.error) throw res.error;
   state.serverUpdatedAt = res.data ? res.data.updated_at : null;
 }
-function save(){
+function bumpRev(){
+  state.rev = Math.max(Number(state.rev)||0, SEED_REV) + 1;
+  return state.rev;
+}
+function save(opts){
+  bumpRev();
   saveLocalCache();
   if(!authSession || !sb) return;
   setSyncState('saving', '저장 중…');
   pendingSync = true;
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(flushSync, 250);
+  syncTimer = null;
+  if(opts && opts.immediate) flushSync();
+  else syncTimer = setTimeout(flushSync, 250);
 }
 async function flushSync(){
   if(syncing || !pendingSync) return;
@@ -2369,22 +2454,28 @@ async function flushSync(){
     clearTimeout(syncTimer); syncTimer = setTimeout(flushSync, 5000);
   }
 }
+let pendingHealPush = false;
 async function loadRemote(){
   const { data, error } = await sb.from('dashboard_state').select('id, data, updated_at').eq('id', 'main').maybeSingle();
   if(error) throw error;
+  pendingHealPush = false;
   if(!data){
     state.campaigns = seedCampaignsFresh();
     state.removed = [];
     state.removedGiveaways = [];
+    state.removedResetAt = '';
     GW_DATA = gwWithoutRemoved(GW_SEED);
     state.rev = SEED_REV;
     const bl = document.querySelector('.base-line');
     if(bl) state.baseLine = bl.textContent.trim();
+    mergeLocalCacheRemoved();
     await upsertRemote();
     return;
   }
   state.serverUpdatedAt = data.updated_at || null;
-  applyData(data.data);
+  const applied = applyData(data.data);
+  const local = mergeLocalCacheRemoved();
+  pendingHealPush = !!(applied.healNeeded || local.changed);
 }
 function refreshAll(){
   buildFilters();
@@ -2393,29 +2484,28 @@ function refreshAll(){
   const bl = document.querySelector('.base-line');
   if(bl && state.baseLine) bl.textContent = state.baseLine;
 }
+function handleRemoteRow(row){
+  if(!row || !row.data) return false;
+  if(state.serverUpdatedAt && row.updated_at === state.serverUpdatedAt) return false;
+  state.serverUpdatedAt = row.updated_at || null;
+  if(row.data.writer === CLIENT_ID) return false;
+  const applied = applyData(row.data);
+  refreshAll();
+  setSyncState('synced', '실시간 동기화됨');
+  if(applied && applied.healNeeded){
+    // 다른 기기·자동 작업이 이 기기의 삭제 기록을 빠뜨린 payload로 덮어썼으면 삭제 기록을 다시 서버에 반영한다.
+    save();
+  }
+  return true;
+}
 function subscribeRealtime(){
   if(!sb || realtimeChannel) return;
   realtimeChannel = sb.channel('dashboard_state_main_' + Date.now())
     .on('postgres_changes', { event:'UPDATE', schema:'public', table:'dashboard_state', filter:'id=eq.main' }, (payload)=>{
-      const row = payload && payload.new;
-      if(!row || !row.data) return;
-      if(state.serverUpdatedAt && row.updated_at === state.serverUpdatedAt) return;
-      state.serverUpdatedAt = row.updated_at || null;
-      if(row.data.writer === CLIENT_ID) return;
-      applyData(row.data);
-      refreshAll();
-      setSyncState('synced', '실시간 동기화됨');
-      toast('다른 기기의 변경을 불러왔어요');
+      if(handleRemoteRow(payload && payload.new)) toast('다른 기기의 변경을 불러왔어요');
     })
     .on('postgres_changes', { event:'INSERT', schema:'public', table:'dashboard_state', filter:'id=eq.main' }, (payload)=>{
-      const row = payload && payload.new;
-      if(!row || !row.data) return;
-      if(state.serverUpdatedAt && row.updated_at === state.serverUpdatedAt) return;
-      state.serverUpdatedAt = row.updated_at || null;
-      if(row.data.writer === CLIENT_ID) return;
-      applyData(row.data);
-      refreshAll();
-      setSyncState('synced', '실시간 동기화됨');
+      handleRemoteRow(payload && payload.new);
     })
     .subscribe();
 }
@@ -2443,12 +2533,17 @@ function upgradeLocalList(list, rev){
 }
 function diffLocalObj(obj){
   if(!obj || !Array.isArray(obj.campaigns)) return null;
-  const remoteMap = new Map(state.campaigns.map(c=>[c.id, c]));
+  const curGen = removedGen(state.removedResetAt);
+  const staleGen = !!(curGen && removedGen(obj.removedResetAt) < curGen);
+  const localRemoved = staleGen ? [] : idList(obj.removed);
+  const localRemovedGw = staleGen ? [] : idList(obj.removedGiveaways);
+  const goneSet = new Set([...idList(state.removed), ...localRemoved]);
+  const remoteMap = new Map(state.campaigns.map(c=>[String(c.id), c]));
   const lc = upgradeLocalList(obj.campaigns, obj.rev);
-  const addedLocally = lc.filter(c=>!remoteMap.has(c.id));
-  const changedLocally = lc.filter(c=>remoteMap.has(c.id) && stableStr(c)!==stableStr(remoteMap.get(c.id)));
-  const removedLocally = (Array.isArray(obj.removed)?obj.removed:[]).filter(id=>remoteMap.has(id));
-  const removedGwLocally = (Array.isArray(obj.removedGiveaways)?obj.removedGiveaways:[]).filter(id=>GW_DATA.some(g=>g.id===id));
+  const addedLocally = lc.filter(c=> c && !remoteMap.has(String(c.id)) && !goneSet.has(String(c.id)));
+  const changedLocally = lc.filter(c=> c && remoteMap.has(String(c.id)) && !goneSet.has(String(c.id)) && stableStr(c)!==stableStr(remoteMap.get(String(c.id))));
+  const removedLocally = localRemoved.filter(id=>remoteMap.has(id));
+  const removedGwLocally = localRemovedGw.filter(id=>GW_DATA.some(g=>g && String(g.id)===id));
   const localSaved = obj.savedAt ? new Date(obj.savedAt) : null;
   const remoteSaved = state.serverUpdatedAt ? new Date(state.serverUpdatedAt) : null;
   const localIsNewer = !!(localSaved && remoteSaved && localSaved.getTime() > remoteSaved.getTime() + 1000 && (Number(obj.rev)||0) >= (Number(state.rev)||SEED_REV));
@@ -2508,12 +2603,14 @@ function applyLocalBackup(){
     merged.push(JSON.parse(JSON.stringify(rc)));
   });
   localMap.forEach((lc,id)=>{ if(!seen.has(id)){ seen.add(id); merged.push(JSON.parse(JSON.stringify(lc))); } });
-  const removedSet = new Set([...(state.removed||[]), ...(Array.isArray(local.removed)?local.removed:[])]);
-  state.campaigns = merged.filter(c=> !(removedSet.has(c.id) && SEED.some(s=>s.id===c.id)));
-  state.removed = Array.from(removedSet).filter(id=>SEED.some(s=>s.id===id));
-  const removedGwSet = new Set([...(state.removedGiveaways||[]), ...(Array.isArray(local.removedGiveaways)?local.removedGiveaways:[])]);
-  state.removedGiveaways = Array.from(removedGwSet);
-  GW_DATA = GW_DATA.filter(g=> !(g.id && removedGwSet.has(g.id)));
+  // 삭제 기록은 시드·수동 추가 구분 없이 모두 합집합으로 유지하고, 목록에서는 삭제된 ID를 모두 제외한다.
+  // (단, 서버 쪽 초기화가 이 기기 캐시보다 더 최신 세대면 옛 삭제 기록은 무시한다.)
+  const curGen = removedGen(state.removedResetAt);
+  const staleLocalGen = !!(curGen && removedGen(local.removedResetAt) < curGen);
+  state.removed = unionIds(state.removed, staleLocalGen ? [] : local.removed);
+  state.removedGiveaways = unionIds(state.removedGiveaways, staleLocalGen ? [] : local.removedGiveaways);
+  state.campaigns = merged.filter(c=> !(c && c.id!=null && state.removed.indexOf(String(c.id))>=0));
+  GW_DATA = filterByRemoved(GW_DATA, state.removedGiveaways);
   try{ localStorage.removeItem(LOCAL_BACKUP_KEY); }catch(e){}
   pendingBackup = null;
   const banner = document.getElementById('migrateBanner'); if(banner) banner.classList.add('hide');
@@ -3119,13 +3216,11 @@ function removeGiveaway(gwId, idx){
   let target = gwId ? GW_DATA.find(g=>String(g.id)===String(gwId)) : null;
   if(!target && Number.isInteger(idx) && idx>=0 && idx<GW_DATA.length) target = GW_DATA[idx];
   if(!target) return;
-  const id = target.id ? String(target.id) : '';
+  const id = target.id!=null ? String(target.id) : '';
   GW_DATA = GW_DATA.filter(g=>g!==target);
-  if(id){
-    if(!Array.isArray(state.removedGiveaways)) state.removedGiveaways = [];
-    if(state.removedGiveaways.indexOf(id)<0) state.removedGiveaways.push(id);
-  }
-  save();
+  if(id) state.removedGiveaways = unionIds(state.removedGiveaways, [id]);
+  GW_DATA = filterByRemoved(GW_DATA, state.removedGiveaways);
+  save({ immediate: true });
   renderGiveaways();
   toast('삭제했어요');
 }
@@ -3270,10 +3365,10 @@ function openDetail(id){
     mDelBtn.classList.remove('hide');
   });
   document.getElementById('mDelOk').addEventListener('click',()=>{
-    state.campaigns = state.campaigns.filter(x=>x.id!==c.id);
-    if(!Array.isArray(state.removed)) state.removed = [];
-    if(state.removed.indexOf(c.id)<0) state.removed.push(c.id);
-    save(); closeModal(); buildFilters(); render(); toast('삭제했어요');
+    const sid = String(c.id);
+    state.removed = unionIds(state.removed, [sid]);
+    state.campaigns = state.campaigns.filter(x=> String(x.id)!==sid && state.removed.indexOf(String(x.id))<0);
+    save({ immediate: true }); closeModal(); buildFilters(); render(); toast('삭제했어요');
   });
 }
 
@@ -3413,9 +3508,12 @@ document.getElementById('importFile').addEventListener('change', e=>{
       const list = Array.isArray(obj)?obj:obj.campaigns;
       if(!Array.isArray(list)) throw new Error('형식 오류');
       if(!confirm('불러온 '+list.length+'건으로 현재 목록을 바꿀까요?')) return;
-      state.campaigns = list;
-      state.removed = SEED.map(s=>s.id).filter(id=> !list.some(c=>c.id===id));
-      save(); buildFilters(); render(); toast('불러왔어요');
+      const seedIds = SEED.map(s=>s.id);
+      const kept = unionIds(state.removed, seedIds).filter(id=> !list.some(c=>c && String(c.id)===id));
+      state.removedResetAt = new Date().toISOString();
+      state.removed = kept;
+      state.campaigns = filterByRemoved(list, kept);
+      save({ immediate: true }); buildFilters(); render(); toast('불러왔어요');
     }catch(err){ toast('JSON 파일을 읽지 못했어요'); }
     e.target.value='';
   };
@@ -3425,7 +3523,9 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
   if(!confirm('모든 기기에 공유된 내용을 지우고 처음 기본 목록으로 되돌릴까요?')) return;
   state.campaigns = seedCampaignsFresh();
   state.fold={}; state.removed=[];
-  save(); buildFilters(); render(); toast('처음 상태로 되돌렸어요');
+  // 새 세대 표시: 다른 기기의 옛 삭제 기록이 초기화를 되돌리지 않게 한다.
+  state.removedResetAt = new Date().toISOString();
+  save({ immediate: true }); buildFilters(); render(); toast('처음 상태로 되돌렸어요');
 });
 
 /* ---------------- 기기 백업 복구 ---------------- */
@@ -3495,6 +3595,7 @@ async function startDashboard(){
     state.campaigns = seedCampaignsFresh();
     state.removed = [];
     state.removedGiveaways = [];
+    state.removedResetAt = '';
     GW_DATA = gwWithoutRemoved(GW_SEED);
     const bl = document.querySelector('.base-line');
     if(bl) state.baseLine = bl.textContent.trim();
@@ -3503,6 +3604,7 @@ async function startDashboard(){
   subscribeRealtime();
   checkLocalBackup();
   if(failed) setSyncState('error', '불러오기 실패');
+  else if(pendingHealPush){ pendingHealPush = false; save({ immediate: true }); }
   else setSyncState('synced', '실시간 동기화됨');
 }
 
