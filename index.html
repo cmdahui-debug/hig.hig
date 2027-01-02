@@ -174,13 +174,38 @@ html[data-theme="dark"] .kpi:hover{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 
 /* ---------- 주간 방문 일정 ---------- */
 .week-panel{margin-top:14px}
-.week-sub{font-size:12px; color:var(--muted); font-weight:600; margin-left:auto; white-space:nowrap}
+.week-head h2{order:1}
+.week-head #weekRange{order:2}
+.week-sub{order:3; font-size:12px; color:var(--muted); font-weight:600; margin-left:auto; white-space:nowrap}
+.week-nav{order:4; display:inline-flex; align-items:center; gap:4px; flex:0 0 auto}
+.week-nav-btn{
+  width:40px; height:40px; border-radius:12px; display:grid; place-items:center; padding:0 0 2px;
+  font-size:20px; font-weight:700; line-height:1; color:var(--text-2);
+  background:var(--surface-3); border:1px solid var(--line);
+  transition:background .15s ease, border-color .15s ease, transform .1s ease;
+}
+.week-nav-btn:hover{background:var(--surface-2); border-color:var(--line-strong)}
+.week-nav-btn:active{transform:translateY(1px)}
+.week-nav-btn:focus-visible{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)}
+.week-today-btn{
+  height:40px; padding:0 11px; border-radius:999px; display:inline-flex; align-items:center; white-space:nowrap;
+  font-size:12px; font-weight:800; letter-spacing:-.01em;
+  background:var(--accent-soft); color:var(--accent-text);
+  border:1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  transition:background .15s ease, border-color .15s ease, transform .1s ease;
+}
+.week-today-btn:hover{background:color-mix(in srgb, var(--accent) 14%, var(--accent-soft))}
+.week-today-btn:active{transform:translateY(1px)}
+.week-today-btn:focus-visible{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)}
 .week-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px}
 @media(min-width:760px){.week-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}}
 @media(min-width:1080px){.week-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:759px){
-  .week-panel .up-head{flex-wrap:wrap}
-  .week-sub{flex:1 1 100%; margin-left:0; white-space:normal; text-align:left}
+  .week-panel .up-head{flex-wrap:wrap; row-gap:6px}
+  .week-head h2{flex:1 1 auto; min-width:0; font-size:15.5px}
+  .week-head #weekRange{order:3}
+  .week-nav{order:2; margin-left:auto}
+  .week-sub{order:4; flex:1 1 auto; min-width:0; margin-left:0; white-space:normal; text-align:left}
 }
 .wk-cell{
   text-align:left; background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
@@ -587,11 +612,16 @@ html[data-theme="dark"] .dot{background:#3a3550; border-color:#48425f}
     <button class="copy-btn" id="copyBtn">주소 복사</button>
   </section>
 
-  <section class="panel week-panel">
-    <div class="up-head">
+  <section class="panel week-panel" id="weekPanel">
+    <div class="up-head week-head">
       <h2 id="weekTitle">📅 방문 일정</h2>
       <span class="count-pill" id="weekRange">—</span>
       <span class="week-sub" id="weekSub"></span>
+      <div class="week-nav" role="group" aria-label="주간 이동">
+        <button type="button" class="week-today-btn hide" id="weekToday" aria-label="이번 주로 돌아가기">이번 주</button>
+        <button type="button" class="week-nav-btn" id="weekPrev" aria-label="이전 주 방문 일정 보기" title="이전 주">‹</button>
+        <button type="button" class="week-nav-btn" id="weekNext" aria-label="다음 주 방문 일정 보기" title="다음 주">›</button>
+      </div>
     </div>
     <div class="week-grid" id="weekRows"></div>
   </section>
@@ -2234,6 +2264,7 @@ let state = {
   quick: null,            // null | 'annToday' | 'dueSoon'
   gwStatus:'all', gwCat:'all', gwSort:'deadline',
   upExpanded: false,
+  weekOffset: 0,          // 주간 방문 일정: 0 = 이번 주 (기기 UI 탐색 상태, 저장하지 않음)
   calYear: null, calMonth: null,
   selectedDate: null,
   fold: {},
@@ -2759,30 +2790,41 @@ function mondayOf(dt){
   d.setDate(d.getDate() - (dow===0?6:dow-1));
   return d;
 }
+function weekStartFor(offset){
+  const m = mondayOf(today());
+  m.setDate(m.getDate() + offset*7);
+  return m;
+}
+function weekRelName(offset, mon){
+  if(offset===0) return '이번 주';
+  if(offset===1) return '다음 주';
+  if(offset===-1) return '지난 주';
+  return fmtMD(iso(mon))+' 주';
+}
+function visitDaysInWeek(visits, mon){
+  const start = iso(mon);
+  const endD = new Date(mon.getTime()); endD.setDate(endD.getDate()+6);
+  const end = iso(endD);
+  return new Set(visits.filter(c=>c.visit>=start && c.visit<=end).map(c=>c.visit)).size;
+}
 function renderWeek(){
   const t = today();
   const rows = document.getElementById('weekRows');
+  const off = state.weekOffset || 0;
+  const mon = weekStartFor(off);
+  const sun = new Date(mon.getTime()); sun.setDate(sun.getDate()+6);
   const visits = state.campaigns.filter(c=>c.visit && c.status!=='rejected' && c.status!=='done' && c.status!=='canceled');
+  // 선택한 주(기본 0 = 이번 주)에 맞춰 제목·기간·'이번 주' 복귀 버튼을 갱신한다
+  document.getElementById('weekTitle').textContent = '📅 '+weekRelName(off, mon)+' 방문 일정';
+  document.getElementById('weekRange').textContent =
+    fmtMD(iso(mon))+'('+WEEK_KO[mon.getDay()]+')~'+fmtMD(iso(sun))+'('+WEEK_KO[sun.getDay()]+')';
+  const todayBtn = document.getElementById('weekToday');
+  if(todayBtn) todayBtn.classList.toggle('hide', off === 0);
   if(!visits.length){
-    document.getElementById('weekTitle').textContent = '📅 방문 일정';
-    document.getElementById('weekRange').textContent = '—';
     document.getElementById('weekSub').textContent = '';
     rows.innerHTML = '<div class="day-empty">잡힌 방문 일정이 없어요</div>';
     return;
   }
-  // 오늘 이후 가장 가까운 방문일(없으면 최근 방문일)이 속한 주를 보여준다
-  const dates = visits.map(c=>c.visit).slice().sort();
-  const future = dates.filter(ds=>diffDays(t,parseISO(ds))>=0);
-  const base = parseISO(future.length ? future[0] : dates[dates.length-1]);
-  const mon = mondayOf(base);
-  const thisMon = mondayOf(t);
-  const nextMon = new Date(thisMon.getTime()); nextMon.setDate(nextMon.getDate()+7);
-  const title = mon.getTime()===thisMon.getTime() ? '이번 주 방문 일정' :
-                mon.getTime()===nextMon.getTime() ? '다음 주 방문 일정' : fmtMD(iso(mon))+' 주 방문 일정';
-  document.getElementById('weekTitle').textContent = '📅 '+title;
-  const sun = new Date(mon.getTime()); sun.setDate(sun.getDate()+6);
-  document.getElementById('weekRange').textContent =
-    fmtMD(iso(mon))+'('+WEEK_KO[mon.getDay()]+')~'+fmtMD(iso(sun))+'('+WEEK_KO[sun.getDay()]+')';
 
   let cells = '';
   let days = 0, confirmed = 0, need = 0;
@@ -2813,8 +2855,22 @@ function renderWeek(){
     });
   }
   rows.innerHTML = cells;
-  document.getElementById('weekSub').textContent =
-    '방문 '+days+'일' + (confirmed?' · 예약 확정 '+confirmed:'') + (need?' · 예약 필요 '+need:'');
+  let sub = days
+    ? ('방문 '+days+'일' + (confirmed?' · 예약 확정 '+confirmed:'') + (need?' · 예약 필요 '+need:''))
+    : (off===0 ? '이번 주는 방문 일정이 없어요' : '이 주에는 방문 일정이 없어요');
+  if(!days){
+    // 이 주에 방문이 없으면 가까운 다른 주의 방문을 짚어 준다 (다음 주 → 지난 주 순)
+    for(const dir of [1, -1]){
+      let found = null;
+      for(let k=1;k<=12 && !found;k++){
+        const om = weekStartFor(off + dir*k);
+        const n = visitDaysInWeek(visits, om);
+        if(n) found = { off: off + dir*k, mon: om, n };
+      }
+      if(found){ sub += ' · '+weekRelName(found.off, found.mon)+'에 '+found.n+'일'; break; }
+    }
+  }
+  document.getElementById('weekSub').textContent = sub;
   rows.querySelectorAll('.wk-cell[data-id]').forEach(el=>{
     el.addEventListener('click',()=> openDetail(el.dataset.id));
     el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDetail(el.dataset.id); } });
@@ -3461,6 +3517,9 @@ document.getElementById('fSite').addEventListener('change', e=>{ state.fSite = e
 document.getElementById('fType').addEventListener('change', e=>{ state.fType = e.target.value; renderList(); });
 document.getElementById('fSort').addEventListener('change', e=>{ state.fSort = e.target.value; renderList(); });
 document.getElementById('upMore').addEventListener('click',()=>{ state.upExpanded = !state.upExpanded; renderUpcoming(); });
+document.getElementById('weekPrev').addEventListener('click',()=>{ state.weekOffset = (state.weekOffset||0) - 1; renderWeek(); });
+document.getElementById('weekNext').addEventListener('click',()=>{ state.weekOffset = (state.weekOffset||0) + 1; renderWeek(); });
+document.getElementById('weekToday').addEventListener('click',()=>{ state.weekOffset = 0; renderWeek(); });
 document.getElementById('gwStatus').addEventListener('change', e=>{ state.gwStatus=e.target.value; renderGiveaways(); });
 document.getElementById('gwCat').addEventListener('change', e=>{ state.gwCat=e.target.value; renderGiveaways(); });
 document.getElementById('gwSort').addEventListener('change', e=>{ state.gwSort=e.target.value; renderGiveaways(); });
